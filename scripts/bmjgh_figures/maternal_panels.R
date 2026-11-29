@@ -1,13 +1,13 @@
 # Figure 3 and Supplementary Figure S3 share the same endpoint and setting order.
 source("scripts/bmjgh_figures/theme.R")
 maternal_source <- "outputs/core2026/07_manuscript/model_study_revision/results_revision/maternal_coverage_infant_outcomes.csv"
-maternal_baselines <- c(China = 0, Japan = 0, Sweden = .5, Thailand = .5, Australia = .6,
-                        England = .73, Brazil = .75, New_Zealand = .75)
+maternal_baselines <- c(China = 0, Japan = 0, Sweden = .5, Thailand = .5, United_States = .55,
+                        Australia = .6, England = .73, Brazil = .75, New_Zealand = .75)
 
-draw_maternal_coverage <- function(number, route_name, caption, ncol = 2, height = 218, pretty_axes = FALSE) {
+draw_maternal_coverage <- function(number, route_name, caption, ncol = 3, height = 165, pretty_axes = FALSE) {
   all_rows <- read.csv(maternal_source)
   rows <- subset(all_rows, route == route_name, select = country:yll_q975)
-  stopifnot(nrow(rows) == 46, all(rows$nasal_coverage == .9), all(rows$profile_id == "b050_a050_d03_point"),
+  stopifnot(nrow(rows) == 52, all(rows$nasal_coverage == .9), all(rows$profile_id == "b050_a050_d03_point"),
             all(rows$maternal_baseline == maternal_baselines[rows$country]),
             all(rows$yll_q025 <= rows$yll_q975), !anyDuplicated(rows[c("country", "maternal_coverage", "horizon")]))
   by_site <- split(rows, factor(rows$country, levels = names(maternal_baselines)))
@@ -37,7 +37,7 @@ draw_maternal_coverage <- function(number, route_name, caption, ncol = 2, height
         scale_x_continuous(breaks = sort(unique(coverage)), expand = expansion(mult = .075)),
         scale_y_continuous(labels = y_labels, n.breaks = 4, expand = expansion(mult = .075)))
     }
-    if (ncol == 4) title <- sub(" (baseline", "\n(baseline", title, fixed = TRUE)
+    if (ncol >= 3) title <- sub(" (baseline", "\n(baseline", title, fixed = TRUE)
     panel <- ggplot(d, aes(display_coverage, infant_yll_averted, group = window,
                   colour = window, shape = window)) +
       geom_hline(yintercept = 0, linewidth = .32, colour = "#8C989F") +
@@ -62,7 +62,7 @@ draw_maternal_coverage <- function(number, route_name, caption, ncol = 2, height
     }
     panel
   })
-  names(panels) <- names(by_site) <- LETTERS[1:8]
+  names(panels) <- names(by_site) <- LETTERS[1:9]
   panels <- Map(function(panel, letter) {
     panel + labs(title = paste(letter, panel$labels$title, sep = ": "))
   }, panels, names(panels))
@@ -72,6 +72,7 @@ draw_maternal_coverage <- function(number, route_name, caption, ncol = 2, height
     "Discounted infant YLL averted", rot = 90,
     gp = grid::gpar(fontsize = 8, fontfamily = "Arial", col = "#29353D")))
   composite <- (y_label | composite) + plot_layout(widths = c(.045, 1))
-  input_files <- c(maternal_source, "scripts/bmjgh_figures/maternal_panels.R")
+  input_files <- c(maternal_source, "scripts/bmjgh_figures/maternal_panels.R",
+                   "scripts/bmjgh_figures/extract_maternal_infant_outcomes.py")
   save_figure(number, composite, panels, by_site, caption, height = height, width = 190)
 }

@@ -7,4 +7,4 @@ AUC-to-transmission translation and mechanism allocation,Three log-effect transl
 Mean protection duration,"One, three, six and ten years; two-stage waning",No probability weights across durations,No
 "Epidemic history, initial immunity and programme start","Alternative histories, initial-state perturbations and start dates; selected 50-year diagnostics",No probability weights across scenarios,No
 "Surveillance, morbidity, mortality scope and hospital mapping","Alternative ascertainment, burden definitions, risk transfers and local utilisation mapping",No probability weights across sensitivity conditions; clinical draws retain their within-condition distributions,No; separate sensitivities
-Valuation and delivery conditions,"52 sourced valuation records, route-specific delivered costs and cost sensitivities",No probability weights across decision conditions,No
+Valuation and delivery conditions,"54 sourced valuation records, route-specific delivered costs and cost sensitivities",No probability weights across decision conditions,No

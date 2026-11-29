@@ -103,3 +103,7 @@ Thailand,b050_a050_d03_point,30,reported_uniform,included_base,ochalek_2018__DAL
 Thailand,b050_a050_d03_point,30,reported_uniform,included_base,ochalek_2018__DALY4__central,19583.7419397269,True,0.0621548920664671,standalone,0.5,0.9,False
 Thailand,b050_a050_d03_point,30,reported_uniform,included_base,ochalek_2018__four_method_envelope__lower,14789.5779422325,True,0.0501281160990509,standalone,0.5,0.9,False
 Thailand,b050_a050_d03_point,30,reported_uniform,included_base,ochalek_2018__four_method_envelope__upper,23650.9667412404,True,0.0723580477204011,standalone,0.5,0.9,False
+United_States,b050_a050_d03_point,20,reported_uniform,included_base,ochalek_lomas_2020__cross_country_four_method_envelope__lower,80037.8546510727,True,2.77586244904755,standalone,0.55,0.9,False
+United_States,b050_a050_d03_point,20,reported_uniform,included_base,ochalek_lomas_2020__cross_country_four_method_envelope__upper,129504.491367708,True,3.74085583314464,standalone,0.55,0.9,False
+United_States,b050_a050_d03_point,30,reported_uniform,included_base,ochalek_lomas_2020__cross_country_four_method_envelope__lower,80037.8546510727,True,1.71553954757452,standalone,0.55,0.9,False
+United_States,b050_a050_d03_point,30,reported_uniform,included_base,ochalek_lomas_2020__cross_country_four_method_envelope__upper,129504.491367708,True,2.30677527479973,standalone,0.55,0.9,False

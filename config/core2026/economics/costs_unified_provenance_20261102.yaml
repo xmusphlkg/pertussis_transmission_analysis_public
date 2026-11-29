@@ -1408,6 +1408,173 @@ countries:
         value_intl_2024: 24910.0
       fx_lcu_per_usd_2024: 35.2935
       gdp_per_capita_intl_2024: 24909.0
+  United_States:
+    local_currency: USD
+    items:
+    - item: vaccine_price_maternal
+      value_local: 44.0
+      value_year: 2024
+      value_usd_2024: 44.0
+      value_intl_2024: 44.0
+      value_local_2024: 44.0
+      conversion_rule: 2024 USD = 2024 Int$ (US PPP=1.0, FX=1.0)
+      distribution: lognormal
+      params:
+        mean: 44.0
+        sd: 8.0
+        unit: intl_2024
+      source:
+        citation: 'CDC Vaccine Price List (2024): Boostrix/Adacel Tdap federal contract
+          price USD 38.06/dose, private sector USD 48.75-51.08/dose; blended midpoint
+          USD 44.00/dose (SD 8.0 covers public-private spread).'
+        url: https://www.cdc.gov/vaccines-for-children/php/awardees/current-cdc-vaccine-price-list.html
+        locator: Pediatric/Adult Tdap (Boostrix & Adacel) contract and private sector
+          prices, 2024
+        verification: fulltext
+      status: national
+      price_scope: vaccine_acquisition_cost_input
+    - item: vaccine_price_adolescent
+      value_local: 44.0
+      value_year: 2024
+      value_usd_2024: 44.0
+      value_intl_2024: 44.0
+      value_local_2024: 44.0
+      conversion_rule: 2024 USD = 2024 Int$ (US PPP=1.0, FX=1.0)
+      distribution: lognormal
+      params:
+        mean: 44.0
+        sd: 8.0
+        unit: intl_2024
+      source:
+        citation: 'CDC Vaccine Price List (2024): same Boostrix/Adacel Tdap vaccine
+          used for routine age 11-12 adolescent booster.'
+        url: https://www.cdc.gov/vaccines-for-children/php/awardees/current-cdc-vaccine-price-list.html
+        locator: Pediatric/Adult Tdap (Boostrix & Adacel), 2024
+        verification: fulltext
+      status: national
+      price_scope: vaccine_acquisition_cost_input
+    - item: delivery_maternal
+      value_local: 22.27
+      value_year: 2013
+      value_usd_2024: 29.99
+      value_intl_2024: 29.99
+      value_local_2024: 29.99
+      conversion_rule: value_local x US CPI 2013->2024 (1.346552)
+      distribution: gamma
+      params:
+        mean: 29.99
+        sd: 9.0
+        unit: intl_2024
+      source:
+        citation: 'Atkins KE et al. Cost-Effectiveness of Pertussis Vaccination During
+          Pregnancy in the United States. Am J Epidemiol 2016;183(12):1159-1170. Table
+          4: Tdap administration cost USD 22.27 (2013 USD).'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4908210/
+        locator: 'Table 4: Tdap administration cost USD 22.27 (2013 USD)'
+        verification: fulltext
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: delivery_adolescent
+      value_local: 22.27
+      value_year: 2013
+      value_usd_2024: 29.99
+      value_intl_2024: 29.99
+      value_local_2024: 29.99
+      conversion_rule: value_local x US CPI 2013->2024 (1.346552)
+      distribution: gamma
+      params:
+        mean: 29.99
+        sd: 9.0
+        unit: intl_2024
+      source:
+        citation: 'Atkins KE et al. Am J Epidemiol 2016;183(12):1159-1170. Table 4:
+          US Tdap administration cost USD 22.27 (2013 USD), applied to routine adolescent
+          primary-care clinic delivery.'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4908210/
+        locator: 'Table 4: Tdap administration cost USD 22.27 (2013 USD)'
+        verification: literature
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: outpatient_episode
+      value_local: null
+      value_year: 2010
+      value_usd_2024: 107.36
+      value_intl_2024: 107.36
+      value_local_2024: 107.36
+      conversion_rule: WHO-CHOICE 2010 Int$ x US CPI 2010->2024 (1.438573)
+      distribution: gamma
+      params:
+        mean: 107.36
+        sd: 40.0
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE estimates of cost for inpatient and outpatient health
+          service delivery (2021, data year 2010): United States primary hospital
+          outpatient visit 74.63 Int$ (2010).'
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: 'p.30: Cost per outpatient visit, Primary Hospital, United States
+          of America = 74.63 (2010 Int$)'
+        verification: fulltext
+      status: fallback
+      price_scope: not_a_vaccine_price
+    - item: inpatient_day
+      value_local: null
+      value_year: 2010
+      value_usd_2024: 1482.92
+      value_intl_2024: 1482.92
+      value_local_2024: 1482.92
+      conversion_rule: WHO-CHOICE 2010 Int$ x US CPI 2010->2024 (1.438573)
+      distribution: gamma
+      params:
+        mean: 1482.92
+        sd: 450.0
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE estimates of cost for inpatient and outpatient health
+          service delivery (2021, data year 2010): United States tertiary/central
+          hospital inpatient bed day (without drugs) 1,030.83 Int$ (2010).'
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: 'p.15: Cost per inpatient bed day (without drugs), Tertiary Hospital,
+          United States of America = 1,030.83 (2010 Int$)'
+        verification: fulltext
+      status: fallback
+      price_scope: not_a_vaccine_price
+    macro:
+      gdp_per_capita_usd_2024: 86169.66
+      gdp_per_capita_intl_2024: 86169.66
+      ppp_factor_2024: 1.0
+      fx_lcu_per_usd_2024: 1.0
+      deflator_index:
+        base_year: 2024
+        source: World Bank WDI (FP.CPI.TOTL, NY.GDP.PCAP.CD)
+        url: https://data.worldbank.org/
+      thresholds:
+      - type: opportunity_cost
+        value_usd_2024: 127606.9
+        value_intl_2024: 127606.9
+        source:
+          citation: Vanness DJ, Lomas J, Ahn H. A Health Opportunity Cost Threshold
+            for Cost-Effectiveness Analysis in the United States. Ann Intern Med 2021;174(1):25-32
+            (USD 104,000/QALY in 2019 USD inflated to 2024 USD).
+          url: https://doi.org/10.7326/M20-1392
+          locator: 'Abstract: USD 104,000 per QALY (95% UI 51,000-209,000)'
+        outcome_unit: QALY
+        daly_application: legacy_research_anchor_not_official_DALY_threshold
+      - type: national
+        value_usd_2024: 100000.0
+        value_intl_2024: 100000.0
+        source:
+          citation: ICER (Institute for Clinical and Economic Review) conventional
+            US benchmark USD 100,000/QALY.
+          url: https://icer.org/
+        outcome_unit: QALY
+        daly_application: sensitivity_proxy_not_validated_QALY_DALY_equivalence
+      - type: gdp_multiple
+        value_usd_2024: 86169.66
+        value_intl_2024: 86169.66
+        source:
+          citation: 1x GDP per capita 2024, World Bank WDI (USA)
+          url: https://data.worldbank.org/
 global:
   disability_weights:
     pertussis_acute_moderate:
@@ -1494,6 +1661,7 @@ global:
       China: CHN
       Brazil: BRA
       Thailand: THA
+      United_States: USA
     note: England uses the United Kingdom table.
 conversion:
   unit: 2024 international dollars (WDI PA.NUS.PPP, LCU per Int$); USD via WDI PA.NUS.FCRF

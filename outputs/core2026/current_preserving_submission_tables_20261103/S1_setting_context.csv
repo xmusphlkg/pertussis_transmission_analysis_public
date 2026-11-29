@@ -7,3 +7,4 @@ New_Zealand,5327054.002714226,57518.61551,0.75,0.8,11.0,4,2016,2024,2025.0,2.722
 China,1418653101.970439,8529970.085706,0.0,0.0,12.0,16,2016,2024,2025.0,0.7574365999767593,unestimated,direct_cost_includes_transport,modelled_vaccine_price_item
 Brazil,215245020.6459945,2461644.962181,0.75,0.0,12.0,8,2010,2024,2025.0,1.018622902725615,national_CFR,healthcare_cost_components_with_declared_proxies,modelled_vaccine_price_item
 Thailand,71927884.76041734,561325.0087639999,0.5,0.0,12.0,12,2016,2023,2024.0,0.7991412621565464,national_CFR,healthcare_cost_components_with_declared_proxies,modelled_vaccine_price_item
+United_States,351546691.8319505,3677386.79169,0.55,0.9,12.0,3,2016,2024,2025.0,1.987731717420028,unestimated,healthcare_cost_components_with_declared_proxies,modelled_vaccine_price_item

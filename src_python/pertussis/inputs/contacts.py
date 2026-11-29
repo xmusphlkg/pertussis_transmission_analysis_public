@@ -57,6 +57,7 @@ CONTACT_SOURCES: dict[str, dict[str, tuple[str, int]]] = {
         "Sweden": ("Sweden", PREM_2021),
         "Thailand": ("Thailand", PREM_2021),
         "United_Kingdom": ("United_Kingdom", PREM_2021),
+        "United_States": ("United_States", PREM_2021),
     },
 }
 CONTACT_SOURCES["own_country"] = {

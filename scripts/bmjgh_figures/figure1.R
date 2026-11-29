@@ -12,7 +12,7 @@ profiles_file <- file.path(result_dir, "infant_outcomes_by_profile.csv")
 baseline_file <- file.path(result_dir, "baseline_infant_deaths_by_horizon.csv")
 check_file <- file.path(result_dir, "baseline_infant_deaths.csv")
 programmes_file <- file.path(result_dir, "baseline_programmes.csv")
-design_file <- "source_data/figures/profile_order.json"
+design_file <- "outputs/core2026/02_sensitivity/mucosal_vaccines/bpze1_policy_20261107/metadata.json"
 countries_long <- c("Brazil", "Japan")
 annual_files <- file.path(long_dir, paste0("annual_", countries_long, "_adopted_unchanged.csv"))
 endpoint_files <- file.path(long_dir, paste0("long_totals_", countries_long, "_adopted_unchanged.csv"))
@@ -33,18 +33,18 @@ for (rows in list(ref, profiles)) {
             all(is.finite(rows$deaths_averted)), all(is.finite(rows$yll_averted)))
 }
 stopifnot(all(ref$profile_id == reference_id), design$profile_ids[5] == reference_id,
-          nrow(ref) == 16, all(table(ref$country, ref$horizon) == 1),
+          nrow(ref) == 18, all(table(ref$country, ref$horizon) == 1),
           setequal(ref$horizon, c(20, 30)), setequal(ref$country, design$countries),
           setequal(profiles$country, design$countries), setequal(profiles$horizon, c(20, 30)),
           setequal(profiles$profile_id, design$profile_ids), length(design$profile_ids) == 17,
           all(table(profiles$country, profiles$horizon, profiles$profile_id) == 1))
 baseline <- read.csv(baseline_file)
 key <- c("country", "horizon")
-stopifnot(nrow(baseline) == 16, !anyDuplicated(baseline[key]), all(baseline$baseline_infant_deaths > 0))
+stopifnot(nrow(baseline) == 18, !anyDuplicated(baseline[key]), all(baseline$baseline_infant_deaths > 0))
 ref <- merge(ref, baseline, by = key)
 ref$percent_baseline_deaths <- 100 * ref$deaths_averted / ref$baseline_infant_deaths
 published <- merge(ref, read.csv(check_file), by = key)
-stopifnot(nrow(ref) == 16, nrow(published) == 8, all(published$horizon == 20),
+stopifnot(nrow(ref) == 18, nrow(published) == 9, all(published$horizon == 20),
           max(abs(published$baseline_infant_deaths - published$infant_deaths)) < 1e-7,
           max(abs(published$percent_baseline_deaths - published$standalone_percent_baseline_deaths)) < 1e-7)
 ref$position <- as.integer(setting(ref$country)) + ifelse(ref$horizon == 20, .16, -.16)
@@ -59,8 +59,8 @@ window_scales <- list(
                      labels = function(x) paste(x, "years"))
 )
 zero_vertical <- geom_vline(xintercept = 0, linewidth = .32, linetype = 2, colour = "#707A80")
-site_axis <- scale_y_continuous(breaks = 1:8, labels = rev(country_levels),
-                                limits = c(.5, 8.5), expand = c(0, 0))
+site_axis <- scale_y_continuous(breaks = 1:9, labels = rev(country_levels),
+                                limits = c(.5, 9.5), expand = c(0, 0))
 signed_axis <- function(breaks, sigma) {
   scale_x_continuous(transform = scales::transform_pseudo_log(sigma = sigma),
                      breaks = breaks, labels = ifelse(abs(breaks) >= 1000, paste0(breaks / 1000, "k"), breaks),
@@ -82,17 +82,17 @@ a <- forest("yll_averted", "A: Discounted infant YLL", "YLL averted (pseudo-log)
 b <- forest("deaths_averted", "B: Infant deaths averted", "Deaths averted (pseudo-log)",
             signed_axis(c(-10, -1, 0, 1, 10, 100), .1))
 cplot <- forest("percent_baseline_deaths", "C: Relative mortality reduction", "Baseline infant deaths averted (%)",
-                scale_x_continuous(breaks = c(-5, 0, 5, 10, 15, 20)), intervals = FALSE)
+                scale_x_continuous(breaks = c(-5, 0, 5, 10, 15, 20, 25, 30)), intervals = FALSE)
 
 attributes <- unique(profiles[c("profile_number", "duration_years", "translation_exponent",
                                 "acquisition_allocation", "clinical_anchor")])
 stopifnot(nrow(attributes) == 17)
 fraction_labels <- c("0" = "0", "0.25" = "¼", "0.5" = "½", "1" = "1")
 profile_strips <- rbind(
-  data.frame(x = attributes$profile_number, y = 11.15, label = as.character(attributes$duration_years)),
-  data.frame(x = attributes$profile_number, y = 10.25,
+  data.frame(x = attributes$profile_number, y = 12.15, label = as.character(attributes$duration_years)),
+  data.frame(x = attributes$profile_number, y = 11.25,
              label = unname(fraction_labels[as.character(attributes$translation_exponent)])),
-  data.frame(x = attributes$profile_number, y = 9.35,
+  data.frame(x = attributes$profile_number, y = 10.35,
              label = unname(fraction_labels[as.character(attributes$acquisition_allocation)]))
 )
 stopifnot(!anyNA(profile_strips))
@@ -101,15 +101,15 @@ heatmap <- function(rows, title) {
   ggplot(rows, aes(profile_number, position)) +
     geom_tile(aes(fill = yll_averted), width = .97, height = .96) +
     geom_vline(xintercept = c(9.5, 15.5), colour = "white", linewidth = .8) +
-    annotate("rect", xmin = 4.51, xmax = 5.49, ymin = .52, ymax = 8.48,
+    annotate("rect", xmin = 4.51, xmax = 5.49, ymin = .52, ymax = 9.48,
              fill = NA, colour = "#242E33", linewidth = .45) +
     geom_text(data = profile_strips, aes(x, y, label = label), inherit.aes = FALSE,
               size = 7.6, size.unit = "pt", family = "Arial", colour = "#334149") +
     scale_x_continuous(breaks = 1:17, labels = sprintf("%02d", 1:17),
                        expand = c(0, 0), limits = c(.49, 17.51)) +
-    scale_y_continuous(breaks = c(1:8, 9.35, 10.25, 11.15),
+    scale_y_continuous(breaks = c(1:9, 10.35, 11.25, 12.15),
                        labels = c(rev(country_levels), "Acq. share", "Exponent", "Years"),
-                       limits = c(.48, 11.73), expand = c(0, 0)) +
+                       limits = c(.48, 12.73), expand = c(0, 0)) +
     scale_fill_gradient2("Discounted infant YLL averted", low = "#953E71", mid = "#FBFAF7",
                          high = "#00736C", midpoint = 0, limits = c(-extent, extent),
                          transform = scales::transform_pseudo_log(sigma = 2),
@@ -126,7 +126,7 @@ profiles_30 <- subset(profiles, horizon == 30)
 d <- heatmap(profiles_20, "D: Vaccine profiles, 20 years")
 e <- heatmap(profiles_30, "E: Vaccine profiles, 30 years")
 
-# The only ten-year profile has a matched three-year counterpart in all eight settings.
+# The only ten-year profile has a matched three-year counterpart in all 8 countriess.
 duration <- subset(profiles, clinical_anchor == "point" & translation_exponent == .5 &
                    acquisition_allocation == .5 & duration_years %in% c(3, 10))
 pair_key <- c("country", "horizon", "clinical_anchor", "translation_exponent",
@@ -134,7 +134,7 @@ pair_key <- c("country", "horizon", "clinical_anchor", "translation_exponent",
               "nasal_coverage", "route")
 pair <- merge(subset(duration, duration_years == 3), subset(duration, duration_years == 10),
               by = pair_key, suffixes = c("_3", "_10"))
-stopifnot(nrow(pair) == 16, !anyDuplicated(pair[key]), all(pair$profile_id_3 == reference_id),
+stopifnot(nrow(pair) == 18, !anyDuplicated(pair[key]), all(pair$profile_id_3 == reference_id),
           all(table(duration$country, duration$horizon, duration$duration_years) == 1))
 duration$window <- factor(duration$horizon, levels = c(20, 30), labels = c("20 years", "30 years"))
 pair$window <- factor(pair$horizon, levels = c(20, 30), labels = levels(duration$window))
@@ -207,4 +207,4 @@ caption <- paste(
   "**F** compares cumulative infant deaths averted with three and ten years of protection at the point AUC estimate, translation exponent 0.5 and equal allocation between acquisition and onward transmission. Lines join durations within each setting and horizon. A, B and F use signed pseudo-log horizontal axes.",
   "**G** shows cumulative infant deaths averted in Brazil and Japan under profile 05. Circles, triangles and squares mark 20, 30 and 50 years. Intervals in A, B and G span the central 95% of 1,000 paired clinical-risk draws conditional on fitted transmission parameters. Intervals in G use cumulative draws."
 )
-save_figure(1, fig, panels, source, caption, width = 190, height = 225)
+save_figure(1, fig, panels, source, caption, width = 190, height = 232)

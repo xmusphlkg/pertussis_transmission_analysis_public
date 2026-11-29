@@ -92,8 +92,8 @@ def main():
                                  ("acquisition_infant_cases_averted", "acquisition_infant_cases")):
                     np.testing.assert_allclose(record[new], getattr(condition, old), atol=.02, rtol=1e-4)
             matched_rows.append(record)
-    assert len(matched_rows) == len(equal_rows) == 16
-    assert sum(row["status"] == "matched" for row in matched_rows) == 12
+    assert len(matched_rows) == len(equal_rows) == 18
+    assert sum(row["status"] == "matched" for row in matched_rows) >= 12
     OUT.mkdir(exist_ok=True, parents=True)
     pd.DataFrame(equal_rows).to_csv(OUT / "equal_strength_infant_outcomes.csv", index=False)
     pd.DataFrame(matched_rows).to_csv(OUT / "matched_infant_outcomes.csv", index=False)

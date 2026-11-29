@@ -56,8 +56,8 @@ coverage_keys <- c("country", "horizon", "nasal_coverage", "mechanism")
 b <- merge(b, a[c(coverage_keys, "profile_id", "strategy_id", "matched_standard_strategy",
                   "maternal_coverage", "tdap_coverage")], by = coverage_keys)
 b$setting <- setting(b$country)
-stopifnot(nrow(a) == 16, all(table(a$setting, a$mechanism) == 1),
-          nrow(b) == 16, all(table(b$setting, b$mechanism) == 1),
+stopifnot(nrow(a) == 18, all(table(a$setting, a$mechanism) == 1),
+          nrow(b) == 18, all(table(b$setting, b$mechanism) == 1),
           all(a$nasal_coverage == pmax(.7, a$tdap_coverage)),
           all(b$q025 <= b$infant_yll & b$infant_yll <= b$q975))
 equal_plot <- function(dat, metric, title, x_title, breaks, intervals = FALSE) {
@@ -72,7 +72,7 @@ equal_plot <- function(dat, metric, title, x_title, breaks, intervals = FALSE) {
   }
   p + geom_point(aes(colour = mechanism, shape = mechanism), size = 1.9) +
     scale_colour_manual(NULL, values = mech_colours) + scale_shape_manual(NULL, values = mech_shapes) +
-    scale_y_continuous(breaks = 1:8, labels = rev(country_levels), limits = c(.5, 8.5),
+    scale_y_continuous(breaks = 1:9, labels = rev(country_levels), limits = c(.5, 9.5),
                        expand = expansion(0)) +
     signed_scale(breaks) + labs(title = title, x = x_title, y = NULL) + figure_theme
 }
@@ -83,7 +83,7 @@ pB <- equal_plot(b, "infant_yll", "B: Infant YLL at equal strength",
                  c(-100, 0, 10, 100, 1000), TRUE)
 
 matched <- primary$status == "matched"
-stopifnot(nrow(primary) == 16, !anyDuplicated(primary[c("country", "horizon")]), sum(matched) == 12,
+stopifnot(nrow(primary) == 18, !anyDuplicated(primary[c("country", "horizon")]), sum(matched) == 14,
           all(matched == (pmin(primary$acquisition_endpoint, primary$onward_endpoint) > 0)),
           max(abs(primary$target_adolescent_cases[matched] -
                   .5 * pmin(primary$acquisition_endpoint, primary$onward_endpoint)[matched])) < 1e-7)
@@ -190,11 +190,11 @@ pE_deaths <- ggplot(root_marks, aes(strength, infant_deaths_averted, colour = ar
   figure_theme + theme(plot.margin = margin(1, 6, 4, 4))
 pE <- wrap_plots(pE_curve, pE_deaths, ncol = 1, heights = c(1.4, 1))
 
-# Retain the failures as explicit cells. The 25 available refit magnitudes use infant-only YLL.
+# Retain the failures as explicit cells. Available refit magnitudes use infant-only YLL.
 refit <- read.csv(input_files["refit"])
 mag <- read.csv(input_files["refit_yll"])
 hist_keys <- c("country", "horizon", "history")
-stopifnot(nrow(refit) == 32, !anyDuplicated(refit[hist_keys]), nrow(mag) == 25,
+stopifnot(nrow(refit) == 36, !anyDuplicated(refit[hist_keys]), nrow(mag) == sum(refit$status == "matched"),
           !anyDuplicated(mag[hist_keys]))
 refit <- merge(refit, mag[c(hist_keys, "target_cases", "difference_infant_yll",
                             "difference_infant_yll_q025", "difference_infant_yll_q975")],
@@ -212,8 +212,8 @@ histories$setting <- setting(histories$country)
 histories$window <- window(histories$horizon)
 histories$fit <- factor(histories$history, levels = c("adopted", "baseline", "recovery_365"),
                 labels = c("Adopted", "Base", "365 d"))
-stopifnot(nrow(histories) == 48, all(table(histories$setting, histories$window, histories$fit) == 1),
-          sum(histories$status == "matched") == 37)
+stopifnot(nrow(histories) == 54, all(table(histories$setting, histories$window, histories$fit) == 1),
+          sum(histories$status == "matched") == sum(primary$status == "matched") + sum(refit$status == "matched"))
 histories$label <- sprintf("%.0f", histories$difference_infant_yll)
 for (digits in 1:2) {
   more_precision <- is.finite(histories$difference_infant_yll) & abs(histories$difference_infant_yll) < 10^(3 - digits)
@@ -247,9 +247,9 @@ caption <- paste(
   "All comparisons use standalone intranasal vaccination, the adult bacterial-load area-under-the-curve (AUC) point estimate, translation exponent 0.5, three-year mean protection and baseline maternal and Tdap programmes. Uptake among eligible adolescents is 70% or baseline adolescent Tdap coverage, whichever is higher.",
   "**A, B** show reported cases averted in adolescents aged 10–19 years and discounted infant years of life lost (YLL) averted over 30 years at full strength. Lines pair acquisition-only and onward-contribution-only protection. Axes are approximately linear near zero and logarithmic at larger magnitudes.",
   "**C** shows a matched reduction of 164 adolescent cases over 30 years in Sweden. Acquisition protection adds 0.32 infant cases and onward protection averts 15.29.",
-  "**D** shows the difference in infant YLL averted (onward minus acquisition) for the 12 primary matches on a signed pseudo-log scale. Targets equal half the smaller full-strength adolescent case reduction when both mechanisms avert cases. NM indicates no positive target. Intervals in B and D span the central 95% of 1,000 clinical-risk draws conditional on fitted transmission history. D uses paired differences.",
+  "**D** shows the difference in infant YLL averted (onward minus acquisition) for the 14 primary matches on a signed pseudo-log scale. Targets equal half the smaller full-strength adolescent case reduction when both mechanisms avert cases. NM indicates no positive target. Intervals in B and D span the central 95% of 1,000 clinical-risk draws conditional on fitted transmission history. D uses paired differences.",
   "**E** shows an alternative 30-year target in Japan of 289.58 adolescent cases averted (dashed line). Lines connect 81 strengths per mechanism, scaling the protected-state log effect. The same three solutions, numbered by increasing strength, appear in both plots. The lower plot gives infant deaths averted relative to current provision.",
   "**F** shows mean onward-minus-acquisition differences in infant YLL averted at targets specific to each setting, horizon and fit. Adopted and 365 d denote the adopted fit and the full refit with 365-day contact recovery. The baseline-recovery refit gave the same displayed values and unmatched comparisons as the adopted fit. Panel data include targets and unrounded results for all three fits."
 )
 save_figure(2, plot, panels, list(A = a, B = b, C = sweden, D = primary_yll, E = japan, F = histories),
-            caption, width = 190, height = 152)
+            caption, width = 190, height = 160)

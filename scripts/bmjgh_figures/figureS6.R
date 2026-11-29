@@ -1,29 +1,24 @@
-source("scripts/bmjgh_figures/supplement_style.R")
+source("scripts/bmjgh_figures/theme.R")
 
-time <- read.csv("source_data/figures/figureS6.csv")
-annual_series <- do.call(rbind,lapply(c('current','nasal'),function(k) {
- d <- time;d$programme <- if(k=='current') 'Current provision' else 'Standalone nasal';d$cases <- d[[paste0(k,'_reported_cases')]];d
-}))
-annual_series$programme <- factor(annual_series$programme,levels=c('Current provision','Standalone nasal'))
-series_cols <- c('Current provision'='#777777','Standalone nasal'='#0072B2')
-annual_panel <- function(country) ggplot(annual_series[annual_series$country==country,],aes(year,cases,colour=programme,linetype=programme))+
- geom_vline(xintercept=2046,colour='#AAAAAA',linewidth=.25,linetype='dotted')+
- geom_line(linewidth=.45)+scale_colour_manual(values=series_cols,name=NULL)+
- scale_linetype_manual(values=c('solid','dashed'),name=NULL)+
- scale_x_continuous(breaks=c(2027,2036,2046,2056),expand=expansion(mult=c(.02,.02)))+
- scale_y_continuous(labels=scales::label_number(scale_cut=scales::cut_short_scale()),expand=expansion(mult=c(.02,.08)))+
- facet_wrap(~country) + labs(x=NULL,y='Annual reported cases')
-cumulative_panel <- function(country) ggplot(time[time$country==country,],aes(year,cumulative_reported_cases_averted))+
- geom_hline(yintercept=0,colour='#777777',linewidth=.25)+
- geom_vline(xintercept=2046,colour='#AAAAAA',linewidth=.25,linetype='dotted')+
- geom_line(colour='#0072B2',linewidth=.5)+
- geom_point(data=time[time$country==country & time$year %in% c(2046,2056),],size=1.6,colour='#0072B2')+
- scale_x_continuous(breaks=c(2027,2036,2046,2056),expand=expansion(mult=c(.02,.02)))+
- scale_y_continuous(breaks=scales::breaks_pretty(n=5),labels=scales::label_number(scale_cut=scales::cut_short_scale()),expand=expansion(mult=c(.10,.10)))+
- labs(x='Calendar year',y='Cumulative reported cases averted')
-ta <- annual_panel('Brazil');tb <- annual_panel('Japan');tc <- cumulative_panel('Brazil');td <- cumulative_panel('Japan')
-tp <- (ta+tb)/(tc+td)+plot_layout(guides='collect')+plot_annotation(tag_levels='a',
- caption='Dotted lines mark 2046, the 20-year endpoint. Positive cumulative differences indicate fewer cases with nasal vaccination.',
- theme=theme(plot.caption=element_text(size=7,hjust=0))) & theme(legend.position='bottom')
-
-export_supplement(tp, "S6", 183, 150)
+input_files <- "outputs/core2026/current_model_accuracy_20261103/period_predictions.csv.gz"
+d <- subset(read.csv(input_files), role == "training")
+d$country <- factor(sub("_", " ", d$country), country_levels)
+stopifnot(all(table(d$country) > 0), all(d$expected_cases >= 0), all(d$observed_cases >= 0),
+          !anyDuplicated(d[c("country", "period_start")]))
+frequency <- c(Australia = "monthly", England = "annual / quarterly", Sweden = "monthly",
+               Japan = "weekly", "New Zealand" = "monthly", China = "monthly",
+               Brazil = "monthly", Thailand = "monthly", "United States" = "annual")
+d$setting <- factor(paste0(d$country, " (", frequency[as.character(d$country)], ")"),
+                    paste0(country_levels, " (", frequency[country_levels], ")"))
+p <- ggplot(d, aes(observed_cases, expected_cases)) +
+  geom_abline(slope = 1, intercept = 0, linetype = "dashed", linewidth = .4, colour = "#747B80") +
+  geom_point(size = 1.35, alpha = .62, colour = bmj_outcome[["Cases"]]) +
+  facet_wrap(~setting, ncol = 3) + coord_equal() +
+  scale_x_continuous(trans = "log1p", breaks = c(0, 10, 1000, 100000),
+                     labels = c("0", "10", "1k", "100k")) +
+  scale_y_continuous(trans = "log1p", breaks = c(0, 10, 1000, 100000),
+                     labels = c("0", "10", "1k", "100k")) +
+  labs(title = "A: Fitted and observed cases", x = "Observed cases per reporting interval", y = "Fitted cases per reporting interval")
+caption <- paste("**Figure S20. Agreement between fitted and observed surveillance counts.**",
+                 "Each point represents one surveillance interval included in fitting. The diagonal marks agreement on identical log(1 + cases) axes, which retain zero counts. Figure S18 shows the timing of these observations.")
+save_figure("S6", p, list(A = p), list(A = d), caption, height = 148)

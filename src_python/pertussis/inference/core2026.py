@@ -69,7 +69,7 @@ from .structure_variants import StructureVariant, aic, get_variant
 # override it without changing the likelihood).
 SUPPORTED_COUNTRIES = (
     "Australia", "Brazil", "China", "Japan", "New_Zealand", "Sweden",
-    "Thailand", "United_Kingdom",
+    "Thailand", "United_Kingdom", "United_States",
 )
 SUPPORTED_REGIONS = ("England",)
 UK_CATCHMENT_FRACTION = 0.89

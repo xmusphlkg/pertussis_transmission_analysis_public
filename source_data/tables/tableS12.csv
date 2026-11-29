@@ -23,3 +23,6 @@ Brazil,365-day contact recovery,-5.112,81.2,2025,39.1,1.371
 Thailand,Matched baseline,+0.000,72.2,2024,77.6,0.799
 Thailand,Gradual import recovery,-0.001,72.2,2024,77.5,0.799
 Thailand,365-day contact recovery,+0.138,70.6,2024,84.9,0.839
+United States,Matched baseline,+0.000,11.2,2025,98.8,1.988
+United States,Gradual import recovery,-0.025,11.2,2025,98.6,1.986
+United States,365-day contact recovery,+1.579,12.4,2025,103.9,2.039

@@ -92,7 +92,7 @@ def main():
                             row[label+'_q025'], row[label+'_q975'] = np.quantile(draw, [.025, .975])
                     rows.append(row)
     results = pd.DataFrame(rows)
-    assert len(results) == 8*17*2*2 and not results.duplicated(['country','profile_id','route','horizon']).any()
+    assert len(results) == 9*17*2*2 and not results.duplicated(['country','profile_id','route','horizon']).any()
     reference = results.query('profile_id == @REFERENCE')
     report = []
     for (country, horizon), group in results[results.route.eq('standalone')].groupby(['country','horizon'], sort=False):

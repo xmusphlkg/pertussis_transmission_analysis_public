@@ -30,7 +30,8 @@
     "New_Zealand",
     "China",
     "Brazil",
-    "Thailand"
+    "Thailand",
+    "United_States"
   ],
   "clinical_input": {
     "metric": "whole_group_arithmetic_auc_ratio",
@@ -460,7 +461,7 @@
   },
   "comparisons": {
     "coverage_grid": "All original maternal coverage levels crossed with positive adolescent nasal coverage levels",
-    "standard_choice_set": "All 73 original standard strategies across the eight settings",
+    "standard_choice_set": "All 73 original standard strategies across the 8 countriess",
     "pairing": "Same history, valuation reference, horizon and clinical/cost draw position",
     "uncertainty": "Clinical/cost intervals are conditional on the specified clinical anchor, bridge, allocation and duration; clinical anchor endpoints are evaluated separately."
   },

@@ -1,0 +1,83 @@
+schema: core2026-country-health-v1
+start_year: 2027
+horizons:
+- 1
+- 3
+- 5
+- 10
+- 20
+budget_doses_per_1000_births: 20.0
+maternal_effective_share: 0.9
+clinical_variant: erlang4_120d_sigma1
+parameter_policy: Independent national inference and draws; shared biological priors
+  retained unless evidence supports differences
+mortality:
+  status: extrapolated_from_reference_country_risk
+  required: National monthly infant-age and case-definition-matched fatality evidence
+  early_age_end_months: 2
+  extrapolation:
+    risk_source_profiles:
+    - Australia
+    - England
+    interpretation: Deaths apply the separately calibrated Australian and English
+      conditional course risks to nationally modelled infant onsets, retaining monthly
+      <2m versus 2-11m infant mortality resolution while cross-checking aggregate
+      annual infant deaths against CDC NNDSS surveillance (mean 4.8 infant deaths/year,
+      2016-2025).
+test_interpretation: Official CDC NNDSS 2016-2024 training and 2025 holdout calibration.
+adolescent_age: 12.0
+adolescent_policy: Existing routine ACIP 11-12 year Tdap booster programme (~90% uptake),
+  represented at age 12
+context: aP primary since 1997; 5-dose childhood DTaP + routine 11-12y Tdap since
+  2006 (~90% uptake); maternal Tdap every pregnancy since Oct 2012 (~55% uptake);
+  2016-2025 official CDC annual total and 6-group age-composition likelihood
+sources:
+  national_policy:
+    url: https://www.cdc.gov/vaccines/hcp/acip-recs/vacc-specific/dtap.html
+    citation: 'CDC ACIP DTaP/Tdap recommendations: infancy (2, 4, 6m), toddler (15-18m),
+      preschool (4-6y), adolescent Tdap (11-12y since 2006), maternal Tdap every pregnancy
+      (since Oct 2012).'
+    ledger: us_extension_20261128
+  cdc_surveillance:
+    url: https://www.cdc.gov/pertussis/php/surveillance/
+    citation: 'CDC Final Pertussis Surveillance Reports 2014-2023 and Provisional
+      Pertussis Surveillance Reports 2024-2025 (NNDSS, 50 states and DC).'
+    ledger: us_extension_20261128
+scenarios:
+  baseline: {}
+  maternal_higher_uptake:
+    programme_updates:
+    - kind: coverage_from_year
+      series: maternal
+      value: 0.7
+      from: 2027
+      source: national_policy
+      evidence_grade: D
+country: United_States
+programme: config/core2026/programmes/United_States.yaml
+observation:
+  case_path: data/processed/country_health_age_20261027/United_States/annual_cases.csv
+  age_path: data/processed/country_health_age_20261027/United_States/age_observations.csv
+  train_start: 2016
+  train_end: 2024
+  holdout_year: 2025
+  case_source_status: independently_verified_official_national_cdc_annual_and_age_reports
+  available_years:
+  - 2014
+  - 2015
+  - 2016
+  - 2017
+  - 2018
+  - 2019
+  - 2020
+  - 2021
+  - 2022
+  - 2023
+  - 2024
+  - 2025
+  age_resolution: six_native_cdc_age_groups
+  date_basis: MMWR reporting year; 2014-2023 final and 2024-2025 provisional official CDC PDFs
+assumptions:
+- Prospective baseline coverage held at 55% maternal and 90% adolescent Tdap
+- Shared passive-protection clinical mechanism is conditional
+- Annual national totals use uniform seasonal phase prior (matching England annual/coarse observation convention)

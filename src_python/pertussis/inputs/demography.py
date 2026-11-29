@@ -53,6 +53,7 @@ COUNTRY_ISO3 = {
     "Sweden": "SWE",
     "Thailand": "THA",
     "United_Kingdom": "GBR",
+    "United_States": "USA",
 }
 
 

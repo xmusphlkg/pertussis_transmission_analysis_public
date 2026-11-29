@@ -72,6 +72,60 @@
     "breakthrough_reporting_ratio": 0.0351905723297895
   },
   "original_projection_directory": "outputs/core2026/v2_common_strategies_eight_candidate_20261102/horizon30/England/coverage_70",
+  "source_hashes": {
+    "scripts/run_current_preserving_strategies_20261103.py": "3d03a5a793cdc1fbf6e44069700b5cb5e27f8dcf9430f4a3877019959f127899",
+    "src_python/pertussis/scenarios/current_preserving.py": "5758d8aa12f475305d2949daa2d7b651234c7f064a06b10af0b67046592883f3",
+    "tests/core2026/test_current_preserving_20261103.py": "4b429fde4bc5f84460504cfb69c1fad45a19db974e7e58a7a41bb3edb8b78b02",
+    "outputs/core2026/v2_joint_cost_yll_full_candidate_20261102/run_spec.json": "f357887c2fb25850c162325aff06482bfd581cbf1a282fb0915e318df26b7d42",
+    "outputs/core2026/v2_common_strategies_eight_candidate_20261102/horizon30/England/coverage_70/complete.json": "a0d3d0f2beab06d27729d1fed30daa1c4888aee8379da5ff19a1cee69b169d63",
+    "outputs/core2026/v2_common_strategies_eight_candidate_20261102/horizon30/England/coverage_70/annual_age_onsets.csv.gz": "51991cad6da4009f978d6b13a7174926008d15e4dbfdc0bc257b8c89241b8730",
+    "outputs/core2026/v2_common_strategies_eight_candidate_20261102/horizon30/England/coverage_70/receipts.csv.gz": "ae6a3614d7e326188723f5ac32308d2132f38b298da161c5f964b587693555b8",
+    "outputs/core2026/v2_migrated_point_fits_20261102/England/run_spec.json": "e9c829d8dbda8682183a5bff1b5e425d14645805798c068b1f22675be7ae183e",
+    "outputs/core2026/v2_migrated_point_fits_20261102/England/complete.json": "5934ee2a5198cccc9132f203934cb32c9908d4eaa436e32a97cdcd28ec596552",
+    "outputs/core2026/v2_migrated_point_fits_20261102/England/fit_summary.csv": "8653c34d8009341becc846d65e807385194f8f13a4aff56afaf65928b76e322b",
+    "src_python/pertussis/scenarios/fitted.py": "80a40322e4dafe7cb3de9f851ad07bae8c97316eeb6583353662e3c472db5456",
+    "src_python/pertussis/model/simulate.py": "94905fc1a279704de560485ff2d01f8a71d4185e6759ba74b73a4afe9adb5e75",
+    "src_python/pertussis/model/kernel.py": "2f42f0213ebe3a05c075c1e9eb0427dea12a2d502194fea140eaa5c2e079b2e2",
+    "src_python/pertussis/scenarios/monthly_reporting.py": "2ed657d7713dfffcdb68ea4197d242865aec0f6ea546fce9a2133333d5d65549",
+    "src_python/pertussis/model/parameters.py": "a01fcbd11d09035df0e4cb5e60caaac089aea3274ae2575e1fc26fa2eadc1378",
+    "src_python/pertussis/model/individual_random.py": "743e33aa004360edf4865bad58281387d68133e6267bcc905dade711ef7c053a",
+    "src_python/pertussis/model/individual_cohort.py": "3ef7759ebdcbb48281576468980598b2ba2c34fb941bcce11c59ae393ee83c2a",
+    "src_python/pertussis/model/ngm.py": "946b36329144cf5b548fb427fb13e69980c67ecc05a945511743790b38cad2b0",
+    "src_python/pertussis/model/clinical_maternal.py": "fab0bda6e03a15d4ae1a3088ffb950470c393c89b61de56d8d8595602ca81372",
+    "src_python/pertussis/model/individual_transmission.py": "63442db4da3ddcac247f71354913f26a3342326577a5af259f516a515da2bd85",
+    "src_python/pertussis/model/maternal.py": "ea1ec8b3c5d04caf873b3d7ac14921e8ac80c3e499edcf047574670b1a0afdb4",
+    "src_python/pertussis/model/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src_python/pertussis/model/tables.py": "4e3c55870d783a9313a9b13bbc901a747b13d1f47e6d2f01a2414938e1afc8f6",
+    "src_python/pertussis/inputs/programme.py": "72f49353724268c45ab7b1ef83509896f77a2c9acc2b9ddb06fa6cef3643d23a",
+    "src_python/pertussis/inputs/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src_python/pertussis/inputs/contacts.py": "9239ec591e6b82b8b2cfd6feb86bd9ec9b9ef0d90b21746af5df2db1ced4e996",
+    "src_python/pertussis/inputs/synthetic.py": "a6a09d8775c0f187b9a75a8732806dca22e7a2c87167c08a07598a77bc85ea63",
+    "src_python/pertussis/inputs/demography.py": "96e79aebc65d19469e20a0b99922aef902b2d605e3550497029d598b34319750",
+    "src_python/pertussis/inputs/england_cover.py": "f49d5c18c29a8cad60111927b24c5c2b4e9a26700601a1d1dd6dd1a796fb10d1",
+    "src_python/pertussis/inputs/england.py": "38c83fe5ba490b7a3c62849a0ec8d9f16aaf7d462c3d97b62c77239df46de5c0",
+    "src_python/pertussis/inputs/bundle.py": "54c417a3defc4dab0880700864bc14ec9fa3fdd0365cfafe861f6115129efe7c",
+    "src_python/pertussis/grid.py": "a2008af9bd0d062d55716fdd4fdd3876f69fe64ec6cf61709ba6422eb8895152",
+    "src_python/pertussis/states.py": "660445ec4ce2203409561c716d81ce7542d6acc44115686e1018cbb37b3f5a64",
+    "src_python/pertussis/scenarios/common_strategies.py": "08aa022ca4e063f33a4796cc70b0acfe94c2a0e8d8cf933d0b0496834b9a1906",
+    "src_python/pertussis/scenarios/programme_scenarios.py": "3f03797298f581af396bf5b1e68b266ec2d956969e04ca634d13ea50821db4d3",
+    "src_python/pertussis/scenarios/overlapping_booster.py": "b45988b1f8a87c7c6f5736cd56a497bc114cf9e504e4d87b8120fa3b85aebb9e",
+    "scripts/run_core2026_common_strategies.py": "3ec6658d6eeb24d4a7fa941da567abcd782e2c55a216c7847ca95154707e1ebb"
+  },
+  "recorded_source_revisions_requiring_current_replay": {
+    "src_python/pertussis/scenarios/fitted.py": {
+      "saved_projection_sha256": "9e4512e24a3016a4f51a13e9297e8eb0a52ebff05cbc985ee12c06f4d341ffa9",
+      "executed_sha256": "80a40322e4dafe7cb3de9f851ad07bae8c97316eeb6583353662e3c472db5456"
+    },
+    "scripts/run_core2026_common_strategies.py": {
+      "saved_projection_sha256": "2d32a877f4bba313543da6b277dbc7c4b4e3fcab330ef607779e53a4fde4607e",
+      "executed_sha256": "3ec6658d6eeb24d4a7fa941da567abcd782e2c55a216c7847ca95154707e1ebb"
+    }
+  },
+  "history_and_input_seconds": 6.745389498304576,
+  "total_seconds": 13.263327929191291,
+  "current_replay": "30 yearly onset grids and maternal/adolescent receipts match saved compatible current; zero-target replay is bitwise identical",
+  "receipt_definition": "Total vaccinated pregnancies and kernel scheduled target-age Tdap receipts for each scenario. Incremental doses require subtraction of current. Existing infant/child events preserved; raw receipt ledger retained for all dose kinds.",
+  "projection_definition": "Joint nonlinear transmission simulation for every unique grid point, shared pre-2027 history; no event deletion and no existing coverage reduction.",
   "npz_axes": {
     "onsets": [
       "strategy",
@@ -85,6 +139,16 @@
       "year_2027_2056"
     ]
   },
-  "receipt_definition": "Total vaccinated pregnancies and kernel scheduled target-age Tdap receipts for each scenario. Incremental doses require subtraction of current. Existing infant/child events preserved; raw receipt ledger retained for all dose kinds.",
-  "projection_definition": "Joint nonlinear transmission simulation for every unique grid point, shared pre-2027 history; no event deletion and no existing coverage reduction."
+  "scope": "Encoded schedules retained, not independently verified contemporary national policy. Fixed candidate fits, Japan official-age corrected; six-country noninfant mortality gap unchanged. No health/economic valuation performed here.",
+  "output_sha256": {
+    "monthly_age_onsets.csv.gz": "b6a9890fb0b8efe1cdec2c9aa7a53b93cd66717cec8aff2093ec5808b58599a3",
+    "population_births.csv": "aa2912d66908ddbcba42390a2bf2746c92c22f886c171a88bc3469cdc7ef3956",
+    "strategy_catalog.csv": "6924ea935f9b52dde9fffaecc9f114c4d4a247ff5fc2b6196bd256618ca7ab89",
+    "projection_arrays.npz": "32d15a648cc65069280a9e5d515a4324c9def27a5302da8d2629d50d818cbdcf",
+    "annual_age_onsets.csv.gz": "630a7877a1772d2931226163d61249e910e540b87e43ca50059602ce8807cead",
+    "annual_cases.csv": "ef466aa2cb6bdcaefc060c4f85734b4ca76595fa00e5996a6d9176960a42fcf6",
+    "receipts.csv.gz": "416e478435fef9cc1b86157da8161bf1ea4219578487ec9f7ad1f3d30df51578",
+    "aliases.csv": "af0e3ed0adee876e11adee20c183cd6eca62d5c3e3ae777cf77f0558061741a5",
+    "monthly_cases.csv.gz": "ebb534dbded94061699a22ae15498878c613f8caeda709582cb3a6a48258693f"
+  }
 }

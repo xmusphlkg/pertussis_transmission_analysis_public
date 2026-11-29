@@ -25,13 +25,15 @@ from src_python.pertussis.scenarios.monthly_reporting import monthly_reported_ca
 from src_python.pertussis.scenarios.programme_scenarios import _target_event
 from src_python.pertussis.states import TDAP_BOOSTER, MODEL_VERSION
 
-COUNTRIES = ('Australia','England','Sweden','Japan','New_Zealand','China','Brazil','Thailand')
+COUNTRIES = ('Australia','England','Sweden','Japan','New_Zealand','China','Brazil','Thailand','United_States')
 START, END = 2027, 2057
 BASE = ROOT/'outputs/core2026'
 OUT = BASE/'current_preserving_strategies_20261103'
 def source_for(country):
     """Locate the historical current-programme comparator for the adopted fit."""
     reference = json.loads((OUT / country / 'complete.json').read_text())
+    if 'original_projection_directory' not in reference:
+        return OUT / country, reference
     folder = ROOT / reference['original_projection_directory']
     info = json.loads((folder/'complete.json').read_text())
     if country == 'Japan' and 'official_age' not in info['fit_directory']:

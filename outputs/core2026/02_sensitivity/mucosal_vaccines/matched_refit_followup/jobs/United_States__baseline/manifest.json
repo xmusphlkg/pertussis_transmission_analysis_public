@@ -1,0 +1,41 @@
+{
+  "country": "United_States",
+  "history": "baseline",
+  "fit_directory": "outputs/core2026/04_covid/full_refit_20261105T070745Z/United_States/baseline",
+  "seconds": 65.84570940677077,
+  "reused_projection_trajectories": 3,
+  "history_replays": 1,
+  "new_projection_integrations": 24,
+  "matched_conditions": 2,
+  "input_files": [
+    "config/core2026/economics/costs_unified_provenance_20261102.yaml",
+    "config/core2026/economics/severity_revised_sensitivity_20261103.yaml",
+    "config/extensions/bpze1_policy_20261107.json",
+    "data/processed/economics_20261029/wpp2024_life_tables_2024_8countries.csv",
+    "data/raw/covid_npi_contact_reduction_timeline.csv",
+    "data/raw/external/WPP data.csv",
+    "data/raw/external/core2026_prem_contact_matrices_by_location_16.csv",
+    "data/raw/external/core2026_prem_reference_population_16.csv",
+    "data/raw/external/wpp2024_population_by_age_sex_1990_2050.csv",
+    "outputs/core2026/01_primary/v2_us_official_fit_20261128/United_States/programme_snapshot.yaml",
+    "outputs/core2026/02_sensitivity/review_round4/refits_United_States.csv",
+    "outputs/core2026/02_sensitivity/review_round4/refits_United_States_baseline.npz",
+    "outputs/core2026/02_sensitivity/review_round4/refits_United_States_manifest.json",
+    "outputs/core2026/04_covid/full_refit_20261105T070745Z/United_States/baseline/complete.json",
+    "outputs/core2026/04_covid/full_refit_20261105T070745Z/United_States/baseline/fit_summary.csv",
+    "outputs/core2026/04_covid/full_refit_20261105T070745Z/United_States/baseline/run_spec.json",
+    "outputs/core2026/04_covid/full_refit_20261105T070745Z/policy/projections/baseline/United_States/complete.json",
+    "outputs/core2026/90_history/cross_setting/programme_scenarios_20261029/England_risk_2001_2023/risk_draws.csv.gz",
+    "outputs/core2026/current_preserving_strategies_20261103/United_States/complete.json",
+    "scripts/analyse_matched_refit_followup_20261113.py",
+    "scripts/analyse_review_revision_20261110.py",
+    "scripts/analyse_review_round4_20261112.py",
+    "scripts/build_bpze1_policy_design_20261107.py",
+    "scripts/evaluate_current_preserving_strategies_20261103.py"
+  ],
+  "output_files": [
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/matched_refit_followup/jobs/United_States__baseline/summary.csv",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/matched_refit_followup/jobs/United_States__baseline/trajectories.npz",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/matched_refit_followup/jobs/United_States__baseline/paired_draws.npz"
+  ]
+}

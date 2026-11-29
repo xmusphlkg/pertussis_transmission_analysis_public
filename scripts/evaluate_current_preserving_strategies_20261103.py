@@ -267,7 +267,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--projection-root', type=Path, default=BASE/'current_preserving_strategies_20261103')
     p.add_argument('--output-dir', type=Path, default=BASE/'current_preserving_economics_20261103')
-    p.add_argument('--countries', nargs='+', default=['Australia', 'England', 'Sweden', 'Japan', 'New_Zealand', 'China', 'Brazil', 'Thailand'])
+    p.add_argument('--countries', nargs='+', default=['Australia', 'England', 'Sweden', 'Japan', 'New_Zealand', 'China', 'Brazil', 'Thailand', 'United_States'])
     p.add_argument('--n-draws', type=int, default=1000)
     p.add_argument('--severity', type=Path, default=SEV)
     p.add_argument('--costs', type=Path, default=COST)

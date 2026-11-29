@@ -1,5 +1,10 @@
-Years,Positive DALY gains / 36,Positive infant-survival gains / 36,"DALYs, minimum","DALYs, maximum","Infant deaths averted, minimum","Infant deaths averted, maximum"
-20,31,26,-74.14,1328,-8.058,59.3
-30,32,26,-157.9,1315,-16.12,74.51
-40,34,28,-89.57,1165,-16.65,66.48
-50,35,27,-96.13,1029,-25.06,57.3
+Setting,Fit years,"Fit WAPE, %",Training age TV,Later year,"Later WAPE, %",Later age TV,"Later peak delay, days"
+Australia,2016–2025,26.32,0.197,Not available,—,—,—
+England,2016–2025,34.22,0.09525,Not available,—,—,—
+Sweden,2016–2024,34.81,0.1265,2025,317.6,0.1045,0
+Japan,2018–2023,26.62,0.1714,2024,114.2,0.2106,63
+New Zealand,2016–2024,27.73,0.1381,2025,172.3,—,59
+China,2016–2024,111.4,0.08831,2025,29.81,—,120
+Brazil,2010–2024,86.54,0.2028,2025,23.8,0.2152,0
+Thailand,2016–2023,72.15,0.2861,2024,77.62,0.2157,213
+United States,2016–2024,11.23,0.1406,2025,98.77,0.1399,0

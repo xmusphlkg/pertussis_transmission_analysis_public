@@ -1,17 +1,10 @@
-Setting,Years,Expected nmb,Optimality frequency,Conditional EVPI
-Australia,20,7.672e+06,0.999,4664
-Australia,30,3.862e+07,0.999,8931
-Brazil,20,2.24e+07,1,3.725e-08
-Brazil,30,2.046e+05,0.936,4778
-China,20,5.284e+07,0.997,1.172e+05
-China,30,5.417e+07,0.997,1.982e+05
-England,20,1.706e+07,1,0
-England,30,1.093e+07,1,0
-Japan,20,4.503e+07,0.944,2.355e+06
-Japan,30,1.031e+07,0.947,3.173e+06
-New Zealand,20,7.558e+05,0.834,9.377e+04
-New Zealand,30,1.322e+06,0.831,1.294e+05
-Sweden,20,3.879e+06,0.837,4.983e+05
-Sweden,30,2.311e+06,0.782,9.482e+05
-Thailand,20,0,0.619,5.015e+04
-Thailand,30,7.586e+05,0.999,112.7
+Country,Best expansion at highest source point,Included DALYs averted,Cost (million Int\$),Expected NHB
+Australia,M 70%; A 75%,25.25,15.23,-84.98
+England,M 90%; A 0%,176.48,78.24,-532.70
+Sweden,M 70%; A 90%,50.03,12.51,-19.46
+Japan,M 50%; A 0%,"1,787.92",384.87,"-1,829.74"
+New Zealand,M 90%; A 80%,18.50,3.85,-9.67
+United States,M 70%; A 90%,614.00,633.72,"-4,279.42"
+China,M 50%; A 0%,"25,117.38","2,344.35","-117,037.58"
+Brazil,M 90%; A 0%,967.03,248.75,"-11,388.90"
+Thailand,M 70%; A 0%,52.84,113.13,"-4,730.61"

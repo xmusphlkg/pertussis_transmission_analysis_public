@@ -31,3 +31,7 @@ Thailand,baseline,20,no positive endpoint overlap,—,—,—,—,—,—,—,�
 Thailand,baseline,30,matched,13.5217,0.67063,0.279777,67.8967,2.27123,14.7245,4.03295,32.7315
 Thailand,recovery 365,20,no positive endpoint overlap,—,—,—,—,—,—,—,—
 Thailand,recovery 365,30,matched,0.972743,0.941348,0.023618,33.0943,-1.40882,5.53431,-8.87399,21.3813
+United States,baseline,20,matched,10588.7,0.362057,0.303949,5120.15,4002.25,121.225,90.1248,181.474
+United States,baseline,30,matched,11871.2,0.344481,0.276834,4902.53,3317.56,150.28,111.57,225.634
+United States,recovery 365,20,matched,11514.6,0.374008,0.314777,5424.45,4243.13,130.614,96.8368,196.794
+United States,recovery 365,30,matched,12829.9,0.357363,0.28884,5178.02,3491.45,162.182,120.064,245.162

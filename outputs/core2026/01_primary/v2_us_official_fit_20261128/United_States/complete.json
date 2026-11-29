@@ -1,0 +1,5 @@
+{
+  "best_start": 1,
+  "selection": "training posterior objective, not holdout",
+  "all_starts_finished": true
+}

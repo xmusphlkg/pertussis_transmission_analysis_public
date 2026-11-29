@@ -1,24 +1,26 @@
 source("scripts/bmjgh_figures/theme.R")
-
-input_files <- "outputs/core2026/current_model_accuracy_20261103/period_predictions.csv.gz"
-d <- subset(read.csv(input_files), role == "training")
-d$country <- factor(sub("_", " ", d$country), country_levels)
-stopifnot(all(table(d$country) > 0), all(d$expected_cases >= 0), all(d$observed_cases >= 0),
-          !anyDuplicated(d[c("country", "period_start")]))
-frequency <- c(Australia = "monthly", England = "annual / quarterly", Sweden = "monthly",
-               Japan = "weekly", "New Zealand" = "monthly", China = "monthly",
-               Brazil = "monthly", Thailand = "monthly")
-d$setting <- factor(paste0(d$country, " (", frequency[as.character(d$country)], ")"),
-                    paste0(country_levels, " (", frequency[country_levels], ")"))
-p <- ggplot(d, aes(observed_cases, expected_cases)) +
-  geom_abline(slope = 1, intercept = 0, linetype = "dashed", linewidth = .4, colour = "#747B80") +
-  geom_point(size = 1.35, alpha = .62, colour = bmj_outcome[["Cases"]]) +
-  facet_wrap(~setting, ncol = 4) + coord_equal() +
-  scale_x_continuous(trans = "log1p", breaks = c(0, 10, 1000, 100000),
-                     labels = c("0", "10", "1k", "100k")) +
-  scale_y_continuous(trans = "log1p", breaks = c(0, 10, 1000, 100000),
-                     labels = c("0", "10", "1k", "100k")) +
-  labs(title = "A: Fitted and observed cases", x = "Observed cases per reporting interval", y = "Fitted cases per reporting interval")
-caption <- paste("**Figure S20. Agreement between fitted and observed surveillance counts.**",
-                 "Each point represents one surveillance interval included in fitting. The diagonal marks agreement on identical log(1 + cases) axes, which retain zero counts. Figure S18 shows the timing of these observations.")
-save_figure("S20", p, list(A = p), list(A = d), caption, height = 110)
+input_files <- "outputs/core2026/02_sensitivity/review_round2/price_boundaries.csv"
+z <- subset(read.csv(input_files),
+            burden == "reported_uniform" & mortality_scope == "infant_only")
+z$setting <- factor(gsub("_", " ", z$country), levels = country_levels)
+z$period <- factor(z$horizon, levels = c(20, 30), labels = c("20 years", "30 years"))
+stopifnot(nrow(z) == 216)
+show_route <- function(d, title) {
+  ggplot(d, aes(threshold / 1000, price_ceiling, colour = period, shape = period)) +
+    geom_hline(yintercept = 0, linewidth = .28, linetype = 2) +
+    geom_linerange(aes(ymin = price_ceiling_q025, ymax = price_ceiling_q975), linewidth = .38) +
+    geom_point(size = 1.25) +
+    facet_wrap(~setting, ncol = 3, scales = "free") +
+    scale_colour_manual(NULL, values = c("#466F85", "#B87934")) +
+    scale_shape_manual(NULL, values = c(16, 17)) +
+    labs(x = "Valuation per DALY averted (thousand 2024 Int$)", y = "Ceiling (2024 Int$/dose)",
+         title = title)
+}
+data <- list(A = subset(z, route == "standalone"), B = subset(z, route == "coadmin"))
+panels <- list(A = show_route(data$A, "A: Standalone cost ceilings"), B = show_route(data$B, "B: Coadministration cost ceilings"))
+plot <- wrap_plots(panels, ncol = 1, guides = "collect") &
+  theme(legend.position = "bottom")
+caption <- c("**Figure S16. Delivered-cost ceilings and conditional intervals at every sourced valuation.**", "",
+  paste("Points show means for standalone (A) or coadministered (B) intranasal vaccination. Lines give 2.5th–97.5th percentiles from 1,000 paired clinical and cost draws conditional on fixed transmission parameters and the programmes defining the mean ceiling.",
+        "The 54 valuation records are setting-specific. Records with identical numerical valuations overlap. Each setting has its own scales. All comparisons include infant deaths and all-age reported-case morbidity. The dashed line marks zero delivered cost."))
+save_figure("S20", plot, panels, data, caption, height = 210)

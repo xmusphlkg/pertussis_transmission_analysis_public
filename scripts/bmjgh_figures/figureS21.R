@@ -1,33 +1,27 @@
 source("scripts/bmjgh_figures/theme.R")
-
-input_files <- c("outputs/core2026/02_sensitivity/review_round3/validation_windows.csv",
-                 "outputs/core2026/japan_2025_followup_20261104/window_metrics.csv")
-v <- read.csv(input_files[1], na.strings = c("", "Not available"))
-v <- subset(v, !is.na(later_predicted_observed))
-rapid <- subset(read.csv(input_files[2]), window == "2025_rapid")
-stopifnot(nrow(v) == 6, nrow(rapid) == 1)
-d <- data.frame(country = v$country, year = as.character(v$later_window),
-                ratio = v$later_predicted_observed, delay = v$peak_delay_days)
-d <- rbind(d, data.frame(country = "Japan", year = "2025 (rapid reports)",
-                         ratio = rapid$expected_observed_ratio, delay = rapid$peak_midpoint_delay_days))
-d$country <- factor(sub("_", " ", d$country), country_levels)
-d <- d[order(d$country, d$year), ]
-d$setting <- factor(paste(d$country, d$year, sep = ", "), rev(paste(d$country, d$year, sep = ", ")))
-a <- ggplot(d, aes(ratio, setting)) +
-  geom_vline(xintercept = 1, linewidth = .4, linetype = "dashed", colour = "#777D82") +
-  geom_segment(aes(x = 1, xend = ratio, yend = setting), linewidth = .75, colour = "#B6C7D0") +
-  geom_point(colour = bmj_outcome[["Cases"]], size = 2.3) +
-  scale_x_log10(breaks = c(.2, .5, 1, 2, 4), labels = c("0.2", "0.5", "1", "2", "4")) +
-  labs(title = "A: Predicted and observed case totals", x = "Predicted / observed", y = NULL)
-b <- ggplot(d, aes(delay, setting)) +
-  geom_vline(xintercept = 0, linewidth = .4, linetype = "dashed", colour = "#777D82") +
-  geom_segment(aes(x = 0, xend = delay, yend = setting), linewidth = .75, colour = "#B6C7D0") +
-  geom_point(colour = bmj_outcome[["Cases"]], size = 2.3) +
-  scale_x_continuous(breaks = c(-180, -90, 0, 90, 180)) +
-  labs(title = "B: Difference in peak timing", x = "Predicted minus observed peak (days)", y = NULL)
-figure <- a | b
-caption <- paste("**Figure S21. Case totals and peak timing in later surveillance.**",
-  "**A**, Ratio of predicted to observed cases in each surveillance year excluded from fitting.",
-  "**B**, Difference between the midpoints of the predicted and observed peak reporting intervals. Positive values denote later predicted peaks.",
-  "Japan’s 2025 rapid-report series is shown separately from its 2024 surveillance comparison. At least one peak occurred at the window edge in each comparison except Japan in 2025. Australia and England had no later surveillance year in this analysis.")
-save_figure("S21", figure, list(A = a, B = b), list(A = d, B = d), caption, height = 91)
+input_files <- "outputs/core2026/02_sensitivity/review_round2/price_boundaries.csv"
+z <- subset(read.csv(input_files),
+            burden == "reported_uniform" & country %in% c("Brazil", "Thailand"))
+z$scope <- factor(z$mortality_scope, levels = c("infant_only", "included"), labels = c("Infant deaths", "All-age deaths"))
+z$condition <- factor(paste(z$country, z$horizon, "years"), levels = c("Brazil 20 years", "Brazil 30 years",
+                                                                       "Thailand 20 years", "Thailand 30 years"))
+stopifnot(nrow(z) == 128)
+show_scope <- function(d, title) {
+  ggplot(d, aes(threshold / 1000, price_ceiling, colour = scope, shape = scope)) +
+    geom_point(size = 1.8, stroke = .5) +
+    facet_wrap(~condition, ncol = 2, scales = "free") +
+    scale_colour_manual(NULL, values = c("#466F85", "#B87934")) +
+    scale_shape_manual(NULL, values = c(16, 2)) +
+    labs(x = "Valuation per DALY averted (thousand 2024 Int$)", y = "Ceiling (2024 Int$/dose)",
+         title = title)
+}
+data <- list(A = subset(z, route == "standalone"), B = subset(z, route == "coadmin"))
+panels <- list(A = show_scope(data$A, "A: Standalone cost ceilings by mortality scope") + geom_hline(yintercept = 0, linewidth = .28, linetype = 2),
+               B = show_scope(data$B, "B: Coadministration cost ceilings by mortality scope"))
+plot <- wrap_plots(panels, ncol = 1, guides = "collect") &
+  theme(legend.position = "bottom")
+caption <- c("**Figure S17. Sensitivity of delivered-cost ceilings to the ages included in mortality estimates.**", "",
+  paste("Points show the expected ceiling for standalone (A) and coadministered (B) delivery when infant deaths or all-age deaths contribute to valued health gains.",
+        "Brazil and Thailand had mortality estimates for older ages. All comparisons include morbidity from reported cases at all ages.",
+        "Each facet has its own scales. Records with identical numerical valuations overlap. The dashed line marks zero for standalone delivery. Coadministration ceilings were negative throughout."))
+save_figure("S21", plot, panels, data, caption, height = 196)

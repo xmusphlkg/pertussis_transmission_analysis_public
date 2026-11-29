@@ -15,5 +15,6 @@
       "max_projected_gradient": 0.009104473974730354
     }
   ],
-  "selection": "lowest feasible training objective; no holdout selection"
+  "selection": "lowest feasible training objective; no holdout selection",
+  "scope": "official age aggregates, one local diagnostic; no posterior or blind validation"
 }

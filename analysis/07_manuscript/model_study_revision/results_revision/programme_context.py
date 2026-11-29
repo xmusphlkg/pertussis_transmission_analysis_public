@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[4]
 DATA = ROOT / 'outputs/core2026'
 OUT = DATA / '07_manuscript/model_study_revision/results_revision'
 PROGRAMMES = DATA / 'current_preserving_strategies_20261103'
-SETTINGS = ('Australia', 'England', 'Sweden', 'Japan', 'New_Zealand', 'China', 'Brazil', 'Thailand')
+SETTINGS = ('Australia', 'England', 'Sweden', 'Japan', 'New_Zealand', 'China', 'Brazil', 'Thailand', 'United_States')
 AGES = ['infant_0', 'child_1_9', 'adolescent_10_19', 'adult_20plus']
 
 
@@ -41,7 +41,7 @@ def main():
             np.testing.assert_allclose(difference.infant_0, row.reported_cases_averted)
             effects.append(dict(country=country, programme=programme, **difference[AGES + ['all_ages']].to_dict(),
                                 infant_deaths_averted=row.deaths_averted, infant_yll_averted=row.yll_averted))
-    assert len(effects) == 10
+    assert len(effects) == 11
     pd.DataFrame(baseline).to_csv(OUT / 'baseline_programmes.csv', index=False)
     pd.DataFrame(effects).to_csv(OUT / 'standard_expansions.csv', index=False)
 

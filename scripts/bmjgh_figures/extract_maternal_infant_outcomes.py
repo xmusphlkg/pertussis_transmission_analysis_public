@@ -73,7 +73,7 @@ if __name__ == "__main__":
     baseline = data.query("maternal_coverage == maternal_baseline")
     ref = baseline.merge(pd.read_csv(RESULTS / "infant_outcomes_reference.csv"),
                          on=["country", "strategy_id", "comparator", "horizon"], validate="one_to_one")
-    assert len(countries) == 8 and len(ref) == 32
+    assert len(countries) == 9 and len(ref) == 36
     np.testing.assert_allclose(ref[["infant_yll_averted", "yll_q025", "yll_q975"]],
                                ref[["yll_averted", "yll_averted_q025", "yll_averted_q975"]], atol=1e-6)
     data.to_csv(RESULTS / "maternal_coverage_infant_outcomes.csv", index=False)

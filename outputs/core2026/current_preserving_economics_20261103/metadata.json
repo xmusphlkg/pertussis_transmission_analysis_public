@@ -138,13 +138,60 @@
       ],
       "mortality_overlay": "existing_national_CFR_no_overlay",
       "rate": 0.03
+    },
+    {
+      "country": "United_States",
+      "start_year": 2027,
+      "risk_path": "outputs/core2026/programme_scenarios_20261029/England_risk_2001_2023/risk_draws.csv.gz",
+      "inpatient_basis": "day_cost_times_borrowed_child_LOS",
+      "hospital_scope": "Sweden_historical_survivor_under_6m_else_explicit_country_or_Brazil_donor",
+      "fixed_transmission": true,
+      "reference": "current",
+      "morbidity_factorial": [
+        "reported_uniform",
+        "reported_differentiated",
+        "symptomatic_uniform",
+        "symptomatic_differentiated"
+      ],
+      "mortality_overlay": "borrowed_noninfant_CFR_sensitivity_not_national_estimate",
+      "rate": 0.03
     }
   ],
   "currency": "2024_international_dollars",
+  "sha256": {
+    "outputs/core2026/current_preserving_strategies_20261103/Japan/projection_arrays.npz": "8efdae2ad880dbe48da452572fb55b8fc7dbe2cafa0a8c14c6dcb9cfeaa6cb26",
+    "outputs/core2026/current_preserving_strategies_20261103/Sweden/complete.json": "a14964688c9893e4fa7b857cb118c2553444537b30d0cda63d24e064e390227f",
+    "outputs/core2026/current_preserving_strategies_20261103/Australia/complete.json": "fde6c5ad738af31a56cd6e566d526d15a5892abd62b404e3914c76bb56f518d3",
+    "outputs/core2026/current_preserving_strategies_20261103/Japan/complete.json": "bc61545d44ada3b1dd2ceb5ecde58e024e678b206187c780e3959d41a3c3a79d",
+    "outputs/core2026/current_preserving_strategies_20261103/Sweden/projection_arrays.npz": "7d696ed6255100e06322211688a9f63e22625edb7c8f87db35ce3fdf67478642",
+    "scripts/evaluate_current_preserving_strategies_20261103.py": "985db139c1575f8ffcb814d8b5d8b5ac13e577a28d9367e3e91c6dae3a550c3e",
+    "outputs/core2026/current_preserving_strategies_20261103/Australia/projection_arrays.npz": "52d8921210aa38109028d8fba5d52cdb973b83bd711bef800b8c7db54cae5689",
+    "outputs/core2026/v2_australia_mortality_20261102/risk_draws.csv.gz": "bd9aaeab3d2a136d076a9a6542c9085479a0f6e8ccbbb8c38c49bb79cbe10d9e",
+    "outputs/core2026/current_preserving_strategies_20261103/Brazil/complete.json": "9cfb8e9a14002a1f2d53969bfe3f9a768fb54703aeee380ee49f43c5f24af126",
+    "src_python/pertussis/scenarios/monthly_reporting.py": "2ed657d7713dfffcdb68ea4197d242865aec0f6ea546fce9a2133333d5d65549",
+    "scripts/revise_clinical_inputs_20261103.py": "629fe07bf4dfdb0bd74d67fdd77dd27cba196ac9cb45907d2b2a2663b9121208",
+    "outputs/core2026/programme_scenarios_20261029/England_risk_2001_2023/risk_draws.csv.gz": "b30141a9c2bbe2fb75989e49fc384d1637fafe07b23f4242cc7c659c7b8c3e41",
+    "outputs/core2026/current_preserving_strategies_20261103/England/projection_arrays.npz": "32d15a648cc65069280a9e5d515a4324c9def27a5302da8d2629d50d818cbdcf",
+    "outputs/core2026/current_preserving_strategies_20261103/Thailand/projection_arrays.npz": "277d7a823836b258dc54c4e3222ca42530ad47eda941800545c94dfc2af649f6",
+    "data/processed/economics_20261029/wpp2024_life_tables_2024_8countries.csv": "4975701cf6de9a14c799d89ca3c9d8745134fd8a6e269d27bc6369c2fc392892",
+    "outputs/core2026/current_preserving_strategies_20261103/Brazil/projection_arrays.npz": "1c3f10ce7cd4b39a76f9118af1265d8ba1b0ca273d6963233bc5868c98a4d2e0",
+    "src_python/pertussis/economics/monthly_age_severity.py": "0e87e1d24f48401d97544a2ee092999893b1a82669415a7af3e609acadec6859",
+    "outputs/core2026/current_preserving_strategies_20261103/China/complete.json": "43a859850bb40decbe9c0666ce68888984a83373e2884790f3758cd695e08fc6",
+    "outputs/core2026/current_preserving_strategies_20261103/Thailand/complete.json": "ddace4b05cbbbf48355a281f032be2c3e19aee8bf92b0603bf6f2c1970a74aa0",
+    "config/core2026/economics/severity_revised_sensitivity_20261103.yaml": "94b9a5ba29287121a270e708eaf7010828217986444ddeffda3ed600070da32f",
+    "outputs/core2026/current_preserving_strategies_20261103/England/complete.json": "1c260f5e3aef9afe9dc5e886f6be9856fa57a42596c886b803e806826bd89e4d",
+    "outputs/core2026/current_preserving_strategies_20261103/China/projection_arrays.npz": "3fce1d243f4fac2b9d6087a47cc7e87233e00e6ffca6f7371255ff7c7027d128",
+    "outputs/core2026/current_preserving_strategies_20261103/New_Zealand/projection_arrays.npz": "42556b43e4082056d83818e5ad7c7d4e5c2c15530fcc3a728c7a3e6b8fe2c633",
+    "outputs/core2026/current_preserving_strategies_20261103/New_Zealand/complete.json": "459d350c190cc7cfde673f5cc24099d15e3dff9ce66008055c7ebf03901b278e",
+    "config/core2026/economics/costs_unified_provenance_20261102.yaml": "58dd42b991344e9c52f4f9af3093c85dc15040a5e46379d4c996727a67e35e31"
+  },
   "limitations": [
     "fixed candidate transmission parameters",
     "historical Swedish survivor-cohort hospital risk",
     "unvalidated donor transfer in noninfant mortality sensitivity",
     "cost assumptions and age extrapolations"
+  ],
+  "output_files": [
+    "United_States_paired.csv.gz"
   ]
 }

@@ -1,10 +1,9 @@
-Setting,Intervals,Fit years,"Fit WAPE, %",Later year,"Later WAPE, %",Predicted/observed,"Peak delay, days",Peak year,Peak at edge,Total bias
-Australia,monthly,2016–2025,26.32,Not available,—,—,—,Not available,—,Not available
-England,Annual / quarterly,2016–2025,34.22,Not available,—,—,—,Not available,—,Not available
-Sweden,monthly,2016–2024,34.81,2025,317.6,4.176,0,2025,True,overprediction
-Japan,weekly,2018–2023,26.62,2024,114.2,2.142,63,2024,True,overprediction
-New Zealand,monthly,2016–2024,27.73,2025,172.3,2.723,59,2025,True,overprediction
-China,monthly,2016–2024,111.4,2025,29.81,0.7574,120,2025,True,underprediction
-Brazil,monthly,2010–2024,86.54,2025,23.8,1.019,0,2025,True,overprediction
-Thailand,monthly,2016–2023,72.15,2024,77.62,0.7991,213,2024,True,underprediction
-Japan (separate rapid-report extension),weekly,2018–2023,26.62,2025,82,0.2091,-168,2025,False,underprediction
+Mean duration (years),Horizon (years),Maternal coverage (%),Nasal coverage (%),Maximum nasal cost (Int\$/dose),"Included DALYs averted, mean (95% UI)",Infant deaths averted
+1,20,0,90,−0.997,−89.56 (−120.99 to −50.86),−7.377
+1,30,0,50,1.368,90.33 (65.99 to 127.89),5.362
+3,20,0,90,3.957,374.33 (296.70 to 456.52),16.076
+3,30,0,50,1.250,81.17 (59.03 to 115.85),2.128
+6,20,0,90,9.148,"851.88 (673.46 to 1,038.74)",40.595
+6,30,0,50,0.826,51.93 (33.87 to 87.97),−2.384
+10,20,0,90,11.184,"1,038.61 (822.20 to 1,265.53)",49.677
+10,30,0,50,0.873,55.77 (35.29 to 98.40),−3.955

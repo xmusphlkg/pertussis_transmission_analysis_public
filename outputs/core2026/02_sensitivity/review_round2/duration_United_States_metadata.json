@@ -1,0 +1,46 @@
+{
+  "job": [
+    "duration",
+    "United_States"
+  ],
+  "seconds": 22.640477418899536,
+  "input_files": [
+    "config/core2026/economics/costs_unified_provenance_20261102.yaml",
+    "config/core2026/economics/severity_revised_sensitivity_20261103.yaml",
+    "config/extensions/bpze1_policy_20261107.json",
+    "data/processed/economics_20261029/wpp2024_life_tables_2024_8countries.csv",
+    "data/raw/covid_npi_contact_reduction_timeline.csv",
+    "data/raw/external/WPP data.csv",
+    "data/raw/external/core2026_prem_contact_matrices_by_location_16.csv",
+    "data/raw/external/core2026_prem_reference_population_16.csv",
+    "data/raw/external/wpp2024_population_by_age_sex_1990_2050.csv",
+    "outputs/core2026/01_primary/v2_us_official_fit_20261128/United_States/complete.json",
+    "outputs/core2026/01_primary/v2_us_official_fit_20261128/United_States/fit_summary.csv",
+    "outputs/core2026/01_primary/v2_us_official_fit_20261128/United_States/programme_snapshot.yaml",
+    "outputs/core2026/01_primary/v2_us_official_fit_20261128/United_States/run_spec.json",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/bpze1_policy_20261107/United_States/profiles/b050_a000_d03_point/product_catalog.csv",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/bpze1_policy_20261107/United_States/profiles/b050_a000_d03_point/raw/bpze1_b050_a000_d03_point_standalone__current.npz",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/bpze1_policy_20261107/United_States/profiles/b050_a050_d01_point/product_catalog.csv",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/bpze1_policy_20261107/United_States/profiles/b050_a050_d01_point/raw/bpze1_b050_a050_d01_point_standalone__current.npz",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/bpze1_policy_20261107/United_States/profiles/b050_a050_d03_point/product_catalog.csv",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/bpze1_policy_20261107/United_States/profiles/b050_a050_d03_point/raw/bpze1_b050_a050_d03_point_standalone__current.npz",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/bpze1_policy_20261107/United_States/profiles/b050_a050_d06_point/product_catalog.csv",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/bpze1_policy_20261107/United_States/profiles/b050_a050_d06_point/raw/bpze1_b050_a050_d06_point_standalone__current.npz",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/bpze1_policy_20261107/United_States/profiles/b050_a050_d10_point/product_catalog.csv",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/bpze1_policy_20261107/United_States/profiles/b050_a050_d10_point/raw/bpze1_b050_a050_d10_point_standalone__current.npz",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/bpze1_policy_20261107/United_States/profiles/b050_a100_d03_point/product_catalog.csv",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/bpze1_policy_20261107/United_States/profiles/b050_a100_d03_point/raw/bpze1_b050_a100_d03_point_standalone__current.npz",
+    "outputs/core2026/90_history/cross_setting/programme_scenarios_20261029/England_risk_2001_2023/risk_draws.csv.gz",
+    "outputs/core2026/current_preserving_strategies_20261103/United_States/complete.json",
+    "outputs/core2026/current_preserving_strategies_20261103/United_States/projection_arrays.npz",
+    "scripts/analyse_review_revision_20261110.py",
+    "scripts/analyse_review_round2_20261110.py",
+    "scripts/build_bpze1_policy_design_20261107.py",
+    "scripts/evaluate_current_preserving_strategies_20261103.py",
+    "src_python/pertussis/extensions/bpze1.py"
+  ],
+  "output_files": [
+    "duration_United_States.csv",
+    "duration_raw_United_States.npz"
+  ]
+}

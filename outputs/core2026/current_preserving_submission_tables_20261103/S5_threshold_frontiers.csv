@@ -59,3 +59,9 @@ current,0.0,0.0,0.0,2065680.0328608777,0,NA,NA,current,Thailand,30,reported_unif
 current_M0.7_Akeep,69.94826318627798,144490730.59719202,2065680.0328608777,2144320.0355402725,1,current,2065680.0328608777,current|current_M0.7_Akeep,Thailand,30,reported_uniform,included_base,modelled_vaccine_price_items
 current_M0.9_Akeep,137.33664815923711,288992994.6574093,2144320.0355402725,52091785.12595911,2,current_M0.7_Akeep,2144320.0355402725,current_M0.7_Akeep|current_M0.9_Akeep,Thailand,30,reported_uniform,included_base,modelled_vaccine_price_items
 current_M0.9_A0.9,151.15277121755935,1008699508.2853402,52091785.12595911,inf,3,current_M0.9_Akeep,52091785.12595911,current_M0.9_Akeep|current_M0.9_A0.9,Thailand,30,reported_uniform,included_base,modelled_vaccine_price_items
+current,0.0,0.0,0.0,1032111.8381804604,0,NA,NA,current,United_States,20,reported_uniform,included_base,modelled_vaccine_price_items
+current_M0.7_Akeep,614.0038413602223,633720633.3561628,1032111.8381804604,1058493.0941698228,1,current,1032111.8381804604,current|current_M0.7_Akeep,United_States,20,reported_uniform,included_base,modelled_vaccine_price_items
+current_M0.9_Akeep,1412.7386775368052,1479175941.5219405,1058493.0941698228,inf,2,current_M0.7_Akeep,1058493.0941698228,current_M0.7_Akeep|current_M0.9_Akeep,United_States,20,reported_uniform,included_base,modelled_vaccine_price_items
+current,0.0,0.0,0.0,1007482.68331621,0,NA,NA,current,United_States,30,reported_uniform,included_base,modelled_vaccine_price_items
+current_M0.7_Akeep,829.2129710832722,835417709.147582,1007482.68331621,1030675.7053783372,1,current,1007482.68331621,current|current_M0.7_Akeep,United_States,30,reported_uniform,included_base,modelled_vaccine_price_items
+current_M0.9_Akeep,1910.565405042396,1949941391.780984,1030675.7053783372,inf,2,current_M0.7_Akeep,1030675.7053783372,current_M0.7_Akeep|current_M0.9_Akeep,United_States,30,reported_uniform,included_base,modelled_vaccine_price_items

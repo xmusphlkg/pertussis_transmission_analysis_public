@@ -13,7 +13,7 @@ factorial$condition <- factor(factorial$burden,
 factorial$direction <- factor(ifelse(factorial$best_expansion_nhb>0,"Higher NHB","Lower NHB"),
                              levels=c("Lower NHB","Higher NHB"))
 factorial$label <- formatC(factorial$best_expansion_nhb_per_100k,format="f",digits=2)
-stopifnot(nrow(factorial)==32,all(is.finite(factorial$best_expansion_nhb_per_100k)))
+stopifnot(nrow(factorial)==36,all(is.finite(factorial$best_expansion_nhb_per_100k)))
 p4a <- ggplot(factorial,aes(condition,country_label,fill=direction)) +
   geom_tile(colour="white",linewidth=.6,width=.98,height=.97) +
   geom_text(aes(label=label),size=7/.pt,colour="#111111") +

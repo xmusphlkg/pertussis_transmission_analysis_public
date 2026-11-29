@@ -1,5 +1,7 @@
-Years,"DALYs, daily step","DALYs, half-day step","Infant deaths averted, daily","Infant deaths averted, half-day"
-20,967.9,967.9,45.04,45.04
-30,9.605,9.605,-12.41,-12.41
-40,254.7,254.7,3.725,3.725
-50,605.7,605.7,43.26,43.26
+Setting,Years,Infections averted,Symptomatic cases averted,Reported cases averted
+Japan,20,"-1,277,270","-1,265,293","-1,439.1"
+Japan,30,"1,505,480","1,368,315","3,425.1"
+Thailand,20,"-234,982","-236,441",-54.8
+Thailand,30,"-21,250","-6,015",15.8
+Brazil,20,"15,838,360","16,567,088","6,013.3"
+Brazil,30,"-7,682,804","-7,669,757","-1,666.3"

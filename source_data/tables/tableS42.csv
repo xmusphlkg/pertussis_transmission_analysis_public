@@ -1,7 +1,5 @@
-Setting,Fitted history,Current-provision peak years,Reference nasal peak years
-Japan,Adopted fit,"2031, 2038, 2044, 2051","2032, 2039, 2046, 2053"
-Japan,Full refit: baseline,"2031, 2038, 2044, 2051","2032, 2039, 2046, 2053"
-Japan,Full refit: 365-day recovery,"2031, 2038, 2044, 2050","2032, 2039, 2046, 2053"
-Brazil,Adopted fit,"2031, 2038, 2045, 2052","2032, 2039, 2047, 2055"
-Brazil,Full refit: baseline,"2031, 2038, 2045, 2052","2032, 2039, 2047, 2055"
-Brazil,Full refit: 365-day recovery,"2031, 2038, 2046, 2053","2032, 2040, 2047, 2055"
+Horizon (years),History,Preferred maternal coverage,Expected net health benefit,Gap to next strategy
+20,Matched baseline,90%,6.695,2.243
+20,365-day contact recovery,70%,1.971,0.410
+30,Matched baseline,90%,2.949,0.049
+30,365-day contact recovery,70%,1.862,1.118

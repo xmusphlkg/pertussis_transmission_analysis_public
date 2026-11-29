@@ -1,0 +1,7 @@
+country,strategy_id,profile_id,efficacy,infectiousness_multiplier,mean_years,route,coverage_strategy,matched_standard_strategy,target_coverage_standard_strategy,maternal_coverage,adolescent_coverage,nasal_coverage,tdap_coverage,adolescent_age,trajectory_path
+United_States,bpze1_zero_control_standalone__current,zero_control,0.0,1.0,3.0,standalone,current,current,current,0.55,0.9,0.9,0.9,12.0,raw/bpze1_zero_control_standalone__current.npz
+United_States,bpze1_zero_control_coadmin__current,zero_control,0.0,1.0,3.0,coadmin,current,current,current,0.55,0.9,0.9,0.9,12.0,raw/bpze1_zero_control_coadmin__current.npz
+United_States,bpze1_zero_control_standalone__current_M0.7_Akeep,zero_control,0.0,1.0,3.0,standalone,current_M0.7_Akeep,current_M0.7_Akeep,current_M0.7_Akeep,0.7,0.9,0.9,0.9,12.0,raw/bpze1_zero_control_standalone__current_M0.7_Akeep.npz
+United_States,bpze1_zero_control_coadmin__current_M0.7_Akeep,zero_control,0.0,1.0,3.0,coadmin,current_M0.7_Akeep,current_M0.7_Akeep,current_M0.7_Akeep,0.7,0.9,0.9,0.9,12.0,raw/bpze1_zero_control_coadmin__current_M0.7_Akeep.npz
+United_States,bpze1_zero_control_standalone__current_M0.9_Akeep,zero_control,0.0,1.0,3.0,standalone,current_M0.9_Akeep,current_M0.9_Akeep,current_M0.9_Akeep,0.9,0.9,0.9,0.9,12.0,raw/bpze1_zero_control_standalone__current_M0.9_Akeep.npz
+United_States,bpze1_zero_control_coadmin__current_M0.9_Akeep,zero_control,0.0,1.0,3.0,coadmin,current_M0.9_Akeep,current_M0.9_Akeep,current_M0.9_Akeep,0.9,0.9,0.9,0.9,12.0,raw/bpze1_zero_control_coadmin__current_M0.9_Akeep.npz

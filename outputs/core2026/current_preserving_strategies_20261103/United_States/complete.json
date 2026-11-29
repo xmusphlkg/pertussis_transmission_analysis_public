@@ -1,0 +1,107 @@
+{
+  "status": "completed_current_preserving_fixed_candidate_projection",
+  "country": "United_States",
+  "profile": "United_States",
+  "design": "current_preserving_independent_coverage_grid",
+  "model_version": "overlapping_tdap_v2_39",
+  "start_year": 2027,
+  "end_year_exclusive": 2057,
+  "horizon": 30,
+  "main_horizon": 20,
+  "strategies": [
+    "current",
+    "current_M0.7_Akeep",
+    "current_M0.9_Akeep"
+  ],
+  "coverage_grid": [
+    0.5,
+    0.7,
+    0.9
+  ],
+  "alias_target": 0.7,
+  "adolescent_age": 12.0,
+  "maternal_effective_share": 0.9,
+  "fit_directory": "outputs/core2026/01_primary/v2_us_official_fit_20261128/United_States",
+  "draw_id": 1,
+  "parameters": {
+    "R0": 4.10059560106608,
+    "seasonal_amplitude": 0.1839541127957017,
+    "seasonal_peak": 1.5114842238230688,
+    "npi_scale": 0.5030060427910679,
+    "importation_per_million_per_year": 11.027149200156348,
+    "rho_mild": 0.5,
+    "latent_days": 8.0,
+    "infectious_days_typical": 21.0,
+    "infectious_days_mild": 14.0,
+    "natural_immunity_years": 32.39873108862522,
+    "boosting_kappa": 2.0202519376188124,
+    "wP_years": 9.950776268318773,
+    "aP_years": 8.685838364054328,
+    "tdap_years": 4.110825440756602,
+    "maternal_days": 120.0,
+    "maternal_waning_stages": 4,
+    "d1_protection_years": 1.0,
+    "d2_protection_years": 2.0,
+    "vaccine_waning_shape": "erlang2",
+    "sigma_maternal": 1.0,
+    "pi_maternal": 0.01572706908584722,
+    "sigma_d1": 1.0,
+    "pi_d1": 0.5,
+    "sigma_d2": 1.0,
+    "pi_d2": 0.2,
+    "sigma_wP": 0.17,
+    "sigma_aP": 0.3840084299884144,
+    "sigma_tdap": 0.3840084299884144,
+    "pi_protected": 0.15,
+    "pi_wP_waned": 0.3,
+    "pi_aP_waned": 0.3440190600452615,
+    "nudge_years": 0.25
+  },
+  "reporting": {
+    "reporting_logit_<1": -2.240620991485024,
+    "reporting_logit_1-4": -2.926416407582962,
+    "reporting_logit_5-9": -4.137372479138488,
+    "reporting_logit_10-19": -4.762003032635335,
+    "reporting_logit_20-59": -5.373136433339709,
+    "reporting_logit_60+": -5.424917413616596,
+    "breakthrough_reporting_ratio": 0.0555089778666564
+  },
+  "history_and_input_seconds": 6.994467873126268,
+  "total_seconds": 9.699736846610904,
+  "current_replay": "zero-target replay is bitwise identical",
+  "npz_axes": {
+    "onsets": [
+      "strategy",
+      "month",
+      "model_bin",
+      "typical_mild_infections"
+    ],
+    "annual_doses": [
+      "strategy",
+      "maternal_adolescent",
+      "year_2027_2056"
+    ]
+  },
+  "output_files": [
+    "aliases.csv",
+    "annual_age_onsets.csv.gz",
+    "annual_cases.csv",
+    "monthly_age_onsets.csv.gz",
+    "monthly_cases.csv.gz",
+    "population_births.csv",
+    "projection_arrays.npz",
+    "receipts.csv.gz",
+    "strategy_catalog.csv"
+  ],
+  "output_sha256": {
+    "monthly_age_onsets.csv.gz": "a6cc02c422377e6368c171a98b54dd9c321e501df6d326567b6d75b37bffac30",
+    "population_births.csv": "56b874109dc1041332bf0c55381f1b85954b08672526fa805ec77b1a72c3140f",
+    "strategy_catalog.csv": "263601e40ff9dd07c5866d6bac8f4ff04b050db0ad6b094eb84a455df26ba561",
+    "projection_arrays.npz": "f7dd9ceeacb80551e5eba367805d5e91d969b111a51105f6210829d2db4e9ae9",
+    "annual_age_onsets.csv.gz": "cf064ee3538b11599478efbff147e2482eb8bdd86cedd3e40d5a4f90020cc006",
+    "annual_cases.csv": "0231965e5213eb2dbe7433d3c624a8e096a03bbc8a86c418523a09e6d5b63ac5",
+    "receipts.csv.gz": "4ff97c347b608edc4204396b402f22da776151228e992061ab4fd0aaa2938d2d",
+    "aliases.csv": "b034c20fec18963967aa37b985664c6de73cc0c31ed331cc9c58c77e2060c8eb",
+    "monthly_cases.csv.gz": "6ce0e1df5ab86c0a51643d75b50a79540a90618f46e4f5959f1170ec0f1a6c18"
+  }
+}

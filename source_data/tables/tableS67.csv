@@ -1,21 +1,37 @@
-Years,Hospital scenario,Coadmin,Standalone
-20,local mapping cost 0.5,0.9595,0.721
-20,local mapping cost 1,1.093,0.7559
-20,local mapping cost 2,1.359,0.8256
-20,no gross hospital savings,0.8161,0.6774
-20,risk 0,0.8288,0.6868
-20,risk 0.25,1.164,0.9361
-20,risk 0.5,1.499,1.185
-20,risk 1,2.17,1.684
-20,unit cost 0.5,1.493,1.181
-20,unit cost 2,3.524,2.69
-30,local mapping cost 0.5,2.924,3.33
-30,local mapping cost 1,3.634,4.13
-30,local mapping cost 2,5.053,5.73
-30,no gross hospital savings,2.188,2.499
-30,risk 0,2.228,2.545
-30,risk 0.25,3.284,3.75
-30,risk 0.5,4.339,4.955
-30,risk 1,6.451,7.365
-30,unit cost 0.5,4.319,4.932
-30,unit cost 2,10.71,12.23
+Setting,Years,Route,Price ceiling,Price ceiling q025,Price ceiling q975
+Australia,20,standalone,1.684,1.165,2.458
+Australia,20,coadmin,2.17,1.492,3.179
+Australia,30,standalone,7.365,4.918,10.84
+Australia,30,coadmin,6.451,4.305,9.5
+England,20,standalone,2.158,1.659,2.836
+England,20,coadmin,-48.18,-66.8,-32.53
+England,30,standalone,1.035,0.8034,1.327
+England,30,coadmin,-49.65,-68.21,-34.15
+Sweden,20,standalone,2.464,1.806,3.707
+Sweden,20,coadmin,2.19,1.607,3.291
+Sweden,30,standalone,1.147,0.8456,1.713
+Sweden,30,coadmin,1.053,0.7776,1.571
+Japan,20,standalone,3.957,3.167,4.752
+Japan,20,coadmin,-66.24,-108.4,-32.68
+Japan,30,standalone,1.25,0.9358,1.7
+Japan,30,coadmin,-70.97,-112.9,-37.59
+New Zealand,20,standalone,0.9915,0.7209,1.359
+New Zealand,20,coadmin,0.9168,0.6649,1.256
+New Zealand,30,standalone,1.298,0.9345,1.789
+New Zealand,30,coadmin,1.151,0.8268,1.586
+China,20,standalone,0.3409,0.187,0.5411
+China,20,coadmin,-34.52,-64.86,-13.5
+China,30,standalone,0.2825,0.1541,0.4501
+China,30,coadmin,-34.59,-64.94,-13.57
+Brazil,20,standalone,0.6187,0.4974,0.7814
+Brazil,20,coadmin,-44.53,-69.57,-26.66
+Brazil,30,standalone,-0.0001103,-0.001235,0.001018
+Brazil,30,coadmin,-45.17,-70.24,-27.3
+Thailand,20,standalone,0.005908,0.001681,0.01362
+Thailand,20,coadmin,-68.51,-152.9,-24.88
+Thailand,30,standalone,0.04669,0.01663,0.1054
+Thailand,30,coadmin,-68.47,-152.9,-24.82
+United States,20,standalone,3.741,2.86,5.123
+United States,20,coadmin,3.582,2.738,4.905
+United States,30,standalone,2.307,1.78,3.153
+United States,30,coadmin,2.214,1.707,3.025

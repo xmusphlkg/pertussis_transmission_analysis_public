@@ -31,3 +31,7 @@ Thailand,current,0.7,current,0.5,0.0
 Thailand,current+M,0.7,current_M0.7_Akeep,0.7,0.0
 Thailand,current+A,0.7,current_Mkeep_A0.7,0.5,0.7
 Thailand,current+MA,0.7,current_M0.7_A0.7,0.7,0.7
+United_States,current,0.7,current,0.55,0.9
+United_States,current+M,0.7,current_M0.7_Akeep,0.7,0.9
+United_States,current+A,0.7,current,0.55,0.9
+United_States,current+MA,0.7,current_M0.7_Akeep,0.7,0.9

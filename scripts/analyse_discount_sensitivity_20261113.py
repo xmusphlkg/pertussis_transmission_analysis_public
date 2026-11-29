@@ -26,7 +26,7 @@ from src_python.pertussis.extensions.mucosal_economics import (
 ROOT = ev.ROOT
 OUT = ev.BASE / '02_sensitivity/mucosal_vaccines/discount_sensitivity'
 PROFILE = 'b050_a050_d03_point'
-COUNTRIES = ('Australia', 'England', 'Sweden', 'Japan', 'New_Zealand', 'China', 'Brazil', 'Thailand')
+COUNTRIES = ('Australia', 'England', 'Sweden', 'Japan', 'New_Zealand', 'China', 'Brazil', 'Thailand', 'United_States')
 RATES = (0., .03, .05)
 HORIZONS = (20, 30)
 BURDEN = 'reported_uniform'
@@ -303,7 +303,7 @@ def summarise(output_dir):
         tables[name].to_csv(path, index=False)
         outputs.append(path)
     route, joint = tables['route_summary'], tables['joint_summary']
-    assert len(route) == 96 and len(joint) == 48
+    assert len(route) == 108 and len(joint) == 54
     contrasts = []
     for (country, horizon, route_name), group in route.groupby(['country', 'horizon', 'route']):
         reference = group.loc[group.discount_rate.eq(.03)].iloc[0]

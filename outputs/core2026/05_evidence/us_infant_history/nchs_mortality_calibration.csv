@@ -1,0 +1,5 @@
+definition,age_group,fit_start,fit_end,observed_deaths,fitted_typical_onsets,risk_per_typical_onset,observed_deaths_2024,expected_deaths_2024
+underlying_A37,0_to_2_months,2016,2023,22,43213.69621,0.0005090978539,5,5.813563254
+underlying_A37,3_to_11_months,2016,2023,8,77347.59007,0.0001034292082,2,2.07486121
+underlying_or_record_axis_A37,0_to_2_months,2016,2023,24,43213.69621,0.000555379477,7,6.342069005
+underlying_or_record_axis_A37,3_to_11_months,2016,2023,12,77347.59007,0.0001551438123,2,3.112291815

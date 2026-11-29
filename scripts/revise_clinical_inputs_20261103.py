@@ -29,7 +29,7 @@ BASE_SEVERITY = ROOT/'config/core2026/economics/severity_priors_provenance_20261
 REVISED_SEVERITY = ROOT/'config/core2026/economics/severity_revised_sensitivity_20261103.yaml'
 COSTS = ROOT/'config/core2026/economics/costs_unified_provenance_20261102.yaml'
 OUT = ROOT/'outputs/core2026/clinical_input_revision_20261103'
-MISSING_NONINFANT = ('Australia', 'England', 'Sweden', 'Japan', 'New_Zealand', 'China')
+MISSING_NONINFANT = ('Australia', 'England', 'Sweden', 'Japan', 'New_Zealand', 'China', 'United_States')
 SWEDEN_URL = 'https://onlinelibrary.wiley.com/doi/10.1111/apa.70300'
 
 

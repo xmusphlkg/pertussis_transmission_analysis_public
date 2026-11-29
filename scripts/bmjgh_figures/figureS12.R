@@ -1,45 +1,66 @@
 source("scripts/bmjgh_figures/theme.R")
-root <- "outputs/core2026"
-input_files <- c(file.path(root, "07_manuscript/model_study_revision/final_methodological_audit/matching/Japan/scan.csv"),
-                 file.path(root, "02_sensitivity/mucosal_vaccines/matching_geometry", c("branch_roots.csv", "branch_comparisons.csv")))
-curve <- subset(read.csv(input_files[1]), country == "Japan" & horizon == 30)
-roots <- subset(read.csv(input_files[2]), country == "Japan" & horizon == 30)
-comparison <- subset(read.csv(input_files[3]), country == "Japan" & horizon == 30)
-stopifnot(nrow(roots) == 3, nrow(comparison) == 2, length(unique(roots$target_cases)) == 1,
-          all(abs(roots$achieved_cases - roots$target_cases) < .001))
-mechanism <- function(x) factor(x, levels = c("acquisition", "onward"), labels = c("Acquisition", "Onward"))
-curve$mechanism <- mechanism(curve$mechanism)
-roots$mechanism <- mechanism(roots$mechanism)
-pA <- ggplot(curve, aes(strength, adolescent_cases_averted, colour = mechanism)) +
-  geom_hline(yintercept = 0, linewidth = .3, colour = "#A0A9AE") +
-  geom_hline(yintercept = roots$target_cases[1], linewidth = .4, colour = "#50585E", linetype = 2) +
-  geom_line(linewidth = .65) +
-  geom_point(data = roots, aes(y = achieved_cases), size = 2.2) +
-  scale_colour_manual(NULL, values = bmj_mechanism) +
-  labs(title = "A: Alternative matching solutions in Japan", x = "Protected-state log-effect strength", y = "Adolescent cases averted over 30 years")
-metrics <- c("Infant cases" = "infant_cases", "Infant deaths" = "infant_deaths", "Infant YLL" = "infant_yll")
-outcomes <- do.call(rbind, lapply(names(metrics), function(metric) {
-  key <- paste0("difference_", metrics[[metric]])
-  data.frame(target_cases = comparison$target_cases, onward_strength = comparison$onward_strength,
-             acquisition_strength = comparison$acquisition_strength, outcome = metric,
-             difference = comparison[[key]], q025 = if (metric == "Infant cases") NA_real_ else comparison[[paste0(key, "_q025")]],
-             q975 = if (metric == "Infant cases") NA_real_ else comparison[[paste0(key, "_q975")]])
+base <- "outputs/core2026/07_manuscript/model_study_revision/results_revision/infant_outcomes_reference.csv"
+long <- "outputs/core2026/02_sensitivity/review_revision"
+sites <- c("Brazil","Japan")
+annual_paths <- file.path(long, paste0("annual_",sites,"_adopted_unchanged.csv"))
+total_paths <- file.path(long, paste0("long_totals_",sites,"_adopted_unchanged.csv"))
+input_files <- c(base, annual_paths, total_paths)
+d <- subset(read.csv(base), route == "standalone" & comparator == "current" & nasal_coverage == .9)
+keys <- c("country","profile_id","comparator","nasal_coverage","tdap_coverage","maternal_coverage")
+pair <- merge(subset(d, horizon == 20), subset(d, horizon == 30), by = keys, suffixes = c("_20","_30"))
+fields <- c(Cases = "reported_cases_averted", Deaths = "deaths_averted", YLL = "yll_averted")
+diff <- do.call(rbind, lapply(names(fields), function(metric) {
+  f <- fields[[metric]]
+  ans <- pair[keys]
+  ans$measure <- metric
+  ans$averted_20y <- pair[[paste0(f,"_20")]]
+  ans$averted_30y <- pair[[paste0(f,"_30")]]
+  ans$averted_years21_30 <- ans$averted_30y - ans$averted_20y
+  ans
 }))
-outcomes$outcome <- factor(outcomes$outcome, levels = names(metrics))
-outcomes$branch <- factor(ifelse(outcomes$onward_strength < .1, "Lower", "Higher"), levels = c("Higher", "Lower"))
-pB <- ggplot(outcomes, aes(difference, branch)) +
-  geom_vline(xintercept = 0, linewidth = .3, colour = "#90999F") +
-  geom_linerange(data = subset(outcomes, outcome != "Infant cases"), aes(xmin = q025, xmax = q975),
-                 linewidth = .6, colour = "#69757C") +
-  geom_point(size = 2.3, colour = bmj_mechanism[["Onward"]]) +
-  facet_wrap(~outcome, nrow = 1, scales = "free_x") +
-  labs(title = "B: Infant outcomes at each matching solution", x = "Additional outcome averted (onward minus acquisition)", y = "Onward strength")
-caption <- paste("**Figure S12. Alternative matches for adolescent cases in Japan at 30 years.**",
-  "(A) The dashed line marks an alternative target of 289.58 reported adolescent cases averted. Two onward strengths and one acquisition strength meet this target. Lines connect the evaluated strengths and dots mark the solved roots. Full-strength onward protection increases adolescent cases.",
-  "(B) Infant cases, deaths and years of life lost (YLL) under the lower and higher onward solutions relative to the common acquisition solution. Means and paired 95% conditional intervals use the adopted clinical-risk draws; infant reported cases are deterministic. Death counts are undiscounted and YLL are discounted. The two branches give opposite rankings on infant deaths.")
-plot <- (pA / pB) + plot_layout(heights = c(1.6, 1))
-panel_a_data <- rbind(data.frame(curve[, c("mechanism", "strength", "adolescent_cases_averted")], mark = "scan"),
-                      data.frame(mechanism = roots$mechanism, strength = roots$strength,
-                                 adolescent_cases_averted = roots$achieved_cases, mark = "root"))
-panel_a_data$target_cases <- roots$target_cases[1]
-save_figure("S12", plot, list(A = pA, B = pB), list(A = panel_a_data, B = outcomes), caption, height = 124)
+diff$measure <- factor(diff$measure, levels = names(fields))
+diff$setting <- factor(gsub("_", " ", diff$country, fixed = TRUE), levels = rev(country_levels))
+stopifnot(nrow(pair) == 9, nrow(diff) == 27)
+annual <- subset(do.call(rbind, lapply(annual_paths, read.csv)), metric == "deaths" & age_group == "infant_0")
+annual <- annual[order(annual$country,annual$year), ]
+annual$horizon <- annual$year - 2026
+annual$cumulative_deaths <- ave(annual$averted, annual$country, FUN = cumsum)
+totals <- subset(do.call(rbind, lapply(total_paths, read.csv)), age_group == "infant_0")
+ck <- merge(annual, totals, by = c("country","horizon"))
+stopifnot(all(table(annual$country) == 50), nrow(ck) == 10,
+          max(abs(ck$deaths_averted - ck$cumulative_deaths)) < 1e-7)
+
+a <- ggplot(diff, aes(averted_years21_30, setting, colour = measure)) +
+  geom_vline(xintercept = 0, colour = "#626F78", linetype = 2, linewidth = .35) +
+  geom_point(size = 1.8, show.legend = FALSE) + facet_wrap(~measure, nrow = 1, scales = "free_x") +
+  scale_x_continuous(transform = scales::transform_pseudo_log(sigma = 1), breaks = c(-1000,-10,0,10,1000),
+                     labels = c("-1k","-10","0","10","1k")) +
+  scale_colour_manual(values = bmj_outcome) +
+  labs(title = "A: Additional infant benefits in years 21–30", x = "Additional outcome averted in years 21–30", y = NULL) + bmj_theme()
+b <- ggplot(annual, aes(year, averted)) +
+  geom_hline(yintercept = 0, colour = "#697782", linewidth = .32) +
+  geom_segment(aes(xend = year, y = 0, yend = averted), colour = bmj_outcome[["Deaths"]], linewidth = .5) +
+  geom_point(size = .65, colour = bmj_outcome[["Deaths"]]) +
+  geom_vline(xintercept = c(2046.5,2056.5), linetype = 3, colour = "#697782", linewidth = .3) +
+  facet_wrap(~country, nrow = 1) +
+  labs(title = "B: Annual infant deaths averted", x = "Calendar year", y = "Infant deaths averted per year") + bmj_theme()
+cplot <- ggplot(annual, aes(year, cumulative_deaths)) +
+  geom_hline(yintercept = 0, colour = "#697782", linewidth = .32) +
+  geom_step(colour = bmj_outcome[["Deaths"]], linewidth = .45) +
+  geom_linerange(data = ck, aes(ymin = deaths_averted_q025, ymax = deaths_averted_q975),
+                 colour = "#3A454C", linewidth = .4) +
+  geom_point(data = ck, size = 1.3, colour = "#3A454C") +
+  geom_vline(xintercept = c(2046.5,2056.5), linetype = 3, colour = "#697782", linewidth = .3) +
+  facet_wrap(~country, nrow = 1) +
+  labs(title = "C: Cumulative infant deaths averted", x = "End of calendar year", y = "Cumulative infant deaths averted") + bmj_theme()
+fig <- wrap_plots(a, b, cplot,
+                  ncol = 1, heights = c(1.04,1,1))
+caption <- paste("**Figure S8. Additional burden averted in the third decade and annual infant mortality in Brazil and Japan.**",
+  "**A**, Difference between 30-year and 20-year cumulative infant reported cases, deaths and discounted YLL averted, equivalent to the gain in years 21–30. Each horizontal axis uses a symmetric pseudo-logarithmic scale.",
+  "**B**, Annual differences in projected infant deaths at the end of each model year in the adopted Brazilian and Japanese histories. Dotted lines mark the ends of the 20-year and 30-year windows.",
+  "**C**, Running sums of annual mean deaths averted; points and lines at 10-year intervals give the means and 95% conditional intervals of cumulative deaths from 1,000 paired clinical draws.",
+  "All panels compare reference profile 05 at 90% standalone uptake with current provision at baseline maternal and Tdap coverage. Deaths are undiscounted. Positive values denote fewer events or less health loss.")
+data_c <- merge(annual, totals[c("country","horizon","deaths_averted","deaths_averted_q025","deaths_averted_q975")],
+                by = c("country","horizon"), all.x = TRUE)
+save_figure("S12", fig, list(A = a, B = b, C = cplot), list(A = diff, B = annual, C = data_c),
+            caption, height = 170)

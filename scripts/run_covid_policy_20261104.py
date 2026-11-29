@@ -31,7 +31,7 @@ from src_python.pertussis.states import TDAP_BOOSTER
 
 MAIN = BASE/'current_preserving_strategies_20261103'
 OUT = BASE/'covid_policy_20261104'
-COUNTRIES = ('Australia','England','Sweden','Japan','New_Zealand','China','Brazil','Thailand')
+COUNTRIES = ('Australia','England','Sweden','Japan','New_Zealand','China','Brazil','Thailand','United_States')
 
 
 def observation_info(info, multiplier):

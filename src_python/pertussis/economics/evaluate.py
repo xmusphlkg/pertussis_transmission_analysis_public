@@ -48,7 +48,7 @@ BAND_BOUNDS = [(0.0, 1.0), (1.0, 5.0), (5.0, 10.0), (10.0, 20.0), (20.0, 60.0), 
 LOGIT_COLUMNS = ['reporting_logit_<1', 'reporting_logit_1-4', 'reporting_logit_5-9',
                  'reporting_logit_10-19', 'reporting_logit_20-59', 'reporting_logit_60+']
 STRATEGIES = ('baseline', 'maternal_scaleup', 'adolescent_one_time_booster')
-COUNTRIES = ('Australia', 'England', 'Sweden', 'Japan', 'New_Zealand', 'China', 'Brazil', 'Thailand')
+COUNTRIES = ('Australia', 'England', 'Sweden', 'Japan', 'New_Zealand', 'China', 'Brazil', 'Thailand', 'United_States')
 
 _HO = 'outputs/core2026/health_outcomes_20261026'
 _CH = 'outputs/core2026/country_health_calibration_20261027'
@@ -66,7 +66,8 @@ PROJECTIONS = {
 # Per-onset infant death risk source for countries without national
 # per-confirmed-case fatality data (borrowing rules of severity_priors.yaml).
 DEATH_RISK_SOURCE = {'Australia': 'Australia', 'England': 'England', 'China': 'Australia',
-                     'Japan': 'England', 'New_Zealand': 'England', 'Sweden': 'England'}
+                     'Japan': 'England', 'New_Zealand': 'England', 'Sweden': 'England',
+                     'United_States': 'England'}
 MAIN_RISK_SCENARIO = {'Australia': 'ACR_reference', 'England': 'reference'}
 HOSPITAL_DONOR = 'Brazil'
 LOS_DONOR = 'China'
@@ -323,7 +324,7 @@ def severity_doc_iso3(costs_doc, country):
     return costs_doc['global']['life_table']['country_iso3'][country]
 
 
-HIGH_INCOME = ('Australia', 'England', 'Sweden', 'Japan', 'New_Zealand')
+HIGH_INCOME = ('Australia', 'England', 'Sweden', 'Japan', 'New_Zealand', 'United_States')
 
 
 def imputed_opportunity_cost_ratio(costs_doc, country):

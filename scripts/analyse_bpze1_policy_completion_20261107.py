@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = ROOT / 'outputs/core2026/02_sensitivity/mucosal_vaccines/bpze1_policy_20261107'
 STANDARD = ROOT / 'outputs/core2026/current_preserving_strategies_20261103'
 REFERENCE = 'b050_a050_d03_point'
-COUNTRIES = ['Australia', 'England', 'Sweden', 'Japan', 'New_Zealand', 'China', 'Brazil', 'Thailand']
+COUNTRIES = ['Australia', 'England', 'Sweden', 'Japan', 'New_Zealand', 'China', 'Brazil', 'Thailand', 'United_States']
 BURDENS = ['reported_uniform', 'symptomatic_differentiated']
 KEYS = ['country', 'profile_id', 'horizon', 'burden', 'mortality', 'threshold_id', 'threshold_intl2024']
 
@@ -113,7 +113,7 @@ def collect(folder):
                       maternal_expanded_in_nasal_interval=bool(selected.maternal_expanded.any()))
         adoption_rows.append(record)
     adoption = pd.DataFrame(adoption_rows)
-    assert len(adoption) == 104 and not adoption.duplicated(KEYS).any()
+    assert len(adoption) == 108 and not adoption.duplicated(KEYS).any()
     selected_primary = all_primary.loc[all_primary.route.ne('standard')].copy()
     maternal_by_profile = selected_primary.groupby(['country', 'profile_id', 'horizon']).agg(
         selected_interval_rows=('strategy_id', 'size'),
@@ -126,10 +126,10 @@ def collect(folder):
     route_highest = highest_reference(boundaries.loc[boundaries.profile_id.eq(REFERENCE) & boundaries.burden.isin(BURDENS) & boundaries.mortality.eq('included_base')])
     route_highest = route_highest[KEYS + ['route', 'maximum_nasal_price_vs_best_standard',
         'strategies_at_maximum_nasal_price', 'zero_price_optimal_strategies_within_route']].copy()
-    assert len(route_highest) == 64
+    assert len(route_highest) == 72
 
     costs = data.csv('followup/reference_profile_policy_summary.csv', 'followup/metadata.json').copy()
-    assert len(costs) == 32 and costs.best_standard_strategy.eq('current').all()
+    assert len(costs) == 36 and costs.best_standard_strategy.eq('current').all()
     assert (costs.discounted_nasal_doses > 0).all()
     cost_columns = {
         'treatment_saving': 'incremental_treatment_cost_mean',
@@ -165,10 +165,10 @@ def collect(folder):
         interactions.yll_averted_mean / interactions.dalys_averted_mean, np.nan)
 
     mechanism = data.csv('followup/mechanism_paired_contrasts.csv', 'followup/metadata.json')
-    assert len(mechanism) == 96 and not mechanism.duplicated(['country', 'bridge_strength', 'horizon', 'route']).any()
+    assert len(mechanism) == 108 and not mechanism.duplicated(['country', 'bridge_strength', 'horizon', 'route']).any()
     rank_rows = []
     for key, group in mechanism.groupby(['route', 'bridge_strength', 'horizon'], sort=False):
-        assert len(group) == 8
+        assert len(group) == 9
         rank_rows.append(dict(zip(['route', 'bridge_strength', 'horizon'], key)) | dict(
             settings=len(group), acquisition_larger_adolescent_gain=int((group.adolescent_10_19_reported_cases_averted < 0).sum()),
             onward_larger_daly_gain=int((group.dalys_averted_mean > 0).sum()),
@@ -273,7 +273,7 @@ def run(folder=DEFAULT, *, check=False):
     metadata = dict(status='completed_policy_narrative_analysis', countries=COUNTRIES, reference_profile=REFERENCE,
         table_rows={k: len(v) for k, v in outputs.items()}, checks=checks,
         definitions=dict(frontiers='Intervals jointly compare standard, standalone nasal and coadministration strategies at a common nasal cost per dose. Source valuation records remain separate.',
-            costs='Mean price boundary equals health value plus treatment, standard vaccine and standard delivery savings per discounted nasal dose; the selected standard comparator is current provision in these 32 primary rows.',
+            costs='Mean price boundary equals health value plus treatment, standard vaccine and standard delivery savings per discounted nasal dose; the selected standard comparator is current provision in these 36 primary rows.',
             maternal='Positive reductions in the China table equal marginal nasal benefit at maternal coverage 0 minus that at the row coverage. General interactions equal higher-coverage marginal benefit minus lower-coverage marginal benefit.',
             mechanism='Allocation 0 minus allocation 1, holding the clinical point anchor, 3-year mean duration and policy coverage fixed. Counts enumerate model conditions.',
             annual='Undiscounted annual cases for fixed baseline maternal coverage and 90% standalone nasal coverage. Consecutive sign blocks describe temporal effects, without attributing them to a specific biological process.'))

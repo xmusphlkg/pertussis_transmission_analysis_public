@@ -1,0 +1,279 @@
+schema: core2026-programme-v1
+country: United_States
+iso3: USA
+status: provisional
+sensitivity_priority: high
+sources:
+  wuenic_2025:
+    citation: WHO/UNICEF Estimates of National Immunization Coverage, DTP1/DTP3, 2025
+      revision; repository export used by core2026.
+    url: https://immunizationdata.who.int/
+    ledger: coverage_series_external_validation
+  coverage_pre1990_assumption:
+    citation: Modeling assumption for pre-1990 coverage before WUENIC national series.
+    url: config/core2026/programmes/README.md
+    ledger: coverage_pre_1990_open_item
+  coverage_projection_2050:
+    citation: Core2026 projection assumption after the last observed WUENIC/CDC year;
+      held constant at recent national levels for forward simulation.
+    url: config/core2026/programmes/README.md
+    ledger: projection_assumption
+  acip_schedule:
+    citation: 'CDC Advisory Committee on Immunization Practices (ACIP): DTP/DTaP 5-dose
+      childhood schedule (2, 4, 6, 15-18 months, 4-6 years); universal infant DTaP transition
+      1996-1997 (MMWR 1997;46(RR-7)); routine adolescent Tdap at age 11-12 years (MMWR
+      2006;55(RR-3)); maternal Tdap during every pregnancy (MMWR 2013;62(7):131-135).'
+    url: https://www.cdc.gov/vaccines/hcp/acip-recs/vacc-specific/dtap.html
+    ledger: US ACIP schedule ledger
+  cdc_nis_child_teen:
+    citation: 'CDC National Immunization Survey-Child (NIS-Child, 4+ DTaP ~84-85%),
+      SchoolVaxView Kindergarten (5-dose DTaP ~92-94%), and NIS-Teen (1+ Tdap among
+      adolescents aged 13-17 years: 11% in 2006 rising to 89.0% in 2023 and 91.3% in 2024).'
+    url: https://www.cdc.gov/nis/
+    ledger: US NIS coverage series
+  cdc_maternal_tdap:
+    citation: 'CDC Internet Panel Survey / WHO maternal Tdap coverage among pregnant
+      women in the United States: ~10% in 2012 rising to ~53.5-57.0% during 2019-2024.'
+    url: https://www.cdc.gov/fluvaxview/
+    ledger: US maternal Tdap coverage series
+  timeliness_assumption:
+    citation: Shared whole-month timeliness prior used for the core2026 input bundle.
+    url: config/core2026/programmes/README.md
+    ledger: timeliness_open_item
+primary_product:
+- start: '1970-01-01'
+  product: wP
+  sources:
+  - acip_schedule
+  evidence_grade: A
+- start: '1997-01-01'
+  product: aP
+  sources:
+  - acip_schedule
+  evidence_grade: A
+coverage_series:
+  dtp1:
+  - from: 1970
+    to: 1989
+    interpolate:
+      '1970': 0.72
+      '1980': 0.85
+      '1989': 0.92
+    sources:
+    - coverage_pre1990_assumption
+    evidence_grade: D
+  - from: 1990
+    to: 2024
+    wuenic: DTPCV1
+    sources:
+    - wuenic_2025
+    evidence_grade: A
+  - from: 2025
+    to: 2050
+    value: 0.98
+    sources:
+    - coverage_projection_2050
+    evidence_grade: D
+  dtp3:
+  - from: 1970
+    to: 1989
+    interpolate:
+      '1970': 0.65
+      '1980': 0.80
+      '1989': 0.88
+    sources:
+    - coverage_pre1990_assumption
+    evidence_grade: D
+  - from: 1990
+    to: 2024
+    wuenic: DTPCV3
+    sources:
+    - wuenic_2025
+    evidence_grade: A
+  - from: 2025
+    to: 2050
+    value: 0.94
+    sources:
+    - coverage_projection_2050
+    evidence_grade: D
+  dtp2:
+    derived_mean:
+    - dtp1
+    - dtp3
+  booster_18m:
+  - from: 1970
+    to: 1989
+    interpolate:
+      '1970': 0.60
+      '1989': 0.80
+    sources:
+    - coverage_pre1990_assumption
+    evidence_grade: D
+  - from: 1990
+    to: 2024
+    value: 0.84
+    sources:
+    - cdc_nis_child_teen
+    evidence_grade: B
+  - from: 2025
+    to: 2050
+    value: 0.85
+    sources:
+    - coverage_projection_2050
+    evidence_grade: D
+  preschool:
+  - from: 1970
+    to: 1989
+    interpolate:
+      '1970': 0.65
+      '1989': 0.88
+    sources:
+    - coverage_pre1990_assumption
+    evidence_grade: D
+  - from: 1990
+    to: 2024
+    value: 0.93
+    sources:
+    - cdc_nis_child_teen
+    evidence_grade: B
+  - from: 2025
+    to: 2050
+    value: 0.93
+    sources:
+    - coverage_projection_2050
+    evidence_grade: D
+  adolescent:
+  - from: 1970
+    to: 2005
+    value: 0.0
+    sources:
+    - acip_schedule
+    evidence_grade: A
+  - from: 2006
+    to: 2013
+    interpolate:
+      '2006': 0.11
+      '2008': 0.41
+      '2010': 0.69
+      '2013': 0.86
+    sources:
+    - cdc_nis_child_teen
+    evidence_grade: A
+  - from: 2014
+    to: 2024
+    value: 0.89
+    sources:
+    - cdc_nis_child_teen
+    evidence_grade: A
+  - from: 2025
+    to: 2050
+    value: 0.90
+    sources:
+    - coverage_projection_2050
+    evidence_grade: D
+  maternal:
+  - from: 1970
+    to: 2011
+    value: 0.0
+    sources:
+    - acip_schedule
+    evidence_grade: A
+  - from: 2012
+    to: 2016
+    interpolate:
+      '2012': 0.10
+      '2014': 0.27
+      '2016': 0.49
+    sources:
+    - cdc_maternal_tdap
+    evidence_grade: B
+  - from: 2017
+    to: 2024
+    value: 0.55
+    sources:
+    - cdc_maternal_tdap
+    evidence_grade: B
+  - from: 2025
+    to: 2050
+    value: 0.55
+    sources:
+    - coverage_projection_2050
+    evidence_grade: D
+infant_doses:
+- name: primary_1
+  kind: dose1
+  age_months: 2
+  start: '1970-01-01'
+  end: null
+  coverage: dtp1
+  sources:
+  - acip_schedule
+  evidence_grade: A
+- name: primary_2
+  kind: dose2
+  age_months: 4
+  start: '1970-01-01'
+  end: null
+  coverage: dtp2
+  sources:
+  - acip_schedule
+  evidence_grade: A
+- name: primary_3
+  kind: dose3
+  age_months: 6
+  start: '1970-01-01'
+  end: null
+  coverage: dtp3
+  sources:
+  - acip_schedule
+  evidence_grade: A
+- name: booster_18m
+  kind: toddler_booster
+  age_months: 18
+  start: '1970-01-01'
+  end: null
+  coverage: booster_18m
+  sources:
+  - acip_schedule
+  evidence_grade: A
+cohort_doses:
+- name: preschool
+  kind: child_booster
+  age_years: 5.0
+  start: '1970-01-01'
+  end: null
+  coverage: preschool
+  sources:
+  - acip_schedule
+  evidence_grade: A
+- name: adolescent
+  kind: tdap_booster
+  age_years: 12.0
+  start: '2006-01-01'
+  end: null
+  coverage: adolescent
+  sources:
+  - acip_schedule
+  evidence_grade: A
+maternal:
+- start: '2012-10-01'
+  end: null
+  coverage: maternal
+  effective_share: 0.9
+  sources:
+  - acip_schedule
+  evidence_grade: A
+timeliness:
+  delay_pmf_months:
+  - 0.75
+  - 0.15
+  - 0.06
+  - 0.04
+  sources:
+  - timeliness_assumption
+  evidence_grade: D
+sensitivity_variants: {}
+notes: >-
+  US national ACIP schedule (2, 4, 6, 15-18m, 4-6y DTaP; 11-12y adolescent Tdap
+  from 2006 represented at age 12; every-pregnancy maternal Tdap from Oct 2012).
+  Prospective baseline coverage held at 55% maternal and 90% adolescent Tdap.

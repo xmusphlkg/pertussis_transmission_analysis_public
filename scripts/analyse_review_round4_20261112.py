@@ -192,9 +192,9 @@ def main():
     args=p.parse_args()
     set_policy_dir(args.policy_dir)
     if args.stage=='check':
-        files=list(OUT.glob('*_manifest.json'));assert len(files)==26,len(files)
+        files=list(OUT.glob('*_manifest.json'));assert len(files)==28,len(files)
         for f in files:check_manifest(f)
-        print('Verified 26 fourth-review numerical jobs');return
+        print('Verified 28 fourth-review numerical jobs');return
     jobs=[(s,c) for s in ('grid','refits') if args.stage in ('all',s) for c in args.countries]
     if args.stage in ('all','brazil'):
         jobs += [('brazil',str(y),str(m)) for y in (2027,2029,2032) for m in (.8,1.,1.2)]

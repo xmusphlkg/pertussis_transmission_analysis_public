@@ -16,6 +16,7 @@
     }
   ],
   "gradient_scope": "restricted",
+  "seconds": 41.99381816806272,
   "optimizer_success": true,
   "selection": "training posterior objective; held-out outcomes not used for selection"
 }

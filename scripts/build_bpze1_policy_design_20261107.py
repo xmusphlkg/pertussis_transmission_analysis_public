@@ -150,7 +150,7 @@ def build_design(root: Path = ROOT) -> dict:
         counts=dict(positive_profiles=sum(p["bridge_strength"] > 0 for p in accepted),
                     zero_effect_profiles=sum(p["bridge_strength"] == 0 for p in accepted),
                     rejected_profiles=len(rejected)),
-        comparisons=dict(coverage_grid="All original maternal coverage levels crossed with positive adolescent nasal coverage levels", standard_choice_set="All 73 original standard strategies across the eight settings", pairing="Same history, valuation reference, horizon and clinical/cost draw position", uncertainty="Clinical/cost intervals are conditional on the specified clinical anchor, bridge, allocation and duration; clinical anchor endpoints are evaluated separately."),
+        comparisons=dict(coverage_grid="All original maternal coverage levels crossed with positive adolescent nasal coverage levels", standard_choice_set="All 76 standard strategies across the nine countries", pairing="Same history, valuation reference, horizon and clinical/cost draw position", uncertainty="Clinical/cost intervals are conditional on the specified clinical anchor, bridge, allocation and duration; clinical anchor endpoints are evaluated separately."),
         output_directory="outputs/core2026/02_sensitivity/mucosal_vaccines/bpze1_policy_20261107")
 
 

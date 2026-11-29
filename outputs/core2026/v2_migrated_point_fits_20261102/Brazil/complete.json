@@ -2,5 +2,6 @@
   "best_start": 0,
   "all_starts_finished": true,
   "fit_converged": true,
-  "selection": "legacy point fit validated against current v2 model"
+  "selection": "legacy point fit validated against current v2 model",
+  "migration": "point_fit_only"
 }

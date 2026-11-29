@@ -1,25 +1,35 @@
-source("scripts/bmjgh_figures/theme.R")
-input_files <- "outputs/core2026/02_sensitivity/mucosal_vaccines/matched_refit_followup/matched_refit_summary.csv"
-d <- read.csv(input_files)
-d$country <- factor(gsub("_", " ", d$country), levels = rev(country_levels))
-d$recovery <- factor(d$history, levels = c("baseline", "recovery_365"), labels = c("Baseline recovery", "365-day recovery"))
-d$window <- factor(paste(d$horizon, "years"), levels = c("20 years", "30 years"))
-stopifnot(nrow(d) == 32, !anyDuplicated(d[c("country", "horizon", "history")]), sum(d$status == "matched") == 25)
-yes <- subset(d, status == "matched")
-no <- subset(d, status != "matched")
-p <- ggplot(yes, aes(y = country, x = onward_minus_acquisition_dalys)) +
-  geom_vline(xintercept = 0, colour = "#909A9F", linewidth = .3) +
-  geom_linerange(aes(xmin = onward_minus_acquisition_dalys_q025,
-                     xmax = onward_minus_acquisition_dalys_q975), linewidth = .58, colour = "#687985") +
-  geom_point(colour = bmj_mechanism[["Onward"]], size = 2.1) +
-  geom_text(data = no, aes(x = 0, label = "No match"), hjust = -.12, colour = "#52606B",
-            size = 6.7, size.unit = "pt") +
-  facet_grid(window ~ recovery) +
-  scale_x_continuous(transform = scales::pseudo_log_trans(sigma = .8, base = 10),
-                     breaks = c(0, 10, 100, 1000), labels = scales::label_comma()) +
-  labs(title = "A: Matched health gains under alternative recovery histories", x = "Additional DALYs averted under onward protection at the matched adolescent outcome", y = NULL)
-caption <- paste("**Figure S11. Matching adolescent case reductions under two fitted recovery histories.**",
-  "Points show the mean difference in disability-adjusted life-years (DALYs) averted by onward versus acquisition protection after matching on adolescent reported cases within each fitted history and time horizon.",
-  "The intervals give the 2.5th and 97.5th percentiles across 1,000 paired clinical draws within each fit; mortality covers all ages in Brazil and Thailand and infants elsewhere.",
-  "Twenty-five of 32 conditions supported a positive common target. The other seven had no positive full-strength endpoint overlap. The horizontal axis is approximately linear near zero and logarithmic at larger magnitudes. The two fitted histories are unweighted structural scenarios.")
-save_figure("S11", p, list(A = p), list(A = d), caption, height = 125)
+source("scripts/bmjgh_figures/supplement_style.R")
+
+countries <- figure_countries
+country_names <- setNames(country_levels, countries)
+start_colours <- c('2027'='#084594','2029'='#2171B5','2032'='#6BAED6')
+trajectory <- read.csv("source_data/figures/figureS11.csv")
+trajectory$country <- factor(trajectory$country, levels=countries)
+trajectory$start_year <- factor(trajectory$start_year, levels=c(2027,2029,2032))
+trajectory$population <- factor(trajectory$population, levels=c("All ages","Adolescents (10–19 years)"))
+nochange <- unique(trajectory[trajectory$strategy_id == "current","country",drop=FALSE])
+nochange$label_x <- 10
+nochange$label_y <- Inf
+nochange$label_text <- "No coverage increase"
+f3<-ggplot(trajectory,aes(x=followup_year,y=cumulative_cases_averted,colour=start_year,linetype=population,
+                         group=interaction(start_year,population)))+
+  geom_hline(yintercept=0,colour='#B0B0B0',linewidth=.25)+geom_line(linewidth=.45)+
+  geom_text(data=nochange,aes(x=label_x,y=label_y,label=label_text),inherit.aes=FALSE,
+            colour='#555555',family='Arial',size=7/.pt,vjust=1.8)+
+  facet_wrap(~country,ncol=2,scales='free_y',labeller=as_labeller(country_names))+
+  scale_colour_manual(values=start_colours,name='Start year')+
+  scale_linetype_manual(values=c('All ages'='solid','Adolescents (10–19 years)'='22'),name=NULL)+
+  scale_x_continuous(breaks=c(0,5,10,15,20),limits=c(0,20),expand=expansion(mult=c(.015,.025)))+
+  scale_y_continuous(labels=scales::label_number(scale_cut=scales::cut_short_scale()),
+                    breaks=function(limits) if(max(abs(limits))<1) 0 else scales::breaks_pretty(n=4)(limits),
+                    expand=expansion(mult=c(.08,.1)))+
+  labs(title='Reported-case effects across programme start years',
+       subtitle='Adolescent coverage expanded towards 70%; positive values indicate fewer cases',
+       x='Years since programme start',y='Cumulative reported cases averted')+
+  theme(legend.position='bottom',legend.box='vertical',legend.margin=margin(0,0,0,0),
+        panel.spacing=grid::unit(3,'mm'),strip.text=element_text(size=8),
+        legend.key.width=grid::unit(8,'mm'))+
+  guides(colour=guide_legend(order=1,nrow=1),linetype=guide_legend(order=2,nrow=1))
+f3 <- f3 + labs(title=NULL, subtitle=NULL)
+
+export_supplement(f3, "S11", 183, 176)

@@ -1,29 +1,28 @@
-source("scripts/bmjgh_figures/theme.R")
-d <- read.csv("outputs/core2026/07_manuscript/model_study_revision/results_revision/infant_outcomes_by_profile.csv")
-d <- subset(d, route == "standalone" & nasal_coverage == .9 & comparator == "current")
-ids <- jsonlite::fromJSON("source_data/figures/profile_order.json")$profile_ids
-d$profile_number <- match(d$profile_id, ids)
-d$setting <- factor(gsub("_"," ",d$country, fixed = TRUE), levels = country_levels)
-d$window <- factor(d$horizon, levels = c(20,30), labels = c("20 years","30 years"))
-stopifnot(!anyNA(d$profile_number), all(table(d$setting,d$window) == 17), nrow(d) == 272)
-index <- interaction(d$setting, d$window)
-d$profile_minimum <- ave(d$deaths_averted, index, FUN = min)
-d$profile_median <- ave(d$deaths_averted, index, FUN = median)
-d$profile_maximum <- ave(d$deaths_averted, index, FUN = max)
-a <- ggplot(d, aes(profile_number, deaths_averted)) +
-  geom_vline(xintercept = 5, colour = "#E1E6E9", linewidth = 2.8) +
-  geom_hline(yintercept = 0, linetype = 2, linewidth = .3, colour = "#77838A") +
-  geom_point(aes(shape = window, x = profile_number + ifelse(horizon == 20,-.14,.14)),
-             colour = bmj_outcome[["Deaths"]], stroke = .48, size = 1.6) +
-  facet_wrap(~setting, scales = "free_y", ncol = 2) +
-  scale_x_continuous(breaks = c(1,5,9,13,17), labels = c("01","05","09","13","17")) +
-  scale_shape_manual(NULL, values = c("20 years"=16,"30 years"=2)) +
-  labs(title = "A: Infant deaths averted across vaccine profiles", x = "Vaccine profile", y = "Mean cumulative infant deaths averted") +
-  bmj_theme() + theme(panel.grid.major.x = element_blank())
-caption <- paste("**Figure S9. Infant deaths averted by each adolescent intranasal vaccine profile.**",
-  "Setting-specific panels give the mean number of deaths averted among infants younger than one year at 20 and 30 years from 2027.",
-  "All comparisons use 90% standalone uptake with baseline maternal and Tdap coverage. Profile numbers follow Table S19 and the shaded column marks reference profile 05.",
-  "Positive values indicate fewer infant deaths. Vertical scales differ between settings.")
-input_files <- c("outputs/core2026/07_manuscript/model_study_revision/results_revision/infant_outcomes_by_profile.csv",
-                 "source_data/figures/profile_order.json")
-save_figure("S9", a, list(A = a), list(A = d), caption, height = 178)
+source("scripts/bmjgh_figures/supplement_style.R")
+
+d <- read.csv("source_data/figures/figureS9.csv")
+keep <- c('adopted_unchanged','recovery_365_unchanged','adopted_more_waned','adopted_more_recovered')
+d <- d[d$scenario %in% keep & ((d$metric=='dalys' & d$age_group=='all_ages') | (d$metric=='deaths' & d$age_group=='infant_0')),]
+stopifnot(nrow(d)==800,!anyDuplicated(d[c('country','scenario','year','metric')]))
+d <- d[order(d$country,d$scenario,d$metric,d$year),]
+d$cumulative <- ave(d$averted,interaction(d$country,d$scenario,d$metric),FUN=cumsum)
+labels <- c(adopted_unchanged='Adopted epidemic history',recovery_365_unchanged='365-day contact recovery',adopted_more_waned='10% recovered to waned',adopted_more_recovered='10% waned to recovered')
+colours <- c(adopted_unchanged='#0072B2',recovery_365_unchanged='#D55E00',adopted_more_waned='#777777',adopted_more_recovered='#777777')
+lines <- c(adopted_unchanged='solid',recovery_365_unchanged='solid',adopted_more_waned='dashed',adopted_more_recovered='dotted')
+d$scenario <- factor(d$scenario,levels=keep)
+panels <- list()
+for(metric in c('dalys','deaths')) for(kind in c('annual','cumulative')) for(country in c('Brazil','Japan')) {
+ z <- d[d$country==country & d$metric==metric,]
+ z$value <- if(kind=='annual') z$averted else z$cumulative
+ ylabel <- paste(if(kind=='annual') 'Annual' else 'Cumulative',if(metric=='dalys') 'DALYs averted' else 'infant deaths\naverted')
+ p <- ggplot(z,aes(year,value,colour=scenario,linetype=scenario))+
+   geom_hline(yintercept=0,colour='#AAAAAA',linewidth=.2)+geom_line(linewidth=.4)+
+   scale_colour_manual(values=colours,labels=labels,drop=FALSE)+scale_linetype_manual(values=lines,labels=labels,drop=FALSE)+
+   scale_x_continuous(breaks=c(2027,2047,2067,2076),expand=expansion(mult=c(.02,.03)))+
+   labs(x=if(metric=='deaths' && kind=='cumulative') 'Year' else NULL,y=ylabel,title=NULL,colour=NULL,linetype=NULL)+
+   guides(colour=guide_legend(nrow=2,byrow=TRUE),linetype=guide_legend(nrow=2,byrow=TRUE))
+ panels[[length(panels)+1]] <- p + facet_wrap(~country)
+}
+figure <- wrap_plots(panels,ncol=2,guides='collect')+plot_annotation(tag_levels='a') & theme(legend.position='bottom')
+
+export_supplement(figure, "S9", 183, 200)

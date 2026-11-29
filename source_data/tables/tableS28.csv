@@ -1,4 +1,4 @@
-Setting,Horizon (years),Deaths included,Valuation range (Int$/DALY),"Standalone ceiling (Int$/dose), positive records","Coadministration ceiling (Int$/dose), positive records"
+Setting,Horizon (years),Deaths included,Valuation range (Int\$/DALY),"Standalone ceiling (Int\$/dose), positive records","Coadministration ceiling (Int\$/dose), positive records"
 Australia,20,Infant,"22,956–138,193",1.262 to 1.684 (4/4),1.636 to 2.170 (4/4)
 Australia,30,Infant,"22,956–138,193",5.620 to 7.365 (4/4),4.921 to 6.451 (4/4)
 England,20,Infant,"17,560–110,326",0.858 to 2.158 (4/4),−50.05 to −48.18 (0/4)
@@ -9,6 +9,8 @@ Japan,20,Infant,"16,746–106,388",1.008 to 3.957 (4/4),−70.65 to −66.24 (0/
 Japan,30,Infant,"16,746–106,388",0.368 to 1.250 (4/4),−71.84 to −70.97 (0/4)
 New Zealand,20,Infant,"22,918–136,549",0.583 to 0.991 (4/4),0.539 to 0.917 (4/4)
 New Zealand,30,Infant,"22,918–136,549",0.770 to 1.298 (4/4),0.682 to 1.151 (4/4)
+United States,20,Infant,"80,038–129,504",2.78 to 3.74 (2/2),2.66 to 3.58 (2/2)
+United States,30,Infant,"80,038–129,504",1.72 to 2.31 (2/2),1.65 to 2.21 (2/2)
 China,20,Infant,"2,218–16,492",0.159 to 0.341 (16/16),−34.73 to −34.52 (0/16)
 China,30,Infant,"2,218–16,492",0.131 to 0.282 (16/16),−34.76 to −34.59 (0/16)
 Brazil,20,Infant,"3,943–20,132",0.192 to 0.619 (10/10),−45.07 to −44.53 (0/10)

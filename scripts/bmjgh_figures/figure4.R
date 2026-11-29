@@ -24,14 +24,14 @@ caps <- merge(caps, baseline, by = "country", sort = FALSE)
 caps$setting <- factor(gsub("_", " ", caps$country), levels = rev(country_levels))
 caps$period <- as.character(caps$horizon)
 caps$highest <- caps$threshold == ave(caps$threshold, caps$country, FUN = max)
-stopifnot(nrow(caps) == 416L, nrow(baseline) == 8L,
+stopifnot(nrow(caps) == 432L, nrow(baseline) == 9L,
           !anyDuplicated(caps[c("country", "horizon", "route", "mortality_scope", "threshold_id")]),
           all(caps$price_ceiling_q025 <= caps$price_ceiling_q975))
 # Tied source endpoints have the same ceiling and selected strategy.
 top <- subset(caps, highest)
 id <- c("country", "horizon", "route", "mortality_scope")
 selection <- c("strategy_id", "comparator", "threshold", "price_ceiling", "price_ceiling_q025", "price_ceiling_q975")
-stopifnot(nrow(unique(top[c(id, selection)])) == 64L)
+stopifnot(nrow(unique(top[c(id, selection)])) == 72L)
 top <- top[order(top$threshold_id), ]
 top <- top[!duplicated(top[id]), ]
 harmonised <- subset(top, mortality_scope == "infant_only")
@@ -69,7 +69,7 @@ a <- a + annotate("text", x = .045, y = as.integer(brazil$setting) - .24, hjust 
 b <- forest(db, "B: Coadministration", c(-100, -10, -1, 0, 1, 10))
 
 dc <- subset(caps, route == "standalone" & horizon == 20 & mortality_scope == "infant_only")
-stopifnot(nrow(dc) == 52L, all(dc$price_ceiling > 0))
+stopifnot(nrow(dc) == 54L, all(dc$price_ceiling > 0))
 dc <- dc[order(dc$country, dc$price_ceiling, dc$threshold_id), ]
 dc$n_records <- ave(dc$threshold, dc$country, FUN = length)
 dc$record <- ifelse(dc$highest, "Highest valuation", "Other valuation")
@@ -104,7 +104,7 @@ cost_fields <- c("hospital_episode_savings", "outpatient_savings", "standard_pro
 join <- c("country", "horizon", "strategy_id")
 totals <- merge(subset(da, horizon == 20), health, by = join)
 totals <- merge(totals, cost[c(join, "discounted_nasal_receipts", cost_fields)], by = join)
-stopifnot(nrow(totals) == 8L, setequal(totals$country, settings),
+stopifnot(nrow(totals) == 9L, setequal(totals$country, settings),
           all(totals$discounted_nasal_receipts > 0),
           max(abs(totals$infant_yll + totals$yld - totals$dalys)) < 1e-8)
 totals$health_value <- totals$threshold * (totals$infant_yll + totals$yld)
@@ -184,14 +184,14 @@ caption <- c("**Figure 4. Delivered-cost ceilings and their determinants.**", ""
   paste(
     "Ceilings are in 2024 international dollars per administered intranasal dose. A–D use the highest mean ceiling within each route, setting, horizon and valuation, relative to the standard programme with the highest expected net health benefit (table S28). A negative ceiling indicates lower expected net monetary benefit than the comparator at zero intranasal procurement and administration cost. All panels use the three-year reference profile and reported acute morbidity at all ages.",
     "**A, B** show standalone and coadministered ceilings at each setting’s highest sourced valuation with infant mortality included. Selected coadministration introduces adolescent Tdap in England, Japan, China, Brazil and Thailand and retains baseline Tdap coverage elsewhere. The horizontal pseudo-log axes have different ranges.",
-    "**C** shows the 52 published valuation records for 20-year standalone delivery, with counts by setting. Filled points mark all records tied for the highest valuation. Records have equal visual weight.",
+    "**C** shows the 54 published valuation records for 20-year standalone delivery, with counts by setting. Filled points mark all records tied for the highest valuation. Records have equal visual weight.",
     "**D** breaks down the 20-year standalone ceilings in A into the health value of infant years of life lost and all-age acute disability averted, and savings on hospital, outpatient and other programme costs. Signed contributions are divided by discounted intranasal doses. Diamonds give their algebraic sum. Thailand’s outpatient contribution is −0.000041 Int$/dose.",
     "**E** compares standalone ceilings at the highest valuation under infant-only and all-age mortality. Selecting the strategy and standard comparator separately under each mortality scope yielded the same pair within each setting. Vertical scales differ by setting.",
     "**F** shows Australia’s 20-year standalone ceiling at its highest valuation, holding strategy and comparator fixed while replacing primary hospitalisation risks with local age-specific admission-to-notification ratios. Points in A, B, E and F show mean ceilings. Intervals span the central 95% of 1,000 paired clinical-risk and cost draws conditional on the fitted transmission parameters and reference vaccine profile."
   )
 )
 save_figure(4, figure, panels, list(A = da, B = db, C = dc, D = dd, E = de, F = df),
-            caption, width = 190, height = 155)
+            caption, width = 190, height = 165)
 mapping_fields <- c("country", "horizon", "route", "mortality_scope", "burden", "threshold_id",
                     "threshold", "profile_id", "strategy_id", "comparator", "nasal_coverage",
                     "maternal_coverage", "tdap_coverage", "price_ceiling",

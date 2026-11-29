@@ -5,9 +5,9 @@ suppressPackageStartupMessages({
 })
 
 country_levels <- c("Australia", "England", "Sweden", "Japan", "New Zealand",
-                    "China", "Brazil", "Thailand")
+                    "China", "Brazil", "Thailand", "United States")
 bmj_country <- setNames(c("#466F85", "#77568B", "#437569", "#9D6842",
-                           "#686781", "#835347", "#326C78", "#69734E"), country_levels)
+                           "#686781", "#835347", "#326C78", "#69734E", "#4D5F7D"), country_levels)
 bmj_mechanism <- c(Acquisition = "#2878A5", Onward = "#C47827", Combined = "#27886F")
 bmj_outcome <- c(Cases = "#2878A5", Deaths = "#27886F", YLL = "#8061A0")
 bmj_route <- c(Standalone = "#8061A0", Coadministration = "#27886F")

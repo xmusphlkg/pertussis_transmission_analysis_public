@@ -80,6 +80,29 @@
     "breakthrough_reporting_ratio": 0.0498585454571869
   },
   "original_projection_directory": "outputs/core2026/v2_japan_official_age_structural_policy_sensitivity_20261102/baseline/projection",
+  "source_hashes": {
+    "scripts/run_current_preserving_strategies_20261103.py": "3d03a5a793cdc1fbf6e44069700b5cb5e27f8dcf9430f4a3877019959f127899",
+    "src_python/pertussis/scenarios/current_preserving.py": "5758d8aa12f475305d2949daa2d7b651234c7f064a06b10af0b67046592883f3",
+    "tests/core2026/test_current_preserving_20261103.py": "4b429fde4bc5f84460504cfb69c1fad45a19db974e7e58a7a41bb3edb8b78b02",
+    "outputs/core2026/v2_joint_cost_yll_full_candidate_20261102/run_spec.json": "f357887c2fb25850c162325aff06482bfd581cbf1a282fb0915e318df26b7d42",
+    "outputs/core2026/v2_japan_official_age_structural_policy_sensitivity_20261102/baseline/projection/complete.json": "df8cf4e49e023106e3715a90000fdbc57d0b00853ed260e990a30b080ce2026d",
+    "outputs/core2026/v2_japan_official_age_structural_policy_sensitivity_20261102/baseline/projection/annual_age_onsets.csv.gz": "fc90314c3ea17e7ee756c95e3fededb90396991aa95c5576aba150e0d20e68a9",
+    "outputs/core2026/v2_japan_official_age_structural_policy_sensitivity_20261102/baseline/projection/receipts.csv.gz": "b756a882c2e7345f0d22ddb8dfc1d41c5e47bf3e59e0932777ff2b41b77e10a2",
+    "outputs/core2026/v2_japan_official_age_diagonal_continuation_20261102/baseline/run_spec.json": "cb46db04841453b57a43d0da76b5c5cf66e7a25c512b41895846556298737649",
+    "outputs/core2026/v2_japan_official_age_diagonal_continuation_20261102/baseline/complete.json": "741ba45a2ea79a9e980eefafab1d090578cfe28af49aad76b931034b70737447",
+    "outputs/core2026/v2_japan_official_age_diagonal_continuation_20261102/baseline/fit_summary.csv": "31e3d7a213b4b62aef16e5edc11b3ae6c0c75007e2ad91b635d9d7c56436e5a8",
+    "src_python/pertussis/scenarios/fitted.py": "80a40322e4dafe7cb3de9f851ad07bae8c97316eeb6583353662e3c472db5456",
+    "src_python/pertussis/model/simulate.py": "94905fc1a279704de560485ff2d01f8a71d4185e6759ba74b73a4afe9adb5e75",
+    "src_python/pertussis/model/kernel.py": "2f42f0213ebe3a05c075c1e9eb0427dea12a2d502194fea140eaa5c2e079b2e2",
+    "src_python/pertussis/scenarios/monthly_reporting.py": "2ed657d7713dfffcdb68ea4197d242865aec0f6ea546fce9a2133333d5d65549",
+    "scripts/project_japan_official_age_structural_sensitivity_20261102.py": "b40d72488625f682ad35925d2f5473633e474dfc2d86a2b390fe6f027232eb58"
+  },
+  "recorded_source_revisions_requiring_current_replay": {},
+  "history_and_input_seconds": 4.220570613164455,
+  "total_seconds": 16.633568922057748,
+  "current_replay": "30 yearly onset grids and maternal/adolescent receipts match saved compatible current; zero-target replay is bitwise identical",
+  "receipt_definition": "Total vaccinated pregnancies and kernel scheduled target-age Tdap receipts for each scenario. Incremental doses require subtraction of current. Existing infant/child events preserved; raw receipt ledger retained for all dose kinds.",
+  "projection_definition": "Joint nonlinear transmission simulation for every unique grid point, shared pre-2027 history; no event deletion and no existing coverage reduction.",
   "npz_axes": {
     "onsets": [
       "strategy",
@@ -93,6 +116,16 @@
       "year_2027_2056"
     ]
   },
-  "receipt_definition": "Total vaccinated pregnancies and kernel scheduled target-age Tdap receipts for each scenario. Incremental doses require subtraction of current. Existing infant/child events preserved; raw receipt ledger retained for all dose kinds.",
-  "projection_definition": "Joint nonlinear transmission simulation for every unique grid point, shared pre-2027 history; no event deletion and no existing coverage reduction."
+  "scope": "Encoded schedules retained, not independently verified contemporary national policy. Fixed candidate fits, Japan official-age corrected; six-country noninfant mortality gap unchanged. No health/economic valuation performed here.",
+  "output_sha256": {
+    "monthly_age_onsets.csv.gz": "8bfe90eb7d24cb0e2460b551ca50ad656a8e40d2b47fb6d671947053293f6c7e",
+    "population_births.csv": "e2a8f6ad1e0b344733b118b72cb9e2861038e4dc52735a679810fa65c17e0c66",
+    "strategy_catalog.csv": "acfd2fb6bae1715c345e252afc0162b8e1d58ea85d0b33c9b73749c263f287ec",
+    "projection_arrays.npz": "8efdae2ad880dbe48da452572fb55b8fc7dbe2cafa0a8c14c6dcb9cfeaa6cb26",
+    "annual_age_onsets.csv.gz": "3a61fc15b86232a71b7197612b698c1ae89eafe77bf139a4d2cd277c5672abac",
+    "annual_cases.csv": "be3a106282b30745b102336611f917df84cc29c99cc35494ee3e2ce594288349",
+    "receipts.csv.gz": "a7c4333e399e614f22e2bb70a9a522429c76872cffcff5387865d8a9f4068eb8",
+    "aliases.csv": "32798682769d773812e80b73293c16fdad9ee66996b8d2f29fe2e82995c9a4a0",
+    "monthly_cases.csv.gz": "7227dd11f63d635c898aa9dbbfd1378183952d9b604409de8e1db8947325ad5a"
+  }
 }

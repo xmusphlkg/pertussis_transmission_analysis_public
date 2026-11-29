@@ -1,13 +1,24 @@
-"""Recreate supplementary tables S74–S75 from interval and age-group counts."""
+"""Recreate supplementary retrospective accuracy summary and Table S38 from interval and age-group counts."""
 from pathlib import Path
 
 import pandas as pd
 
 DATA = Path("outputs/core2026")
-COUNTRIES = ("Australia", "England", "Sweden", "Japan", "New_Zealand", "China", "Brazil", "Thailand")
+COUNTRIES = (
+    "Australia",
+    "England",
+    "Sweden",
+    "Japan",
+    "New_Zealand",
+    "United_States",
+    "China",
+    "Brazil",
+    "Thailand",
+)
 FREQUENCY_LABELS = {
     "monthly": "Monthly",
     "weekly": "Weekly",
+    "annual": "Annual",
     "mixed_annual_quarterly_or_other": "Annual/quarterly",
 }
 
@@ -16,15 +27,23 @@ def wape(observed, expected):
     denominator = observed.sum()
     if denominator == 0:
         return "NA"
-    return f"{(expected - observed).abs().sum() / denominator:.1%}"
+    val = (expected - observed).abs().sum() / denominator * 100.0
+    return f"{val:,.1f}%"
 
 
 def seasonal_wape(training, later, cutoff, years, statistic):
     # The last complete reporting years before the forecast origin.
     year_range = list(range(cutoff - years + 1, cutoff + 1))
     history = training[training.reporting_year.isin(year_range)]
+    freq = later.native_frequency.iloc[0]
+    if freq == "annual" or (len(later) == 1 and later.season_key.isna().all()):
+        if len(history) != years:
+            raise ValueError(f"Expected {years} annual training rows, found {len(history)}")
+        pred = float(history.observed_cases.agg(statistic))
+        expected = pd.Series([pred] * len(later), index=later.index)
+        return wape(later.observed_cases, expected)
     target_seasons = set(later.season_key)
-    if later.native_frequency.iloc[0] == "monthly":
+    if freq == "monthly":
         target_seasons = set(range(1, 13))
     for year in year_range:
         seasons = history.loc[history.reporting_year == year, "season_key"]
@@ -40,9 +59,13 @@ def seasonal_wape(training, later, cutoff, years, statistic):
 
 
 def main():
-    period = pd.read_csv(DATA / "current_model_accuracy_20261103/period_predictions.csv.gz",
-                         parse_dates=["period_end"])
-    age = pd.read_csv(DATA / "current_preserving_submission_tables_20261103/S1_fit_age_composition_predictions.csv")
+    period = pd.read_csv(
+        DATA / "current_model_accuracy_20261103/period_predictions.csv.gz",
+        parse_dates=["period_end"],
+    )
+    age = pd.read_csv(
+        DATA / "current_preserving_submission_tables_20261103/S1_fit_age_composition_predictions.csv"
+    )
     accuracy, benchmarks = [], []
     for country in COUNTRIES:
         setting = country.replace("_", " ")
@@ -53,7 +76,7 @@ def main():
         row = {
             "Setting": setting,
             "Fitted years": f"{start}–{cutoff}",
-            "Observation interval": FREQUENCY_LABELS[training.native_frequency.iloc[0]],
+            "Observation interval": "Annual" if country == "United_States" else FREQUENCY_LABELS[training.native_frequency.iloc[0]],
             "Training WAPE": wape(training.observed_cases, training.expected_cases),
             "Later year": "NA",
             "Later WAPE": "NA",
@@ -63,7 +86,7 @@ def main():
         accuracy.append(row)
         if later.empty:
             continue
-        year, = later.reporting_year.unique()
+        (year,) = later.reporting_year.unique()
         row["Later year"] = str(year)
         row["Later WAPE"] = wape(later.observed_cases, later.expected_cases)
         observed_total = later.observed_cases.sum()
@@ -77,17 +100,19 @@ def main():
             shares = ages[totals.index] / totals
             tv = (shares.expected_cases - shares.observed_cases).abs().sum() / 2
             row["Later age TV"] = f"{tv:.3f}"
-        benchmarks.append({
-            "Setting": setting,
-            "Transmission model": row["Later WAPE"],
-            "Previous year, same season": seasonal_wape(training, later, cutoff, 1, "mean"),
-            "Three-year seasonal mean": seasonal_wape(training, later, cutoff, 3, "mean"),
-            "Three-year seasonal median": seasonal_wape(training, later, cutoff, 3, "median"),
-        })
+        benchmarks.append(
+            {
+                "Setting": setting,
+                "Transmission model": row["Later WAPE"],
+                "Previous year, same season": seasonal_wape(training, later, cutoff, 1, "mean"),
+                "Three-year seasonal mean": seasonal_wape(training, later, cutoff, 3, "mean"),
+                "Three-year seasonal median": seasonal_wape(training, later, cutoff, 3, "median"),
+            }
+        )
     out = Path("build/tables")
     out.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(accuracy).to_csv(out / "tableS74.csv", index=False)
-    pd.DataFrame(benchmarks).to_csv(out / "tableS75.csv", index=False)
+    pd.DataFrame(accuracy).to_csv(out / "prediction_accuracy.csv", index=False)
+    pd.DataFrame(benchmarks).to_csv(out / "tableS38.csv", index=False)
 
 
 if __name__ == "__main__":

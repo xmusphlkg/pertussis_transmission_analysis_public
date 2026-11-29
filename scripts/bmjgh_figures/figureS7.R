@@ -1,35 +1,33 @@
-source("scripts/bmjgh_figures/supplement_style.R")
+source("scripts/bmjgh_figures/theme.R")
 
-countries <- figure_countries
-country_names <- setNames(country_levels, countries)
-start_colours <- c('2027'='#084594','2029'='#2171B5','2032'='#6BAED6')
-trajectory <- read.csv("source_data/figures/figureS7.csv")
-trajectory$country <- factor(trajectory$country, levels=countries)
-trajectory$start_year <- factor(trajectory$start_year, levels=c(2027,2029,2032))
-trajectory$population <- factor(trajectory$population, levels=c("All ages","Adolescents (10–19 years)"))
-nochange <- unique(trajectory[trajectory$strategy_id == "current","country",drop=FALSE])
-nochange$label_x <- 10
-nochange$label_y <- Inf
-nochange$label_text <- "No coverage increase"
-f3<-ggplot(trajectory,aes(x=followup_year,y=cumulative_cases_averted,colour=start_year,linetype=population,
-                         group=interaction(start_year,population)))+
-  geom_hline(yintercept=0,colour='#B0B0B0',linewidth=.25)+geom_line(linewidth=.45)+
-  geom_text(data=nochange,aes(x=label_x,y=label_y,label=label_text),inherit.aes=FALSE,
-            colour='#555555',family='Arial',size=7/.pt,vjust=1.8)+
-  facet_wrap(~country,ncol=2,scales='free_y',labeller=as_labeller(country_names))+
-  scale_colour_manual(values=start_colours,name='Start year')+
-  scale_linetype_manual(values=c('All ages'='solid','Adolescents (10–19 years)'='22'),name=NULL)+
-  scale_x_continuous(breaks=c(0,5,10,15,20),limits=c(0,20),expand=expansion(mult=c(.015,.025)))+
-  scale_y_continuous(labels=scales::label_number(scale_cut=scales::cut_short_scale()),
-                    breaks=function(limits) if(max(abs(limits))<1) 0 else scales::breaks_pretty(n=4)(limits),
-                    expand=expansion(mult=c(.08,.1)))+
-  labs(title='Reported-case effects across programme start years',
-       subtitle='Adolescent coverage expanded towards 70%; positive values indicate fewer cases',
-       x='Years since programme start',y='Cumulative reported cases averted')+
-  theme(legend.position='bottom',legend.box='vertical',legend.margin=margin(0,0,0,0),
-        panel.spacing=grid::unit(3,'mm'),strip.text=element_text(size=8),
-        legend.key.width=grid::unit(8,'mm'))+
-  guides(colour=guide_legend(order=1,nrow=1),linetype=guide_legend(order=2,nrow=1))
-f3 <- f3 + labs(title=NULL, subtitle=NULL)
-
-export_supplement(f3, "S7", 183, 176)
+input_files <- c("outputs/core2026/02_sensitivity/review_round3/validation_windows.csv",
+                 "outputs/core2026/japan_2025_followup_20261104/window_metrics.csv")
+v <- read.csv(input_files[1], na.strings = c("", "Not available"))
+v <- subset(v, !is.na(later_predicted_observed))
+rapid <- subset(read.csv(input_files[2]), window == "2025_rapid")
+stopifnot(nrow(v) == 7, nrow(rapid) == 1)
+d <- data.frame(country = v$country, year = as.character(v$later_window),
+                ratio = v$later_predicted_observed, delay = v$peak_delay_days)
+d <- rbind(d, data.frame(country = "Japan", year = "2025 (rapid reports)",
+                         ratio = rapid$expected_observed_ratio, delay = rapid$peak_midpoint_delay_days))
+d$country <- factor(sub("_", " ", d$country), country_levels)
+d <- d[order(d$country, d$year), ]
+d$setting <- factor(paste(d$country, d$year, sep = ", "), rev(paste(d$country, d$year, sep = ", ")))
+a <- ggplot(d, aes(ratio, setting)) +
+  geom_vline(xintercept = 1, linewidth = .4, linetype = "dashed", colour = "#777D82") +
+  geom_segment(aes(x = 1, xend = ratio, yend = setting), linewidth = .75, colour = "#B6C7D0") +
+  geom_point(colour = bmj_outcome[["Cases"]], size = 2.3) +
+  scale_x_log10(breaks = c(.2, .5, 1, 2, 4), labels = c("0.2", "0.5", "1", "2", "4")) +
+  labs(title = "A: Predicted and observed case totals", x = "Predicted / observed", y = NULL)
+b <- ggplot(d, aes(delay, setting)) +
+  geom_vline(xintercept = 0, linewidth = .4, linetype = "dashed", colour = "#777D82") +
+  geom_segment(aes(x = 0, xend = delay, yend = setting), linewidth = .75, colour = "#B6C7D0") +
+  geom_point(colour = bmj_outcome[["Cases"]], size = 2.3) +
+  scale_x_continuous(breaks = c(-180, -90, 0, 90, 180)) +
+  labs(title = "B: Difference in peak timing", x = "Predicted minus observed peak (days)", y = NULL)
+figure <- a | b
+caption <- paste("**Figure S21. Case totals and peak timing in later surveillance.**",
+  "**A**, Ratio of predicted to observed cases in each surveillance year excluded from fitting.",
+  "**B**, Difference between the midpoints of the predicted and observed peak reporting intervals. Positive values denote later predicted peaks.",
+  "Japan’s 2025 rapid-report series is shown separately from its 2024 surveillance comparison. At least one peak occurred at the window edge in each comparison except Japan in 2025. Australia and England had no later surveillance year in this analysis.")
+save_figure("S7", figure, list(A = a, B = b), list(A = d, B = d), caption, height = 91)

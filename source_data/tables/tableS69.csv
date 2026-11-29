@@ -1,17 +1,31 @@
-Setting,Horizon (years),Reported: standalone,Reported: with Tdap,"Symptomatic, differentiated: standalone","Symptomatic, differentiated: with Tdap"
-Australia,20,1.684,2.170,6.670,8.708
-Australia,30,7.365,6.451,27.237,23.844
-England,20,2.158,−48.180,22.513,−15.576
-England,30,1.035,−49.651,10.542,−32.131
-Sweden,20,2.464,2.190,19.166,17.140
-Sweden,30,1.147,1.053,10.377,9.525
-Japan,20,3.957,−66.243,17.658,−38.584
-Japan,30,1.250,−70.974,3.332,−67.862
-New Zealand,20,0.991,0.917,6.678,6.525
-New Zealand,30,1.298,1.151,8.993,9.108
-China,20,0.341,−34.518,0.816,−33.847
-China,30,0.282,−34.588,0.592,−34.110
-Brazil,20,0.672,−44.463,11.896,−29.937
-Brazil,30,0.0048,−45.152,−1.430,−43.131
-Thailand,20,−0.0080,−68.514,−0.470,−68.410
-Thailand,30,0.0724,−68.435,1.808,−66.174
+Setting,Expansion towards 70%,Morbidity,Baseline DALYs,DALYs averted,"Baseline DALYs averted, %"
+Australia,Maternal,"Reported, uniform",592.9,25.25,4.258
+Australia,Maternal,"Symptomatic, differentiated","6,654.2",57.40,0.8626
+England,Adolescent,"Reported, uniform",748.9,81.54,10.89
+England,Adolescent,"Symptomatic, differentiated","12,392.8","1,290.4",10.41
+Sweden,Maternal,"Reported, uniform",271.8,50.03,18.4
+Sweden,Maternal,"Symptomatic, differentiated","2,570.6",73.94,2.877
+Japan,Maternal,"Reported, uniform","5,018.3","2,476.3",49.35
+Japan,Maternal,"Symptomatic, differentiated","41,437.6","2,909.3",7.021
+Japan,Adolescent,"Reported, uniform","5,018.3",-67.18,-1.339
+Japan,Adolescent,"Symptomatic, differentiated","41,437.6",-632.5,-1.526
+Japan,Combined,"Reported, uniform","5,018.3","2,446.9",48.76
+Japan,Combined,"Symptomatic, differentiated","41,437.6","2,344.5",5.658
+China,Maternal,"Reported, uniform","64,074.6","33,982.2",53.04
+China,Maternal,"Symptomatic, differentiated","242,429.8","50,270.5",20.74
+China,Adolescent,"Reported, uniform","64,074.6",446.7,0.6972
+China,Adolescent,"Symptomatic, differentiated","242,429.8","2,435.8",1.005
+China,Combined,"Reported, uniform","64,074.6","34,224.7",53.41
+China,Combined,"Symptomatic, differentiated","242,429.8","52,537.2",21.67
+Brazil,Adolescent,"Reported, uniform","4,841.2",605.9,12.52
+Brazil,Adolescent,"Symptomatic, differentiated","107,289.4","13,680.4",12.75
+Thailand,Maternal,"Reported, uniform",218.9,50.6,23.12
+Thailand,Maternal,"Symptomatic, differentiated","16,348.9",241.9,1.48
+Thailand,Adolescent,"Reported, uniform",218.9,-0.604,-0.2759
+Thailand,Adolescent,"Symptomatic, differentiated","16,348.9",-60.89,-0.3724
+Thailand,Combined,"Reported, uniform",218.9,50.01,22.85
+Thailand,Combined,"Symptomatic, differentiated","16,348.9",159.5,0.9754
+New Zealand,No expansion (baseline ≥70%),"Reported, uniform",127.3,0,0
+New Zealand,No expansion (baseline ≥70%),"Symptomatic, differentiated","2,241",0,0
+United States,Maternal,"Reported, uniform","3,918.0",614.0,15.67
+United States,Maternal,"Symptomatic, differentiated","77,050.2","1,233.2",1.6
