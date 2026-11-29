@@ -1,6 +1,6 @@
-# Pertussis vaccination in 9 countries
+# Pertussis vaccination in nine settings
 
-Reproduction materials for *Potential infant health benefits and economic value of adolescent intranasal pertussis vaccination in 9 countries: a modelling study*.
+Reproduction materials for *Potential infant health benefits and economic value of adolescent intranasal pertussis vaccination in nine settings: a modelling study*.
 
 The study compares maternal and adolescent vaccination programmes in Australia, England, Sweden, Japan, New Zealand, China, Brazil, Thailand, and the United States. The model evaluates infant outcomes and the delivered cost per intranasal dose at which a programme reaches the value of the best standard programme.
 
@@ -35,4 +35,4 @@ python -m scripts.check_appendix_age_and_mortality age
 python -m scripts.check_appendix_age_and_mortality mortality
 ```
 
-The release provides the nine adopted fits, 18 alternative full-parameter recovery fits, standard programme projections, selected intranasal trajectories, United States auxiliary sensitivity outputs (Tables S12, S36, S39, S41, S43, and S48), and the summaries used in the article. A full run generates all 2,074 intranasal product trajectories and 122 zero-effect controls. The clinical input was derived from the public, de-identified participant-level AUC measurements in Hill and colleagues (2026). The repository includes the group estimates and extraction code. Obtain the original observations from the publisher to repeat that analysis. [Trial data and attribution](docs/data-sources.md)
+The release provides the nine adopted fits, 18 alternative full-parameter recovery fits, standard programme projections, selected intranasal trajectories, United States auxiliary sensitivity outputs (Tables S12, S36, S39, S41, S43, and S48), weak/near-zero efficacy sensitivity outputs (`outputs/core2026/02_sensitivity/mucosal_vaccines/weak_effect_sensitivity_20261129/`, Table S55), and the summaries used in the article. A full run generates all 2,074 intranasal product trajectories and 122 zero-effect controls. The clinical input was derived from the public, de-identified participant-level AUC measurements in Hill and colleagues (2026). The repository includes the group estimates and extraction code. Obtain the original observations from the publisher to repeat that analysis. [Trial data and attribution](docs/data-sources.md)

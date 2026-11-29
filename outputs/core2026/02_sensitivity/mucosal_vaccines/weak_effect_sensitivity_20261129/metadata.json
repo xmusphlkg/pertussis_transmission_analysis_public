@@ -1,0 +1,213 @@
+{
+  "analysis": "weak_effect_sensitivity_20261129",
+  "route": "standalone",
+  "nasal_coverage": 0.9,
+  "maternal_coverage": "baseline",
+  "tdap_coverage": "baseline",
+  "horizons": [
+    20,
+    30
+  ],
+  "n_draws": 1000,
+  "clinical_cost_seed": 20261101,
+  "discount_rate": 0.03,
+  "morbidity_scope": "reported_uniform",
+  "mortality_scopes": [
+    "infant_only (common)",
+    "included (setting-specific)"
+  ],
+  "comparator": "current",
+  "profiles": {
+    "weak_upper_b025": {
+      "scenario": "weak_upper_b025",
+      "observed_auc_ratio": 0.27745989051810094,
+      "bridge_strength": 0.25,
+      "allocation": 0.5,
+      "mean_years": 3.0,
+      "reference_day": 90.0,
+      "anchor_survival": 0.9878979593454305,
+      "day90_residual": 0.7257717382424258,
+      "protected_state_residual": 0.72241236135433,
+      "acquisition_multiplier": 0.8499484462920854,
+      "onward_multiplier": 0.8499484462920854,
+      "efficacy": 0.15005155370791456,
+      "infectiousness_multiplier": 0.8499484462920854,
+      "predicted_residual_day60": 0.7239602776922105,
+      "predicted_residual_day90": 0.7257717382424258,
+      "predicted_residual_day120": 0.7281739045562586
+    },
+    "near_zero_t90_090": {
+      "scenario": "near_zero_t90_090",
+      "observed_auc_ratio": 0.9,
+      "bridge_strength": 1.0,
+      "allocation": 0.5,
+      "mean_years": 3.0,
+      "reference_day": 90.0,
+      "anchor_survival": 0.9878979593454305,
+      "day90_residual": 0.9,
+      "protected_state_residual": 0.8987749705786833,
+      "acquisition_multiplier": 0.9480374310008457,
+      "onward_multiplier": 0.9480374310008457,
+      "efficacy": 0.0519625689991543,
+      "infectiousness_multiplier": 0.9480374310008457,
+      "predicted_residual_day60": 0.8993394333105548,
+      "predicted_residual_day90": 0.9,
+      "predicted_residual_day120": 0.9008759732853343
+    },
+    "reference_profile_05": {
+      "scenario": "b050_a050_d03_point",
+      "observed_auc_ratio": 0.05698751456958077,
+      "bridge_strength": 0.5,
+      "allocation": 0.5,
+      "mean_years": 3.0,
+      "reference_day": 90.0,
+      "anchor_survival": 0.9878979593454305,
+      "day90_residual": 0.23872057843759673,
+      "protected_state_residual": 0.22939468154502712,
+      "acquisition_multiplier": 0.47895164844170557,
+      "onward_multiplier": 0.47895164844170557,
+      "efficacy": 0.5210483515582944,
+      "infectiousness_multiplier": 0.47895164844170557,
+      "predicted_residual_day60": 0.23369182016515394,
+      "predicted_residual_day90": 0.23872057843759673,
+      "predicted_residual_day120": 0.2453891827972304
+    }
+  },
+  "highest_sourced_valuations": {
+    "Australia": {
+      "threshold_id": "ochalek_lomas_2020__cross_country_four_method_envelope__upper",
+      "threshold_intl2024": 138192.92920532406
+    },
+    "England": {
+      "threshold_id": "ochalek_lomas_2020__cross_country_four_method_envelope__upper",
+      "threshold_intl2024": 110326.31545200992
+    },
+    "Sweden": {
+      "threshold_id": "ochalek_lomas_2020__cross_country_four_method_envelope__upper",
+      "threshold_intl2024": 180044.39267085426
+    },
+    "Japan": {
+      "threshold_id": "ochalek_lomas_2020__cross_country_four_method_envelope__upper",
+      "threshold_intl2024": 106387.8695121964
+    },
+    "New_Zealand": {
+      "threshold_id": "ochalek_lomas_2020__cross_country_four_method_envelope__upper",
+      "threshold_intl2024": 136549.11445065186
+    },
+    "China": {
+      "threshold_id": "ochalek_china_2020__GBD_DALY_OLS__central",
+      "threshold_intl2024": 16491.527225614678
+    },
+    "Brazil": {
+      "threshold_id": "ochalek_lomas_2020__cross_country_four_method_envelope__upper",
+      "threshold_intl2024": 20132.011941886427
+    },
+    "Thailand": {
+      "threshold_id": "ochalek_2018__DALY1__central",
+      "threshold_intl2024": 23650.96674124038
+    },
+    "United_States": {
+      "threshold_id": "ochalek_lomas_2020__cross_country_four_method_envelope__upper",
+      "threshold_intl2024": 129504.49136770755
+    }
+  },
+  "verification_against_profile_05": {
+    "verified_countries": [
+      "Sweden",
+      "United_States",
+      "Brazil"
+    ],
+    "max_abs_diff": 2.8421709430404007e-12,
+    "details": {
+      "Sweden": {
+        "h20": {
+          "infant_cases_averted": 2.1316282072803006e-14,
+          "infant_deaths_averted": 1.1102230246251565e-16,
+          "infant_deaths_q025": 5.551115123125783e-17,
+          "infant_deaths_q975": 0.0,
+          "infant_yll_averted": 1.7763568394002505e-15,
+          "infant_yll_q025": 1.7763568394002505e-15,
+          "infant_yll_q975": 0.0,
+          "ceiling_highest_common": 8.881784197001252e-16,
+          "ceiling_highest_common_q025": 2.220446049250313e-16,
+          "ceiling_highest_common_q975": 0.0,
+          "ceiling_highest_included": 8.881784197001252e-16
+        },
+        "h30": {
+          "infant_cases_averted": 3.730349362740526e-14,
+          "infant_deaths_averted": 1.1102230246251565e-16,
+          "infant_deaths_q025": 1.3877787807814457e-17,
+          "infant_deaths_q975": 5.551115123125783e-17,
+          "infant_yll_averted": 3.552713678800501e-15,
+          "infant_yll_q025": 0.0,
+          "infant_yll_q975": 0.0,
+          "ceiling_highest_common": 0.0,
+          "ceiling_highest_common_q025": 1.1102230246251565e-16,
+          "ceiling_highest_common_q975": 2.220446049250313e-16,
+          "ceiling_highest_included": 0.0
+        }
+      },
+      "United_States": {
+        "h20": {
+          "infant_cases_averted": 1.8189894035458565e-12,
+          "infant_deaths_averted": 7.105427357601002e-15,
+          "infant_deaths_q025": 0.0,
+          "infant_deaths_q975": 0.0,
+          "infant_yll_averted": 4.547473508864641e-13,
+          "infant_yll_q025": 0.0,
+          "infant_yll_q975": 0.0,
+          "ceiling_highest_common": 0.0,
+          "ceiling_highest_common_q025": 0.0,
+          "ceiling_highest_common_q975": 0.0,
+          "ceiling_highest_included": 0.0
+        },
+        "h30": {
+          "infant_cases_averted": 1.8189894035458565e-12,
+          "infant_deaths_averted": 7.105427357601002e-15,
+          "infant_deaths_q025": 3.552713678800501e-15,
+          "infant_deaths_q975": 0.0,
+          "infant_yll_averted": 5.684341886080801e-13,
+          "infant_yll_q025": 0.0,
+          "infant_yll_q975": 0.0,
+          "ceiling_highest_common": 0.0,
+          "ceiling_highest_common_q025": 0.0,
+          "ceiling_highest_common_q975": 0.0,
+          "ceiling_highest_included": 0.0
+        }
+      },
+      "Brazil": {
+        "h20": {
+          "infant_cases_averted": 9.094947017729282e-13,
+          "infant_deaths_averted": 2.842170943040401e-14,
+          "infant_deaths_q025": 0.0,
+          "infant_deaths_q975": 7.105427357601002e-15,
+          "infant_yll_averted": 1.0231815394945443e-12,
+          "infant_yll_q025": 0.0,
+          "infant_yll_q975": 0.0,
+          "ceiling_highest_common": 0.0,
+          "ceiling_highest_common_q025": 1.1102230246251565e-16,
+          "ceiling_highest_common_q975": 1.1102230246251565e-16,
+          "ceiling_highest_included": 1.1102230246251565e-16
+        },
+        "h30": {
+          "infant_cases_averted": 2.8421709430404007e-12,
+          "infant_deaths_averted": 4.263256414560601e-14,
+          "infant_deaths_q025": 0.0,
+          "infant_deaths_q975": 0.0,
+          "infant_yll_averted": 1.365685342591405e-12,
+          "infant_yll_q025": 0.0,
+          "infant_yll_q975": 0.0,
+          "ceiling_highest_common": 3.38000027272356e-17,
+          "ceiling_highest_common_q025": 6.028164079019405e-17,
+          "ceiling_highest_common_q975": 6.722053469410127e-17,
+          "ceiling_highest_included": 8.847089727481716e-17
+        }
+      }
+    }
+  },
+  "runtime_seconds": 36.17,
+  "output_files": [
+    "weak_effect_summary.csv",
+    "metadata.json"
+  ]
+}

@@ -32,7 +32,7 @@ PY
 
 ## Standard vaccination programmes
 
-Reconstruct each fitted history, project the 76 distinct coverage strategies across nine countries over 2027–2056, and use 1,000 paired clinical and cost draws to value outcomes at 20 and 30 years. The policy decision compares net health benefit at each sourced DALY valuation (54 records across nine countries). For an initial run of the projection alone, add `--countries England --workers 1` in place of `--workers 3`. The full economic and optimisation commands below use all nine countries.
+Reconstruct each fitted history, project the 76 distinct coverage strategies across nine settings over 2027–2056, and use 1,000 paired clinical and cost draws to value outcomes at 20 and 30 years. The policy decision compares net health benefit at each sourced DALY valuation (54 records across nine settings). For an initial run of the projection alone, add `--countries England --workers 1` in place of `--workers 3`. The full economic and optimisation commands below use all nine settings.
 
 ```bash
 export OPENBLAS_NUM_THREADS=1
@@ -48,7 +48,7 @@ The projection returns monthly typical onsets, mild onsets, and infections by ag
 
 ## Intranasal vaccine
 
-The adopted product design crosses 17 clinical profiles with two routes and feasible coverage levels. The plan reports 2,074 product trajectories and 122 zero-effect comparisons across nine countries. A complete small run for the Swedish reference profile generates six product trajectories, six controls, and paired clinical and cost outcomes. The final command repeats the evaluation for all settings and profiles. Numerical outputs include excess or averted cases, optimal programmes, and cost ceilings against the best standard programme.
+The adopted product design crosses 17 clinical profiles with two routes and feasible coverage levels. The plan reports 2,074 product trajectories and 122 zero-effect comparisons across nine settings. A complete small run for the Swedish reference profile generates six product trajectories, six controls, and paired clinical and cost outcomes. The final command repeats the evaluation for all settings and profiles. Numerical outputs include excess or averted cases, optimal programmes, and cost ceilings against the best standard programme.
 
 ```bash
 python -m scripts.run_bpze1_policy_extension_20261107 --plan
@@ -61,7 +61,7 @@ python -m scripts.run_bpze1_policy_extension_20261107 \
 
 ## Pandemic recovery sensitivity
 
-The adopted 18 full-coordinate fits across nine countries are indexed by `validated_fit_map.json` under `outputs/core2026/04_covid/full_refit_20261105T070745Z/`. In the same directory `warm_starts.json` lists the matched starting fits used for each optimisation. To reproduce the policy comparison from the supplied full refits, run the first command. The second command illustrates re-estimation of England's recovery scenario from its recorded starting fit. A full refit uses up to 150 optimisation iterations.
+The adopted 18 full-coordinate fits across nine settings are indexed by `validated_fit_map.json` under `outputs/core2026/04_covid/full_refit_20261105T070745Z/`. In the same directory `warm_starts.json` lists the matched starting fits used for each optimisation. To reproduce the policy comparison from the supplied full refits, run the first command. The second command illustrates re-estimation of England's recovery scenario from its recorded starting fit. A full refit uses up to 150 optimisation iterations.
 
 ```bash
 batch=outputs/core2026/04_covid/full_refit_20261105T070745Z

@@ -19,7 +19,7 @@ python -m scripts.build_bpze1_policy_design_20261107 --out reproduction/product_
 
 ## Full policy grid
 
-Each product profile is crossed with standalone and Tdap-coadministration routes at feasible combinations of maternal and adolescent coverage across all nine countries. The complete run generates 2,074 active trajectories and 122 zero-effect replays. The economic analysis uses 1,000 paired clinical and cost draws for each fixed transmission fit. The subgroup summaries use 20- and 30-year horizons.
+Each product profile is crossed with standalone and Tdap-coadministration routes at feasible combinations of maternal and adolescent coverage across all nine settings. The complete run generates 2,074 active trajectories and 122 zero-effect replays. The economic analysis uses 1,000 paired clinical and cost draws for each fixed transmission fit. The subgroup summaries use 20- and 30-year horizons.
 
 ```sh
 python -m scripts.run_bpze1_policy_extension_20261107 --plan
@@ -33,7 +33,7 @@ The grid producer writes all profile-specific simulation and cost files to a fre
 
 ## Matched effects and alternative fitted histories
 
-The adopted-history comparison matches the two mechanism profiles to half the smaller positive reduction in adolescent reported cases. The 365-day recovery and baseline full refits each supply their own history, comparator, and matching target. These commands verify the 36 fitted-history matching conditions and the 72 maternal coverage and protection conditions across nine countries directly from paired draws. The printed job counts include both horizons.
+The adopted-history comparison matches the two mechanism profiles to half the smaller positive reduction in adolescent reported cases. The 365-day recovery and baseline full refits each supply their own history, comparator, and matching target. These commands verify the 36 fitted-history matching conditions and the 72 maternal coverage and protection conditions across nine settings directly from paired draws. The printed job counts include both horizons.
 
 ```sh
 python -m scripts.analyse_matched_refit_followup_20261113 --stage check

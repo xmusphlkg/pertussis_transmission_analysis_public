@@ -1,6 +1,6 @@
 # Figure and table source data
 
-Run the figure scripts from the repository root. They read aggregate results and write to `build/figures/`. Each script uses the numbering of the current 9-country article and supplementary material.
+Run the figure scripts from the repository root. They read aggregate results and write to `build/figures/`. Each script uses the numbering of the current nine-setting article and supplementary material.
 
 ```sh
 Rscript -e 'install.packages(c("ggplot2", "patchwork", "scales", "tidyr", "svglite", "ragg", "jsonlite"), repos = "https://cloud.r-project.org")'
@@ -19,11 +19,11 @@ The plots were tested with R 4.5.0, ggplot2 4.0.3, patchwork 1.3.2, scales 1.4.0
 
 ## Figures
 
-The four main figures have 28 panel files across all nine countries. The combined [main-figure estimates](../source_data/figures/main_figure_estimates.csv) give estimates and interval endpoints in outcome units before axis transformations. The [economic strategy mapping](../source_data/figures/economic_strategy_mapping.csv) identifies the selected route, programme, and comparator at each valuation. In S17, `clinical_draw` indexes a simulation draw.
+The four main figures have 28 panel files across all nine settings. The combined [main-figure estimates](../source_data/figures/main_figure_estimates.csv) give estimates and interval endpoints in outcome units before axis transformations. The [economic strategy mapping](../source_data/figures/economic_strategy_mapping.csv) identifies the selected route, programme, and comparator at each valuation. In S17, `clinical_draw` indexes a simulation draw.
 
 | Figure | Comparison | R script | Source data |
 | --- | --- | --- | --- |
-| 1 | Projected infant outcomes across nine countries, vaccine profiles, and evaluation horizons | [R](../scripts/bmjgh_figures/figure1.R) | [A](../source_data/figures/figure1_A.csv), [B](../source_data/figures/figure1_B.csv), [C](../source_data/figures/figure1_C.csv), [D](../source_data/figures/figure1_D.csv), [E](../source_data/figures/figure1_E.csv), [F](../source_data/figures/figure1_F.csv), [G](../source_data/figures/figure1_G.csv) |
+| 1 | Projected infant outcomes across nine settings, vaccine profiles, and evaluation horizons | [R](../scripts/bmjgh_figures/figure1.R) | [A](../source_data/figures/figure1_A.csv), [B](../source_data/figures/figure1_B.csv), [C](../source_data/figures/figure1_C.csv), [D](../source_data/figures/figure1_D.csv), [E](../source_data/figures/figure1_E.csv), [F](../source_data/figures/figure1_F.csv), [G](../source_data/figures/figure1_G.csv) |
 | 2 | Transmission mechanisms and infant protection | [R](../scripts/bmjgh_figures/figure2.R) | [A](../source_data/figures/figure2_A.csv), [B](../source_data/figures/figure2_B.csv), [C](../source_data/figures/figure2_C.csv), [D](../source_data/figures/figure2_D.csv), [E](../source_data/figures/figure2_E.csv), [F](../source_data/figures/figure2_F.csv) |
 | 3 | Additional infant protection across maternal vaccination coverage | [R](../scripts/bmjgh_figures/figure3.R) | [A](../source_data/figures/figure3_A.csv), [B](../source_data/figures/figure3_B.csv), [C](../source_data/figures/figure3_C.csv), [D](../source_data/figures/figure3_D.csv), [E](../source_data/figures/figure3_E.csv), [F](../source_data/figures/figure3_F.csv), [G](../source_data/figures/figure3_G.csv), [H](../source_data/figures/figure3_H.csv), [I](../source_data/figures/figure3_I.csv) |
 | 4 | Delivered-cost ceilings and their determinants | [R](../scripts/bmjgh_figures/figure4.R) | [A](../source_data/figures/figure4_A.csv), [B](../source_data/figures/figure4_B.csv), [C](../source_data/figures/figure4_C.csv), [D](../source_data/figures/figure4_D.csv), [E](../source_data/figures/figure4_E.csv), [F](../source_data/figures/figure4_F.csv) |
@@ -50,7 +50,7 @@ The four main figures have 28 panel files across all nine countries. The combine
 | S21 | Sensitivity of delivered-cost ceilings to the ages included in mortality estimates | [R](../scripts/bmjgh_figures/figureS21.R) | [A](../source_data/figures/figureS21_A.csv), [B](../source_data/figures/figureS21_B.csv) |
 | S22 | Protection duration and allocation interact at fixed programme coverage | [R](../scripts/bmjgh_figures/figureS22.R) | [CSV](../source_data/figures/figureS22.csv) |
 | S23 | Morbidity and price conditions supporting programme expansion | [R](../scripts/bmjgh_figures/figureS23.R) | [A](../source_data/figures/figureS23_A.csv), [B](../source_data/figures/figureS23_B.csv) |
-| S24 | Route-optimal expected NMB in all 9 countries over 20 and 30 years | [R](../scripts/bmjgh_figures/figureS24.R) | [CSV](../source_data/figures/figureS24.csv) |
+| S24 | Route-optimal expected NMB in all nine settings over 20 and 30 years | [R](../scripts/bmjgh_figures/figureS24.R) | [CSV](../source_data/figures/figureS24.csv) |
 | S25 | Protection duration and nasal price boundaries over two evaluation windows | [R](../scripts/bmjgh_figures/figureS25.R) | [CSV](../source_data/figures/figureS25.csv) |
 
 ## Tables
