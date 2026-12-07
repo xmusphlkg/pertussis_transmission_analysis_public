@@ -18,7 +18,7 @@ p <- ggplot(yes, aes(y = country, x = onward_minus_acquisition_dalys)) +
   scale_x_continuous(transform = scales::pseudo_log_trans(sigma = .8, base = 10),
                      breaks = c(0, 10, 100, 1000), labels = scales::label_comma()) +
   labs(title = "A: Matched health gains under alternative recovery histories", x = "Additional DALYs averted under onward protection at the matched adolescent outcome", y = NULL)
-caption <- paste("**Figure S11. Matching adolescent case reductions under two fitted recovery histories.**",
+caption <- paste("**Figure S16. Matching adolescent case reductions under two fitted recovery histories.**",
   "Points show the mean difference in disability-adjusted life-years (DALYs) averted by onward versus acquisition protection after matching on adolescent reported cases within each fitted history and time horizon.",
   "The intervals give the 2.5th and 97.5th percentiles across 1,000 paired clinical draws within each fit; mortality covers all ages in Brazil and Thailand and infants elsewhere.",
   "Twenty-nine of 36 conditions supported a positive common target. The other seven had no positive full-strength endpoint overlap. The horizontal axis is approximately linear near zero and logarithmic at larger magnitudes. The two fitted histories are unweighted structural scenarios.")

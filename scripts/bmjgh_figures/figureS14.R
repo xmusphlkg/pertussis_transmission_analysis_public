@@ -37,7 +37,7 @@ b <- ggplot(s, aes(y = setting)) +
   scale_x_continuous(limits = c(-.6,17.6), breaks = c(0,4,8,12,17)) + facet_wrap(~window, nrow = 1) +
   labs(title = "B: Profiles with concordant infant benefits", x = "Profiles reducing the indicated outcomes (out of 17)", y = NULL) + bmj_theme()
 fig <- a / b
-caption <- paste("**Figure S10. Discounted infant years of life lost and concordance of infant outcomes across vaccine profiles.**",
+caption <- paste("**Figure S14. Discounted infant years of life lost and concordance of infant outcomes across vaccine profiles.**",
   "**A**, Each small point shows mean infant years of life lost (YLL) averted under one of 17 profiles. Diamonds show the median across profiles and lines span their minimum and maximum on a symmetric pseudo-logarithmic scale.",
   "**B**, Numbers of profiles reducing discounted YLL (open circles) and numbers reducing reported cases, deaths and discounted YLL together (filled points). Overlapping symbols indicate equal counts.",
   "The profiles are unweighted. Comparisons use 90% standalone adolescent uptake relative to current provision, at baseline maternal and Tdap coverage.")

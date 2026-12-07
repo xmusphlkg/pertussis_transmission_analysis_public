@@ -1,0 +1,39 @@
+{
+  "rho_mild_values": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "countries": [
+    "Australia",
+    "England",
+    "Sweden",
+    "Japan",
+    "New_Zealand",
+    "China",
+    "Brazil",
+    "Thailand",
+    "United_States"
+  ],
+  "horizons": [
+    20,
+    30
+  ],
+  "arms": [
+    "acquisition",
+    "equal",
+    "onward"
+  ],
+  "history": "adopted fitted history held fixed",
+  "refit": false,
+  "independent_asymptomatic_compartment": false,
+  "interpretation": "prospective structural sensitivity; no probability weights assigned",
+  "sources": [
+    "scripts/analyse_mild_transmission_sensitivity_20261117.py",
+    "scripts/analyse_review_revision_20261110.py",
+    "scripts/build_bpze1_policy_design_20261107.py",
+    "src_python/pertussis/extensions/bpze1.py",
+    "src_python/pertussis/model/parameters.py"
+  ]
+}

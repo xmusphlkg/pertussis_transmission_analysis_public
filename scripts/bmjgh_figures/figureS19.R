@@ -12,12 +12,11 @@ stopifnot(nrow(data_a) == 9, !anyDuplicated(data_a$country), nrow(data_b) == 28,
           !anyDuplicated(data_b[c("country","mild_to_typical_risk")]), all(data_b$q025 > 0))
 data_a$setting <- factor(gsub("_", " ", data_a$country), levels = rev(country_levels))
 a <- ggplot(data_a, aes(maternal_only_deaths_averted, setting)) +
-  geom_vline(xintercept = 0, linewidth = .35, colour = "#8C989F") +
   geom_linerange(aes(xmin = deaths_q025, xmax = deaths_q975), colour = horizon_colours["20"]) +
   geom_point(colour = horizon_colours["20"], size = 2.1) +
-  scale_x_continuous(transform = scales::transform_pseudo_log(sigma = 1),
-                     breaks = c(0, 1, 10, 100, 1000), labels = scales::label_comma()) +
-  labs(x = "Infant deaths averted over 20 years (pseudo-log scale)", y = NULL,
+  scale_x_log10(breaks = c(1, 10, 100, 1000), labels = scales::label_comma(),
+                expand = expansion(mult = .05)) +
+  labs(x = "Infant deaths averted over 20 years (log scale)", y = NULL,
        title = "A: Infant deaths averted by maternal expansion") +
   theme(axis.text = element_text(size = 8))
 data_b$setting <- factor(gsub("_", " ", data_b$country), levels = country_levels)
@@ -30,8 +29,8 @@ b <- ggplot(data_b, aes(100 * mild_to_typical_risk, mean_deaths_averted)) +
   labs(x = "Mortality risk after mild disease (% of risk after typical disease)",
        y = "Infant deaths averted over 20 years", title = "B: Mortality risk after mild disease") +
   theme(axis.text = element_text(size = 8), panel.grid.major.x = element_blank())
-caption <- paste("**Figure S15. Infant deaths averted by expanding maternal vaccination.**",
-  "(A) Mean cumulative infant deaths averted by expanding maternal coverage from baseline to 90% over 20 years in nine settings, with 95% conditional intervals from 1,000 paired clinical-risk draws.",
+caption <- paste("**Figure S19. Infant deaths averted by expanding maternal vaccination.**",
+  "(A) Mean cumulative infant deaths averted by expanding maternal coverage from baseline to 90% over 20 years in nine settings, with 95% conditional intervals from 1,000 paired clinical-risk draws (logarithmic horizontal axis).",
   "(B) In the seven settings with onset-based mortality estimates, points show means under four assumed mortality-risk ratios for mild versus typical disease. Intervals give the 2.5th and 97.5th percentiles of 4,096 mortality-risk draws on the same transmission trajectories. Vertical scales vary by setting. Both panels retain baseline adolescent Tdap coverage and exclude intranasal vaccination.")
 plot <- (a / b) + plot_layout(heights = c(1, 1.4))
 save_figure("S19", plot, list(A = a, B = b), list(A = data_a, B = data_b), caption, height = 186, width = 190)

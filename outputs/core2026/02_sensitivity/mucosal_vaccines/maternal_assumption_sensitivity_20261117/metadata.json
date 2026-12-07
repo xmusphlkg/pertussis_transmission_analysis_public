@@ -1,0 +1,82 @@
+{
+  "country": "China",
+  "history": "adopted",
+  "prospective_only": true,
+  "historical_state_unchanged": true,
+  "scenarios": [
+    {
+      "label": "duration_120d_recalibrated",
+      "maternal_days": 120.0,
+      "maternal_waning_stages": 4,
+      "sigma_maternal": 1.0,
+      "pi_maternal": 0.015727069246195144,
+      "timely_entry_share": 0.9,
+      "role": "duration_recalibrated"
+    },
+    {
+      "label": "duration_180d_recalibrated",
+      "maternal_days": 180.0,
+      "maternal_waning_stages": 4,
+      "sigma_maternal": 1.0,
+      "pi_maternal": 0.03453932809536592,
+      "timely_entry_share": 0.9,
+      "role": "duration_recalibrated"
+    },
+    {
+      "label": "duration_240d_recalibrated",
+      "maternal_days": 240.0,
+      "maternal_waning_stages": 4,
+      "sigma_maternal": 1.0,
+      "pi_maternal": 0.039090138257120634,
+      "timely_entry_share": 0.9,
+      "role": "duration_recalibrated"
+    },
+    {
+      "label": "timely_entry_0.75",
+      "maternal_days": 120.0,
+      "maternal_waning_stages": 4,
+      "sigma_maternal": 1.0,
+      "pi_maternal": 0.01572706908584722,
+      "timely_entry_share": 0.75,
+      "role": "timely_entry_fixed_biology"
+    },
+    {
+      "label": "timely_entry_0.9",
+      "maternal_days": 120.0,
+      "maternal_waning_stages": 4,
+      "sigma_maternal": 1.0,
+      "pi_maternal": 0.01572706908584722,
+      "timely_entry_share": 0.9,
+      "role": "timely_entry_fixed_biology"
+    },
+    {
+      "label": "timely_entry_1",
+      "maternal_days": 120.0,
+      "maternal_waning_stages": 4,
+      "sigma_maternal": 1.0,
+      "pi_maternal": 0.01572706908584722,
+      "timely_entry_share": 1.0,
+      "role": "timely_entry_fixed_biology"
+    },
+    {
+      "label": "reduced_acquisition_recalibrated",
+      "maternal_days": 120.0,
+      "maternal_waning_stages": 4,
+      "sigma_maternal": 0.3,
+      "pi_maternal": 0.052392954035997766,
+      "timely_entry_share": 0.9,
+      "role": "acquisition_plus_course_recalibrated"
+    }
+  ],
+  "clinical_target": {
+    "window_days": 60,
+    "maternal_ve": 0.862,
+    "effective_share_for_recalibration": 0.9
+  },
+  "nasal_profile": {
+    "coverage": 0.7,
+    "translation_exponent": 0.5,
+    "allocation": 0.5,
+    "mean_years": 3
+  }
+}

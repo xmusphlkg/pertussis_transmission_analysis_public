@@ -1,4 +1,4 @@
-Setting,Horizon (years),Deaths included,Valuation range (Int\$/DALY),"Standalone ceiling (Int\$/dose), positive records","Coadministration ceiling (Int\$/dose), positive records"
+Setting,Horizon (years),Deaths included,Valuation range (Int$/DALY),"Standalone ceiling (Int$/dose), positive records","Coadministration ceiling (Int$/dose), positive records"
 Australia,20,Infant,"22,956–138,193",1.262 to 1.684 (4/4),1.636 to 2.170 (4/4)
 Australia,30,Infant,"22,956–138,193",5.620 to 7.365 (4/4),4.921 to 6.451 (4/4)
 England,20,Infant,"17,560–110,326",0.858 to 2.158 (4/4),−50.05 to −48.18 (0/4)

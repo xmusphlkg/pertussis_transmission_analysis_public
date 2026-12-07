@@ -1,4 +1,4 @@
-Index (0-based),Bin,Type,"Lower age bound (years, by bin type)","Upper age bound (years, by bin type)",Ageing,Observation mapping
+Index (0-based),Bin,Type,"Lower age bound (years, by bin type)","Upper age bound (years, by bin type)",Aging,Observation mapping
 0,m00,monthly,0,0.08333,monthly calendar shift,bin-age overlap
 1,m01,monthly,0.08333,0.1667,monthly calendar shift,bin-age overlap
 2,m02,monthly,0.1667,0.25,monthly calendar shift,bin-age overlap

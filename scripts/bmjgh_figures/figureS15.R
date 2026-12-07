@@ -34,7 +34,7 @@ pB <- ggplot(outcomes, aes(difference, branch)) +
   geom_point(size = 2.3, colour = bmj_mechanism[["Onward"]]) +
   facet_wrap(~outcome, nrow = 1, scales = "free_x") +
   labs(title = "B: Infant outcomes at each matching solution", x = "Additional outcome averted (onward minus acquisition)", y = "Onward strength")
-caption <- paste("**Figure S12. Alternative matches for adolescent cases in Japan at 30 years.**",
+caption <- paste("**Figure S15. Alternative matches for adolescent cases in Japan at 30 years.**",
   "(A) The dashed line marks an alternative target of 289.58 reported adolescent cases averted. Two onward strengths and one acquisition strength meet this target. Lines connect the evaluated strengths and dots mark the solved roots. Full-strength onward protection increases adolescent cases.",
   "(B) Infant cases, deaths and years of life lost (YLL) under the lower and higher onward solutions relative to the common acquisition solution. Means and paired 95% conditional intervals use the adopted clinical-risk draws; infant reported cases are deterministic. Death counts are undiscounted and YLL are discounted. The two branches give opposite rankings on infant deaths.")
 plot <- (pA / pB) + plot_layout(heights = c(1.6, 1))

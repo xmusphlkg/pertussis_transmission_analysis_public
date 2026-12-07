@@ -20,7 +20,7 @@ panels <- list(A = show_scope(data$A, "A: Standalone cost ceilings by mortality 
                B = show_scope(data$B, "B: Coadministration cost ceilings by mortality scope"))
 plot <- wrap_plots(panels, ncol = 1, guides = "collect") &
   theme(legend.position = "bottom")
-caption <- c("**Figure S17. Sensitivity of delivered-cost ceilings to the ages included in mortality estimates.**", "",
+caption <- c("**Figure S21. Sensitivity of delivered-cost ceilings to the ages included in mortality estimates.**", "",
   paste("Points show the expected ceiling for standalone (A) and coadministered (B) delivery when infant deaths or all-age deaths contribute to valued health gains.",
         "Brazil and Thailand had mortality estimates for older ages. All comparisons include morbidity from reported cases at all ages.",
         "Each facet has its own scales. Records with identical numerical valuations overlap. The dashed line marks zero for standalone delivery. Coadministration ceilings were negative throughout."))

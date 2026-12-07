@@ -20,7 +20,7 @@ data <- list(A = subset(z, route == "standalone"), B = subset(z, route == "coadm
 panels <- list(A = show_route(data$A, "A: Standalone cost ceilings"), B = show_route(data$B, "B: Coadministration cost ceilings"))
 plot <- wrap_plots(panels, ncol = 1, guides = "collect") &
   theme(legend.position = "bottom")
-caption <- c("**Figure S16. Delivered-cost ceilings and conditional intervals at every sourced valuation.**", "",
+caption <- c("**Figure S20. Delivered-cost ceilings and conditional intervals at every sourced valuation.**", "",
   paste("Points show means for standalone (A) or coadministered (B) intranasal vaccination. Lines give 2.5th–97.5th percentiles from 1,000 paired clinical and cost draws conditional on fixed transmission parameters and the programmes defining the mean ceiling.",
         "The 54 valuation records are setting-specific. Records with identical numerical valuations overlap. Each setting has its own scales. All comparisons include infant deaths and all-age reported-case morbidity. The dashed line marks zero delivered cost."))
 save_figure("S20", plot, panels, data, caption, height = 210)

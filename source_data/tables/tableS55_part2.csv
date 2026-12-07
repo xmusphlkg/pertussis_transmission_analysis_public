@@ -1,4 +1,4 @@
-Setting,Scenario ($T_{90}$),20-year infant cases averted,20-year infant deaths averted (95% UI),20-year discounted infant YLL averted (95% UI),"20-year standalone ceiling, common scope (95% UI, 2024 Int\$)"
+Setting,Scenario ($T_{90}$),20-year infant cases averted,20-year infant deaths averted (95% UI),20-year discounted infant YLL averted (95% UI),"20-year standalone ceiling, common scope (95% UI, 2024 Int$)"
 Australia,Weak ($T_{90}=0.726$),71.6,0.10 (0.04 to 0.20),4.3 (1.7 to 8.3),1.17 (0.80 to 1.72)
 Australia,Near-zero ($T_{90}=0.900$),49.7,0.07 (0.03 to 0.14),2.1 (0.8 to 4.1),0.65 (0.44 to 0.95)
 England,Weak ($T_{90}=0.726$),98.1,1.31 (0.96 to 1.86),32.0 (23.3 to 45.1),0.66 (0.51 to 0.87)

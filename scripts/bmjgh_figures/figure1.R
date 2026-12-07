@@ -75,12 +75,12 @@ forest <- function(field, title, xlabel, axis, intervals = TRUE) {
                           linewidth = .55, show.legend = FALSE)
   }
   p + geom_point(size = 1.9) + window_scales + site_axis + axis +
-    labs(title = title, x = xlabel, y = NULL) + theme(axis.ticks.y = element_blank())
+    labs(title = title, x = xlabel, y = NULL)
 }
-a <- forest("yll_averted", "A: Discounted infant YLL", "YLL averted (pseudo-log)",
+a <- forest("yll_averted", "A: Discounted infant YLL", "YLL averted",
             signed_axis(c(-10, 0, 10, 100, 1000), 1))
-b <- forest("deaths_averted", "B: Infant deaths averted", "Deaths averted (pseudo-log)",
-            signed_axis(c(-10, -1, 0, 1, 10, 100), .1))
+b <- forest("deaths_averted", "B: Infant deaths averted", "Deaths averted",
+            scale_x_continuous(breaks = c(0, 40, 80, 120), expand = expansion(mult = .06)))
 cplot <- forest("percent_baseline_deaths", "C: Relative mortality reduction", "Baseline infant deaths averted (%)",
                 scale_x_continuous(breaks = c(-5, 0, 5, 10, 15, 20, 25, 30)), intervals = FALSE)
 
@@ -105,7 +105,8 @@ heatmap <- function(rows, title) {
              fill = NA, colour = "#242E33", linewidth = .45) +
     geom_text(data = profile_strips, aes(x, y, label = label), inherit.aes = FALSE,
               size = 7.6, size.unit = "pt", family = "Arial", colour = "#334149") +
-    scale_x_continuous(breaks = 1:17, labels = sprintf("%02d", 1:17),
+    scale_x_continuous(breaks = c(5, 12.5, 16.5),
+                       labels = c("Strength & share", "Duration", "AUC bounds"),
                        expand = c(0, 0), limits = c(.49, 17.51)) +
     scale_y_continuous(breaks = c(1:9, 10.35, 11.25, 12.15),
                        labels = c(rev(country_levels), "Acq. share", "Exponent", "Years"),
@@ -149,8 +150,9 @@ f <- ggplot(pair, aes(y = position_3)) + zero_vertical +
   scale_fill_manual("Mean protection", values = c("3" = "white", "10" = "#323D43"),
                     labels = c("3 years", "10 years"),
                     guide = guide_legend(override.aes = list(shape = 21, colour = "#323D43"))) +
-  facet_wrap(~window, nrow = 1) + site_axis + signed_axis(c(-10, 0, 10, 100), .3) +
-  labs(title = "F: Protection duration and infant deaths", x = "Infant deaths averted (pseudo-log)", y = NULL) +
+  facet_wrap(~window, nrow = 1) + site_axis +
+  scale_x_continuous(breaks = c(0, 40, 80, 120), expand = expansion(mult = .07)) +
+  labs(title = "F: Protection duration and infant deaths", x = "Infant deaths averted", y = NULL) +
   theme(axis.ticks.y = element_blank())
 
 annual <- subset(do.call(rbind, lapply(annual_files, read.csv)),
@@ -177,9 +179,9 @@ g <- ggplot(annual, aes(horizon, cumulative_deaths)) +
   window_scales + facet_wrap(~country, nrow = 1) +
   scale_x_continuous(breaks = c(1, 20, 30, 50), expand = expansion(mult = .05)) +
   scale_y_continuous(breaks = y_breaks, limits = range(y_breaks), expand = c(0, 0)) +
-  labs(title = "G: Infant deaths over 50 years", x = "Year of programme", y = "Cumulative infant deaths averted")
+  labs(title = "G: Infant deaths over 50 years", x = "Year of program", y = "Cumulative infant deaths averted")
 
-without_sites <- theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
+without_sites <- theme(axis.text.y = element_blank())
 top <- wrap_plots(a, b + without_sites,
                   cplot + without_sites, nrow = 1, guides = "collect")
 middle <- wrap_plots(d, e + without_sites,
@@ -203,8 +205,8 @@ caption <- paste(
   "**Figure 1. Projected infant outcomes across settings, vaccine profiles and evaluation horizons.**",
   "Standalone intranasal vaccination at 90% uptake among eligible adolescents is compared with the same baseline maternal and adolescent Tdap programme without intranasal vaccination. Positive values indicate outcomes averted.",
   "**A–C** show infant outcomes averted by reference profile 05 over 20 and 30 years from 2027. A gives discounted infant years of life lost (YLL), B cumulative infant deaths and C deaths averted as a percentage of mean baseline infant deaths. Death counts are undiscounted. YLL are discounted at 3% annually for time to death and remaining life-years.",
-  "**D, E** show mean discounted infant YLL averted over 20 and 30 years on a shared pseudo-log colour scale (sigma 2, natural logarithm). Profiles 01–09 vary translation and mechanism allocation at three-year mean protection, 10–15 vary duration at equal allocation, and 16–17 use the lower and upper adult bacterial-load area-under-the-curve (AUC) ratio anchors. Rows above the matrices give duration, translation exponent and acquisition share. The outline marks profile 05. Profile definitions and counts with fewer deaths or lower YLL appear in tables S19 and S46.",
-  "**F** compares cumulative infant deaths averted with three and ten years of protection at the point AUC estimate, translation exponent 0.5 and equal allocation between acquisition and onward transmission. Lines join durations within each setting and horizon. A, B and F use signed pseudo-log horizontal axes.",
+  "**D, E** show mean discounted infant YLL averted over 20 and 30 years on a shared pseudo-log colour scale (sigma 2, natural logarithm). Columns follow table S19: the three-year translation and mechanism-allocation grid at the point adult bacterial-load area-under-the-curve (AUC) estimate, one- to ten-year durations at equal allocation, and the lower and upper AUC ratio bounds (left to right). Rows above the matrices give duration, translation exponent and acquisition share. The outline marks reference profile 05. Profile definitions and counts with fewer deaths or lower YLL appear in tables S19 and S55.",
+  "**F** compares cumulative infant deaths averted with three and ten years of protection at the point AUC estimate, translation exponent 0.5 and equal allocation between acquisition and onward transmission. Lines join durations within each setting and horizon. A uses a signed pseudo-log horizontal axis.",
   "**G** shows cumulative infant deaths averted in Brazil and Japan under profile 05. Circles, triangles and squares mark 20, 30 and 50 years. Intervals in A, B and G span the central 95% of 1,000 paired clinical-risk draws conditional on fitted transmission parameters. Intervals in G use cumulative draws."
 )
 save_figure(1, fig, panels, source, caption, width = 190, height = 232)

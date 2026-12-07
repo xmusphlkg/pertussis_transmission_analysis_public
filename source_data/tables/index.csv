@@ -1,61 +1,61 @@
 table,title,data_rows
-1,"Baseline pertussis vaccination coverage and modelled strategies by setting, 2027",9
+1,"Baseline pertussis vaccination coverage and modeled strategies by setting, 2027",9
 2,"Model calibration, retrospective assessment, and projected infant burden under baseline vaccination",9
-S1,Country programmes and candidate coverage alternatives,9
+S1,Country programs and candidate coverage alternatives,9
 S2,Setting-specific evidence and extrapolation,9
-S3,"National programmes, observed uptake and prospective baseline coverage",9
+S3,"National programs, observed uptake and prospective baseline coverage",9
 S4,Accounting for profile and coverage comparisons,18
 S5,Construction and reuse of intranasal trajectory comparisons,5
 S6,Age bins and population updates,54
-S7,Selected initialisation checks at fixed fitted parameters,16
+S7,Selected initialization checks at fixed fitted parameters,16
 S8,"Model states, transmission equations and maternal-protection pathways",9
 S9,Mild-course infectiousness sensitivity,4
 S10,Calibration likelihood and observation-dispersion estimates,9
 S11,Pandemic contact-input phase boundaries,9
 S12,Restricted re-estimates of contact and import-recovery histories,27
 S13,Full-parameter re-estimates under baseline and extended recovery,18
-S14,Arithmetic AUC summaries by randomised arm,2
+S14,Arithmetic AUC summaries by randomized arm,2
 S15,Resampling and influence of individual bacterial-load observations,10
 S16,Descriptive decomposition of the clinical AUC contrast,3
-S17,"Clinical studies, measured endpoints and their use in mucosal vaccination modelling",7
+S17,"Clinical studies, measured endpoints and their use in mucosal vaccination modeling",7
 S18,Construction groups for the 17 intranasal product profiles,6
 S19,Complete parameter matrix for the 17 intranasal product profiles,17
 S20,"Clinical evidence, assumed product properties and projected outcomes",5
-S21,Independent acquisition and onward-contribution strengths,18
+S21,Independent acquisition and onward-transmission strengths,18
 S22,Mechanism contrasts at matched adolescent case reductions,18
 S23,Matched adolescent outcomes under full-parameter fitted histories,36
 S24,Mechanism comparisons across matching targets and non-monotonic branches,4
-S25,Harmonised health-loss differences at equal assumed protection strength,9
+S25,Harmonized health-loss differences at equal assumed protection strength,9
 S26,Clinical and economic input scope,9
 S27,"Vaccination, delivery and treatment-cost input scope",9
 S28,Route-specific delivered-cost ceilings across setting-specific opportunity-cost valuations,22
 S29,DALY threshold evidence and currency conversion,9
 S30,Prospective maternal coverage anchors in New Zealand and Sweden,4
-S31,Coverage-anchor thresholds for the first programme expansion,4
-S32,Intranasal health benefits under alternative maternal-protection assumptions,7
-S33,Maternal vaccine effectiveness across infant clinical windows,7
+S31,Coverage-anchor thresholds for the first program expansion,4
+S32,Intranasal health benefits under alternative maternal-protection assumptions,8
+S33,Maternal vaccine effectiveness across infant clinical windows,9
 S34,Components of uncertainty,9
 S35,Sensitivity analyses,10
-S36,Retrospective predictive accuracy of the nine main fits,13
+S36,Retrospective predictive accuracy of the nine main fits,9
 S37,Predictive accuracy with explicit observation windows,10
 S38,Seasonal surveillance benchmarks,7
 S39,Retrospective predictions at additional historical fitting cutoffs,40
 S40,Burden and epidemic peak timing in the 2024–2025 surveillance window,9
-S41,Future programme choices with persistent end-2025 ascertainment,9
-S42,Swedish programme choices under alternative full-parameter recovery histories,4
+S41,Future program choices with persistent end-2025 ascertainment,9
+S42,Swedish program choices under alternative full-parameter recovery histories,4
 S43,Historical case burden with contact and import restrictions removed,9
 S44,"Temporal, age-composition and peak diagnostics",9
 S45,Biological and reported outcomes of adolescent Tdap expansion,6
 S46,Reported cases averted by age and follow-up period after adolescent Tdap expansion in Japan,4
 S47,Age-specific outcomes of expanding maternal or adolescent vaccination to 70% over 2027–2046,11
-S48,Incremental infant outcomes under the reference intranasal profile at 90% adolescent uptake,45
+S48,Incremental infant outcomes under the reference intranasal profile at 90% adolescent uptake,36
 S49,Cumulative outcomes through 50 years,26
 S50,Age-specific case effects over successive time windows,18
 S51,Epidemic peak timing under fitted histories,6
 S52,Japanese prospective transmission perturbations,30
 S53,"Brazilian start-year, duration and transmission scenarios",4
 S54,Daily and half-day integration of Brazilian long-term outcomes,4
-S55,Sensitivity of incremental infant protection to 17 vaccine profiles at 90% standalone uptake,36
+S55,Sensitivity of incremental infant protection to 17 vaccine profiles at 90% standalone uptake,18
 S56,Infant outcomes under onward-transmission protection compared with acquisition protection,30
 S57,Paired population-health differences between protection mechanisms,24
 S58,Total and population-scaled mechanism contrasts,9
@@ -67,14 +67,14 @@ S63,Marginal nasal benefit across maternal coverage levels in China,4
 S64,Maternal–nasal interaction under alternative fitted histories and maternal protection,72
 S65,"Health gains per 1,000 additional doses when assumed maternal protection against typical disease is halved",14
 S66,"Infant outcomes after increasing maternal coverage to 90% under alternative mild-course mortality risks, 2027–2046",7
-S67,Common mortality: price boundaries and standard-programme health accounting,36
+S67,Common infant-only mortality: delivered-cost ceilings at the highest sourced valuation,36
 S68,Components of discounted health gains under setting-specific and infant-only mortality assumptions,18
-S69,Relative health gains from programme expansion under a common infant-only mortality assumption,30
+S69,Relative health gains from program expansion under a common infant-only mortality assumption,30
 S70,Conditional uncertainty and thresholds for the first expansion,9
 S71,Health gains and costs of the best expansion at each setting's highest source threshold,9
 S72,Nasal cost ceilings and selected coverage in the reference profile,36
 S73,Nasal adoption intervals across all sourced health valuations,18
-S74,Joint programme choices across nasal price intervals,83
+S74,Joint program choices across nasal price intervals,83
 S75,Components of the nasal cost boundary over 20 years,18
 S76,Australian nasal price boundaries under hospital and unit-cost assumptions,20
 S77,Mortality burden and hospital-treatment savings,9

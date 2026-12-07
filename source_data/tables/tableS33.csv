@@ -6,3 +6,5 @@ Timely entry 75% (fixed biology),120,75%,1,71.8%,71.3%,70.6%,68.2%
 Timely entry 90% (fixed biology),120,90%,1,86.2%,85.5%,84.7%,81.8%
 Timely entry 100% (fixed biology),120,100%,1,95.8%,95.0%,94.1%,90.9%
 Acquisition plus course (recalibrated),120,90%,0.3,86.2%,85.5%,84.7%,81.8%
+Timely-group calibrated (100% timely subset),120,100%,1,86.2%,85.4%,84.6%,81.7%
+Timely-group calibrated (90% program entry),120,90%,1,77.6%,76.9%,76.1%,73.6%

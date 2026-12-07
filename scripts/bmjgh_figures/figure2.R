@@ -64,8 +64,7 @@ equal_plot <- function(dat, metric, title, x_title, breaks, intervals = FALSE) {
   # Small vertical offsets preserve both intervals when the two arms nearly coincide.
   dat$row <- as.integer(dat$setting) + ifelse(dat$mechanism == "Acquisition", .12, -.12)
   p <- ggplot(dat, aes(.data[[metric]], row)) +
-    geom_vline(xintercept = 0, colour = "#71808A", linewidth = .3) +
-    geom_path(aes(group = setting), colour = "#8D989D", linewidth = .35)
+    geom_vline(xintercept = 0, colour = "#71808A", linewidth = .3)
   if (intervals) {
     p <- p + geom_linerange(aes(xmin = q025, xmax = q975, colour = mechanism),
                             linewidth = .46, show.legend = FALSE)
@@ -77,9 +76,9 @@ equal_plot <- function(dat, metric, title, x_title, breaks, intervals = FALSE) {
     signed_scale(breaks) + labs(title = title, x = x_title, y = NULL) + figure_theme
 }
 pA <- equal_plot(a, "adolescent_10_19_reported_cases_averted", "A: Adolescent cases at equal strength",
-                 "Cases averted at 30 years\n(pseudo-log scale)", c(-100, 0, 100, 10000))
+                 "Cases averted at 30 years", c(-100, 0, 100, 10000))
 pB <- equal_plot(b, "infant_yll", "B: Infant YLL at equal strength",
-                 "YLL averted at 30 years\n(pseudo-log scale)",
+                 "YLL averted at 30 years",
                  c(-100, 0, 10, 100, 1000), TRUE)
 
 matched <- primary$status == "matched"
@@ -129,18 +128,18 @@ stopifnot(all(ok$difference_infant_yll_q025 <= ok$difference_infant_yll &
               ok$difference_infant_yll <= ok$difference_infant_yll_q975),
           all(is.na(nm$difference_infant_yll)))
 pD <- ggplot(ok, aes(difference_infant_yll, setting)) +
-  geom_vline(xintercept = 0, linewidth = .32, linetype = 2, colour = "#71808A") +
   geom_linerange(aes(xmin = difference_infant_yll_q025, xmax = difference_infant_yll_q975,
                      colour = window), linewidth = .55) +
   geom_point(aes(colour = window, shape = window), size = 2.15) +
-  geom_text(data = nm, aes(x = 2, label = "NM"), colour = "#626C72", size = 8, size.unit = "pt") +
+  geom_text(data = nm, aes(x = .55, label = "NM"), hjust = 0, colour = "#626C72", size = 8, size.unit = "pt") +
   scale_colour_manual(values = horizon_colours, guide = "none") +
   scale_shape_manual(values = horizon_shapes, guide = "none") +
   scale_y_discrete(drop = FALSE) +
-  signed_scale(c(0, 10, 1000)) +
+  scale_x_log10(breaks = c(1, 10, 100, 1000), labels = c("1", "10", "100", "1k"),
+                expand = expansion(mult = .07)) +
   facet_wrap(~window, nrow = 1) +
   labs(title = "D: Matched infant YLL differences",
-       x = "YLL averted (pseudo-log)\nOnward minus acquisition", y = NULL) + figure_theme
+       x = "YLL averted (log scale)\nOnward minus acquisition", y = NULL) + figure_theme
 
 # All evaluated strengths and all detected roots at the independently specified Japanese target.
 scan <- subset(read.csv(input_files["japan_curve"]), country == "Japan" & horizon == 30)
@@ -164,15 +163,17 @@ root_marks <- subset(japan, record == "root")
 root_marks$solution <- rank(root_marks$strength)
 japan$solution <- NA_integer_
 japan$solution[japan$record == "root"] <- root_marks$solution
-strength_scale <- scale_x_continuous(transform = scales::transform_pseudo_log(sigma = .01, base = 10),
-                                     breaks = c(0, .03, .1, .3, 1), labels = c("0", ".03", ".1", ".3", "1"),
-                                     limits = c(0, 1), expand = expansion(mult = .035))
+strength_scale <- scale_x_continuous(breaks = c(0, .25, .5, .75, 1),
+                                     labels = c("0", "0.25", "0.5", "0.75", "1"),
+                                     limits = c(0, 1), expand = expansion(mult = .04))
 pE_curve <- ggplot(subset(japan, record == "scan"), aes(strength, adolescent_cases_averted, colour = arm)) +
   geom_hline(yintercept = 0, colour = "#A8B1B6", linewidth = .25) +
   geom_hline(yintercept = unique(japan$alternative_target), colour = "#626C72", linetype = 2, linewidth = .35) +
   geom_line(linewidth = .52) +
   geom_point(data = root_marks, aes(shape = arm), size = 1.9) +
-  geom_text(data = root_marks, aes(label = solution), nudge_y = ifelse(root_marks$solution == 2, -300, 280),
+  geom_text(data = root_marks, aes(label = solution),
+            nudge_x = ifelse(root_marks$solution == 2, .035, 0),
+            nudge_y = ifelse(root_marks$solution == 2, -300, 280),
             size = 8, size.unit = "pt", show.legend = FALSE) +
   scale_colour_manual(values = mech_colours, guide = "none") +
   scale_shape_manual(values = mech_shapes, guide = "none") + strength_scale +
@@ -182,11 +183,14 @@ pE_curve <- ggplot(subset(japan, record == "scan"), aes(strength, adolescent_cas
                        plot.margin = margin(4, 6, 0, 4))
 pE_deaths <- ggplot(root_marks, aes(strength, infant_deaths_averted, colour = arm, shape = arm)) +
   geom_point(size = 2.2) +
-  geom_text(aes(label = solution), nudge_y = -.15, size = 8, size.unit = "pt", show.legend = FALSE) +
+  geom_text(aes(label = solution),
+            nudge_x = ifelse(root_marks$solution <= 2, .05, 0),
+            nudge_y = ifelse(root_marks$solution <= 2, 0, -.17),
+            size = 8, size.unit = "pt", show.legend = FALSE) +
   scale_colour_manual(values = mech_colours, guide = "none") +
   scale_shape_manual(values = mech_shapes, guide = "none") + strength_scale +
   scale_y_continuous(breaks = c(2.4, 3.1, 3.8), limits = c(2.15, 3.95)) +
-  labs(x = "Mechanism strength\n(pseudo-log scale)", y = "Infant deaths\naverted") +
+  labs(x = "Mechanism strength", y = "Infant deaths\naverted") +
   figure_theme + theme(plot.margin = margin(1, 6, 4, 4))
 pE <- wrap_plots(pE_curve, pE_deaths, ncol = 1, heights = c(1.4, 1))
 
@@ -234,7 +238,7 @@ pF <- ggplot(subset(histories, displayed), aes(fit, setting)) +
   figure_theme + matrix_theme
 
 panels <- list(A = pA, B = pB, C = pC, D = pD, E = pE, F = pF)
-hide_settings <- theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())
+hide_settings <- theme(axis.text.y = element_blank())
 row1 <- wrap_plots(pA, pB + hide_settings, pC, nrow = 1,
                    widths = c(1.1, 1.05, .95), guides = "collect") &
   theme(legend.position = "bottom")
@@ -245,9 +249,9 @@ plot <- wrap_plots(row1, row2, ncol = 1, heights = c(1, 1))
 caption <- paste(
   "**Figure 2. Transmission mechanisms and infant protection.**",
   "All comparisons use standalone intranasal vaccination, the adult bacterial-load area-under-the-curve (AUC) point estimate, translation exponent 0.5, three-year mean protection and baseline maternal and Tdap programmes. Uptake among eligible adolescents is 70% or baseline adolescent Tdap coverage, whichever is higher.",
-  "**A, B** show reported cases averted in adolescents aged 10–19 years and discounted infant years of life lost (YLL) averted over 30 years at full strength. Lines pair acquisition-only and onward-contribution-only protection. Axes are approximately linear near zero and logarithmic at larger magnitudes.",
+  "**A, B** show reported cases averted in adolescents aged 10–19 years and discounted infant years of life lost (YLL) averted over 30 years at full strength for acquisition-only and onward-contribution-only protection. Axes are approximately linear near zero and logarithmic at larger magnitudes.",
   "**C** shows a matched reduction of 164 adolescent cases over 30 years in Sweden. Acquisition protection adds 0.32 infant cases and onward protection averts 15.29.",
-  "**D** shows the difference in infant YLL averted (onward minus acquisition) for the 14 primary matches on a signed pseudo-log scale. Targets equal half the smaller full-strength adolescent case reduction when both mechanisms avert cases. NM indicates no positive target. Intervals in B and D span the central 95% of 1,000 clinical-risk draws conditional on fitted transmission history. D uses paired differences.",
+  "**D** shows the difference in infant YLL averted (onward minus acquisition) for the 14 primary matches on a logarithmic scale. Targets equal half the smaller full-strength adolescent case reduction when both mechanisms avert cases. NM indicates no positive target. Intervals in B and D span the central 95% of 1,000 clinical-risk draws conditional on fitted transmission history. D uses paired differences.",
   "**E** shows an alternative 30-year target in Japan of 289.58 adolescent cases averted (dashed line). Lines connect 81 strengths per mechanism, scaling the protected-state log effect. The same three solutions, numbered by increasing strength, appear in both plots. The lower plot gives infant deaths averted relative to current provision.",
   "**F** shows mean onward-minus-acquisition differences in infant YLL averted at targets specific to each setting, horizon and fit. Adopted and 365 d denote the adopted fit and the full refit with 365-day contact recovery. The baseline-recovery refit gave the same displayed values and unmatched comparisons as the adopted fit. Panel data include targets and unrounded results for all three fits."
 )

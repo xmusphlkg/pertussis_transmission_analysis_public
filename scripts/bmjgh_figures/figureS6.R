@@ -19,6 +19,6 @@ p <- ggplot(d, aes(observed_cases, expected_cases)) +
   scale_y_continuous(trans = "log1p", breaks = c(0, 10, 1000, 100000),
                      labels = c("0", "10", "1k", "100k")) +
   labs(title = "A: Fitted and observed cases", x = "Observed cases per reporting interval", y = "Fitted cases per reporting interval")
-caption <- paste("**Figure S20. Agreement between fitted and observed surveillance counts.**",
+caption <- paste("**Figure S6. Agreement between fitted and observed surveillance counts.**",
                  "Each point represents one surveillance interval included in fitting. The diagonal marks agreement on identical log(1 + cases) axes, which retain zero counts. Figure S18 shows the timing of these observations.")
 save_figure("S6", p, list(A = p), list(A = d), caption, height = 148)

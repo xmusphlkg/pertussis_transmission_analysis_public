@@ -1,4 +1,4 @@
-Setting,Horizon (years),Route,DALY reference (Int\$),Maternal coverage (%),Nasal coverage (%),Maximum nasal cost (Int\$/dose),"Fixed-comparator cost, mean (95% UI)","Included DALYs averted, mean (95% UI)",Infant deaths averted
+Setting,Horizon (years),Route,DALY reference (Int$),Maternal coverage (%),Nasal coverage (%),Maximum nasal cost (Int$/dose),"Fixed-comparator cost, mean (95% UI)","Included DALYs averted, mean (95% UI)",Infant deaths averted
 Australia,20,With Tdap,"138,193",60,75,2.170,2.1700 (1.4924 to 3.1791),16.39 (12.23 to 22.80),0.100
 Australia,20,Standalone,"138,193",60,75,1.684,1.6837 (1.1653 to 2.4585),12.92 (9.04 to 18.90),0.016
 Australia,30,With Tdap,"138,193",60,75,6.451,6.4512 (4.3046 to 9.4997),62.38 (49.53 to 82.09),1.035

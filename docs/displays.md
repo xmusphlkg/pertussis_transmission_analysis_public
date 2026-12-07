@@ -34,10 +34,10 @@ The four main figures have 28 panel files across all nine settings. The combined
 | S5 | Historical monthly cases at two fitting cutoffs | [R](../scripts/bmjgh_figures/figureS5.R) | [CSV](../source_data/figures/figureS5.csv) |
 | S6 | Agreement between fitted and observed surveillance counts | [R](../scripts/bmjgh_figures/figureS6.R) | [A](../source_data/figures/figureS6_A.csv) |
 | S7 | Case totals and peak timing in later surveillance | [R](../scripts/bmjgh_figures/figureS7.R) | [A](../source_data/figures/figureS7_A.csv), [B](../source_data/figures/figureS7_B.csv) |
-| S8 | Changes in reported cases at different ages after expansion of a standard programme | [R](../scripts/bmjgh_figures/figureS8.R) | [A](../source_data/figures/figureS8_A.csv) |
+| S8 | Changes in reported cases at different ages after expansion of a standard program | [R](../scripts/bmjgh_figures/figureS8.R) | [A](../source_data/figures/figureS8_A.csv) |
 | S9 | Annual and cumulative effects depend on the epidemic trajectory | [R](../scripts/bmjgh_figures/figureS9.R) | [CSV](../source_data/figures/figureS9.csv) |
 | S10 | Annual incidence and cumulative effects of nasal vaccination | [R](../scripts/bmjgh_figures/figureS10.R) | [CSV](../source_data/figures/figureS10.csv) |
-| S11 | Cumulative case effects across programme start years | [R](../scripts/bmjgh_figures/figureS11.R) | [CSV](../source_data/figures/figureS11.csv) |
+| S11 | Cumulative case effects across program start years | [R](../scripts/bmjgh_figures/figureS11.R) | [CSV](../source_data/figures/figureS11.csv) |
 | S12 | Additional burden averted in the third decade and annual infant mortality in Brazil and Japan | [R](../scripts/bmjgh_figures/figureS12.R) | [A](../source_data/figures/figureS12_A.csv), [B](../source_data/figures/figureS12_B.csv), [C](../source_data/figures/figureS12_C.csv) |
 | S13 | Infant deaths averted by each adolescent intranasal vaccine profile | [R](../scripts/bmjgh_figures/figureS13.R) | [A](../source_data/figures/figureS13_A.csv) |
 | S14 | Discounted infant years of life lost and concordance of infant outcomes across vaccine profiles | [R](../scripts/bmjgh_figures/figureS14.R) | [A](../source_data/figures/figureS14_A.csv), [B](../source_data/figures/figureS14_B.csv) |
@@ -48,8 +48,8 @@ The four main figures have 28 panel files across all nine settings. The combined
 | S19 | Infant deaths averted by expanding maternal vaccination | [R](../scripts/bmjgh_figures/figureS19.R) | [A](../source_data/figures/figureS19_A.csv), [B](../source_data/figures/figureS19_B.csv) |
 | S20 | Delivered-cost ceilings and conditional intervals at every sourced valuation | [R](../scripts/bmjgh_figures/figureS20.R) | [A](../source_data/figures/figureS20_A.csv), [B](../source_data/figures/figureS20_B.csv) |
 | S21 | Sensitivity of delivered-cost ceilings to the ages included in mortality estimates | [R](../scripts/bmjgh_figures/figureS21.R) | [A](../source_data/figures/figureS21_A.csv), [B](../source_data/figures/figureS21_B.csv) |
-| S22 | Protection duration and allocation interact at fixed programme coverage | [R](../scripts/bmjgh_figures/figureS22.R) | [CSV](../source_data/figures/figureS22.csv) |
-| S23 | Morbidity and price conditions supporting programme expansion | [R](../scripts/bmjgh_figures/figureS23.R) | [A](../source_data/figures/figureS23_A.csv), [B](../source_data/figures/figureS23_B.csv) |
+| S22 | Protection duration and allocation interact at fixed program coverage | [R](../scripts/bmjgh_figures/figureS22.R) | [CSV](../source_data/figures/figureS22.csv) |
+| S23 | Morbidity and price conditions supporting program expansion | [R](../scripts/bmjgh_figures/figureS23.R) | [A](../source_data/figures/figureS23_A.csv), [B](../source_data/figures/figureS23_B.csv) |
 | S24 | Route-optimal expected NMB in all nine settings over 20 and 30 years | [R](../scripts/bmjgh_figures/figureS24.R) | [CSV](../source_data/figures/figureS24.csv) |
 | S25 | Protection duration and nasal price boundaries over two evaluation windows | [R](../scripts/bmjgh_figures/figureS25.R) | [CSV](../source_data/figures/figureS25.csv) |
 

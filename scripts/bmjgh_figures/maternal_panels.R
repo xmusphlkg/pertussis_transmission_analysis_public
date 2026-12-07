@@ -4,7 +4,8 @@ maternal_source <- "outputs/core2026/07_manuscript/model_study_revision/results_
 maternal_baselines <- c(China = 0, Japan = 0, Sweden = .5, Thailand = .5, United_States = .55,
                         Australia = .6, England = .73, Brazil = .75, New_Zealand = .75)
 
-draw_maternal_coverage <- function(number, route_name, caption, ncol = 3, height = 165, pretty_axes = FALSE) {
+draw_maternal_coverage <- function(number, route_name, caption, ncol = 3, height = 165,
+                                   pretty_axes = FALSE, wrap_titles = TRUE) {
   all_rows <- read.csv(maternal_source)
   rows <- subset(all_rows, route == route_name, select = country:yll_q975)
   stopifnot(nrow(rows) == 52, all(rows$nasal_coverage == .9), all(rows$profile_id == "b050_a050_d03_point"),
@@ -37,7 +38,7 @@ draw_maternal_coverage <- function(number, route_name, caption, ncol = 3, height
         scale_x_continuous(breaks = sort(unique(coverage)), expand = expansion(mult = .075)),
         scale_y_continuous(labels = y_labels, n.breaks = 4, expand = expansion(mult = .075)))
     }
-    if (ncol >= 3) title <- sub(" (baseline", "\n(baseline", title, fixed = TRUE)
+    if (wrap_titles && ncol >= 3) title <- sub(" (baseline", "\n(baseline", title, fixed = TRUE)
     panel <- ggplot(d, aes(display_coverage, infant_yll_averted, group = window,
                   colour = window, shape = window)) +
       geom_hline(yintercept = 0, linewidth = .32, colour = "#8C989F") +
@@ -52,14 +53,6 @@ draw_maternal_coverage <- function(number, route_name, caption, ncol = 3, height
       theme(axis.text = element_text(size = 8), plot.title = element_text(size = 9),
             panel.grid.major.x = element_blank(),
             plot.margin = margin(5, 9, 5, 4), legend.text = element_text(size = 8))
-    if (route_name == "standalone" && site == "Brazil") {
-      near_zero <- subset(d, horizon == 30)
-      labels <- sprintf("%g%%   %+.2f [%+.2f, %+.2f]", 100 * near_zero$maternal_coverage,
-                        near_zero$infant_yll_averted, near_zero$yll_q025, near_zero$yll_q975)
-      panel <- panel + annotate("text", x = mean(range(coverage)), y = .38 * max(y_breaks),
-                                label = paste(c("30-year YLL [95% UI]", labels), collapse = "\n"),
-                                size = 7.3, size.unit = "pt", lineheight = 1.05)
-    }
     panel
   })
   names(panels) <- names(by_site) <- LETTERS[1:9]

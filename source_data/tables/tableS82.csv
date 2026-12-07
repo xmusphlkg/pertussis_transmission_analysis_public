@@ -1,4 +1,4 @@
-Setting,Clinical AUC anchor,AUC ratio,Maternal coverage (%),Nasal coverage (%),Maximum nasal cost (Int\$/dose)
+Setting,Clinical AUC anchor,AUC ratio,Maternal coverage (%),Nasal coverage (%),Maximum nasal cost (Int$/dose)
 Australia,Lower AUC endpoint,0.00261,60,75,2.380
 Australia,Point estimate,0.05699,60,75,1.684
 Australia,Upper AUC endpoint,0.27746,60,75,1.558

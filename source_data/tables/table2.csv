@@ -1,4 +1,4 @@
-Setting,Calibration period,Projected/observed cases (year),Ages with mortality inputs,"Infant cases, n (rate)","Infant deaths, mean"
+Setting,Calibration period,Projected/observed cases (year),Ages with mortality inputs,"Infant cases, *n* (rate)","Infant deaths, mean"
 Australia,2016–2025,—,Infant,"5,435 (87.4)",7.8
 England,2016–2025,—,Infant,"2,103 (19.1)",28.1
 Sweden,2016–2024,4.18 (2025),Infant,772 (38.4),10.5

@@ -1,4 +1,4 @@
-Setting,Horizon (years),Morbidity,Nasal cost interval (Int\$/dose),Selected route,Maternal (%),Nasal (%),Tdap (%)
+Setting,Horizon (years),Morbidity,Nasal cost interval (Int$/dose),Selected route,Maternal (%),Nasal (%),Tdap (%)
 Australia,20,Reported,0.0000 to 2.170,With Tdap,60,75,75
 Australia,20,Reported,2.170 to ∞,Standard,60,0,75
 Australia,20,"Symptomatic, differentiated",0.0000 to 8.708,With Tdap,60,75,75

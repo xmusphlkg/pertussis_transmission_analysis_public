@@ -23,7 +23,7 @@ p <- ggplot(long, aes(age, country, fill = cases_averted)) +
                        guide = guide_colourbar(barwidth = grid::unit(40, "mm"))) +
   labs(title = "A: Age-specific case reductions after programme expansion", x = "Age (years)", y = NULL, fill = "Cases averted") +
   theme(panel.grid = element_blank(), axis.line = element_blank(), axis.ticks = element_blank())
-caption <- paste("**Figure S4. Changes in reported cases at different ages after expansion of a standard programme.**",
+caption <- paste("**Figure S8. Changes in reported cases at different ages after expansion of a standard programme.**",
   "Each intervention raises either maternal or adolescent Tdap coverage to 70% and leaves the other programme at baseline. Facets include the six settings eligible for maternal expansion and five eligible for adolescent Tdap expansion.",
   "Cells give the 20-year cumulative reduction in reported cases. Negative values indicate additional cases. The common fill scale is centred on zero and compresses large absolute changes. Table S38 gives all-age totals and infant health outcomes.")
 save_figure("S8", p, list(A = p), list(A = as.data.frame(long)), caption, height = 99)

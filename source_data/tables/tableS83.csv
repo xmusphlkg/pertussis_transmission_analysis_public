@@ -1,4 +1,4 @@
-Setting,Transmission condition,Horizon (years),Comparator maternal / Tdap coverage (%),Common nasal cost boundary (Int\$/dose),Draw-specific 2.5th–97.5th percentile range
+Setting,Transmission condition,Horizon (years),Comparator maternal / Tdap coverage (%),Common nasal cost boundary (Int$/dose),Draw-specific 2.5th–97.5th percentile range
 England,Local pooled,20,73 / 0,1.783,0.765 to 2.922
 England,Local pooled,30,73 / 0,1.251,0.581 to 2.294
 England,Local replicate 1,20,73 / 0,1.623,0.764 to 2.913

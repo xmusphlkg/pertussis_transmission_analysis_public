@@ -1,4 +1,4 @@
-Setting,Scenario,Years,Dalys averted,Dalys averted q025,Dalys averted q975,Deaths averted,Infant deaths averted
+Setting,Scenario,Years,DALYs averted,DALYs averted q025,DALYs averted q975,Deaths averted,Infant deaths averted
 Brazil,adopted more recovered,30,24.32,10.55,37.93,-12.57,-11.61
 Brazil,adopted more recovered,50,616.7,502.2,753.4,49.4,43.77
 Brazil,adopted more waned,30,112,88.52,137.6,-5.844,-5.599

@@ -26,7 +26,7 @@ b <- ggplot(d, aes(delay, setting)) +
   scale_x_continuous(breaks = c(-180, -90, 0, 90, 180)) +
   labs(title = "B: Difference in peak timing", x = "Predicted minus observed peak (days)", y = NULL)
 figure <- a | b
-caption <- paste("**Figure S21. Case totals and peak timing in later surveillance.**",
+caption <- paste("**Figure S7. Case totals and peak timing in later surveillance.**",
   "**A**, Ratio of predicted to observed cases in each surveillance year excluded from fitting.",
   "**B**, Difference between the midpoints of the predicted and observed peak reporting intervals. Positive values denote later predicted peaks.",
   "Japan’s 2025 rapid-report series is shown separately from its 2024 surveillance comparison. At least one peak occurred at the window edge in each comparison except Japan in 2025. Australia and England had no later surveillance year in this analysis.")

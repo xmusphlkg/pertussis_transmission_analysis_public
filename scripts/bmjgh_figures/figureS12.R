@@ -33,8 +33,8 @@ stopifnot(all(table(annual$country) == 50), nrow(ck) == 10,
 a <- ggplot(diff, aes(averted_years21_30, setting, colour = measure)) +
   geom_vline(xintercept = 0, colour = "#626F78", linetype = 2, linewidth = .35) +
   geom_point(size = 1.8, show.legend = FALSE) + facet_wrap(~measure, nrow = 1, scales = "free_x") +
-  scale_x_continuous(transform = scales::transform_pseudo_log(sigma = 1), breaks = c(-1000,-10,0,10,1000),
-                     labels = c("-1k","-10","0","10","1k")) +
+  scale_x_continuous(breaks = scales::breaks_pretty(4), labels = scales::label_comma(),
+                     expand = expansion(mult = .08)) +
   scale_colour_manual(values = bmj_outcome) +
   labs(title = "A: Additional infant benefits in years 21–30", x = "Additional outcome averted in years 21–30", y = NULL) + bmj_theme()
 b <- ggplot(annual, aes(year, averted)) +
@@ -55,8 +55,8 @@ cplot <- ggplot(annual, aes(year, cumulative_deaths)) +
   labs(title = "C: Cumulative infant deaths averted", x = "End of calendar year", y = "Cumulative infant deaths averted") + bmj_theme()
 fig <- wrap_plots(a, b, cplot,
                   ncol = 1, heights = c(1.04,1,1))
-caption <- paste("**Figure S8. Additional burden averted in the third decade and annual infant mortality in Brazil and Japan.**",
-  "**A**, Difference between 30-year and 20-year cumulative infant reported cases, deaths and discounted YLL averted, equivalent to the gain in years 21–30. Each horizontal axis uses a symmetric pseudo-logarithmic scale.",
+caption <- paste("**Figure S12. Additional burden averted in the third decade and annual infant mortality in Brazil and Japan.**",
+  "**A**, Difference between 30-year and 20-year cumulative infant reported cases, deaths and discounted YLL averted, equivalent to the gain in years 21–30. Horizontal scales vary by outcome.",
   "**B**, Annual differences in projected infant deaths at the end of each model year in the adopted Brazilian and Japanese histories. Dotted lines mark the ends of the 20-year and 30-year windows.",
   "**C**, Running sums of annual mean deaths averted; points and lines at 10-year intervals give the means and 95% conditional intervals of cumulative deaths from 1,000 paired clinical draws.",
   "All panels compare reference profile 05 at 90% standalone uptake with current provision at baseline maternal and Tdap coverage. Deaths are undiscounted. Positive values denote fewer events or less health loss.")

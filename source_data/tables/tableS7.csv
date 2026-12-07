@@ -1,4 +1,4 @@
-Setting,Initial condition,Initial infected fraction,Year,Population-normalised $L_1$ difference,Largest within-bin state-share difference
+Setting,Initial condition,Initial infected fraction,Year,Population-normalized $L_1$ difference,Largest within-bin state-share difference
 Japan,Reference,$10^{-5}$,1970,0,0
 Japan,Reference,$10^{-5}$,2027,0,0
 Japan,Lower seed,$10^{-6}$,1970,0.0000838,0.0002142

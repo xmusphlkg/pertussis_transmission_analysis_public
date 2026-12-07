@@ -1,4 +1,4 @@
-Perturbation,Allocation,Years,Nasal coverage,Adolescent cases,Infant cases,Dalys,Dalys q025,Dalys q975
+Perturbation,Allocation,Years,Nasal coverage,Adolescent cases,Infant cases,DALYs,DALYs q025,DALYs q975
 reference,0,20,0.9,1088,560.1,575.3,457,702.5
 reference,0,30,0.9,-478.6,-172.9,-6.029,-34.73,58.75
 reference,0.5,20,0.9,1622,341.6,374.3,296.7,456.5

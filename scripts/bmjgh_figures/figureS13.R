@@ -20,7 +20,7 @@ a <- ggplot(d, aes(profile_number, deaths_averted)) +
   scale_shape_manual(NULL, values = c("20 years"=16,"30 years"=2)) +
   labs(title = "A: Infant deaths averted across vaccine profiles", x = "Vaccine profile", y = "Mean cumulative infant deaths averted") +
   bmj_theme() + theme(panel.grid.major.x = element_blank())
-caption <- paste("**Figure S9. Infant deaths averted by each adolescent intranasal vaccine profile.**",
+caption <- paste("**Figure S13. Infant deaths averted by each adolescent intranasal vaccine profile.**",
   "Setting-specific panels give the mean number of deaths averted among infants younger than one year at 20 and 30 years from 2027.",
   "All comparisons use 90% standalone uptake with baseline maternal and Tdap coverage. Profile numbers follow Table S19 and the shaded column marks reference profile 05.",
   "Positive values indicate fewer infant deaths. Vertical scales differ between settings.")
