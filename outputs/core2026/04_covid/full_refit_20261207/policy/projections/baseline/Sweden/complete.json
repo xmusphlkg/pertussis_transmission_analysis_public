@@ -1,0 +1,15 @@
+{
+  "country": "Sweden",
+  "fit_directory": "outputs/core2026/04_covid/full_refit_20261207/Sweden/baseline",
+  "draw_id": 0,
+  "scenario_id": "baseline",
+  "reporting": {
+    "reporting_logit_<1": -3.877455245543832,
+    "reporting_logit_1-4": -4.239031612983476,
+    "reporting_logit_5-9": -5.448519753238879,
+    "reporting_logit_10-19": -5.037003137684352,
+    "reporting_logit_20-59": -4.8518966425342125,
+    "reporting_logit_60+": -5.038326351769583,
+    "breakthrough_reporting_ratio": 0.0642657224367816
+  }
+}

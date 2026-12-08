@@ -91,7 +91,7 @@ SCHOOL_SHIFT_NAME = "school_detection_logit_shift"
 SCHOOL_SHIFT_BOUNDS = (-3.0, 3.0)
 SCHOOL_SHIFT_PRIOR_SD = 1.0
 SCHOOL_BANDS = ("5-9", "10-19")
-REPORTING_LOGIT_BOUNDS = (-8.0, 8.0)
+REPORTING_LOGIT_BOUNDS = (-6.2, 4.0)
 LOGIT_LIMIT = 12.0
 # The kernel's seasonal forcing peaks about a month before reported onsets.
 SEASONAL_FORCING_LEAD = 0.08
@@ -165,10 +165,34 @@ class ParameterSpace:
         z = np.asarray(z, dtype=float)
         if z.shape != (len(self.coordinates),):
             raise ValueError(f"expected {len(self.coordinates)} coordinates")
-        return {c.name: c.to_natural(v) for c, v in zip(self.coordinates, z)}
+        raw = {c.name: c.to_natural(v) for c, v in zip(self.coordinates, z)}
+        # Enforce strict biological durability ordering:
+        # D_natural > D_wP > D_aP > D_Tdap via positive excess-duration increments.
+        if {"tdap_years", "aP_years", "wP_years", "natural_immunity_years"} <= set(raw):
+            d_tdap = raw["tdap_years"]
+            d_ap = d_tdap + raw["aP_years"]
+            d_wp = d_ap + raw["wP_years"]
+            d_nat = d_wp + raw["natural_immunity_years"]
+            raw["aP_years"] = float(d_ap)
+            raw["wP_years"] = float(d_wp)
+            raw["natural_immunity_years"] = float(d_nat)
+        return raw
 
     def coordinates_of(self, values: dict[str, float]) -> np.ndarray:
-        return np.asarray([c.to_coordinate(values[c.name]) for c in self.coordinates], dtype=float)
+        mapped = dict(values)
+        if {"tdap_years", "aP_years", "wP_years", "natural_immunity_years"} <= set(mapped):
+            by_name = {c.name: c for c in self.coordinates}
+            d_tdap = float(np.clip(mapped["tdap_years"], by_name["tdap_years"].lower * (1.0 + 1e-9), by_name["tdap_years"].upper * (1.0 - 1e-9)))
+            inc_ap = float(np.clip(mapped["aP_years"] - d_tdap, by_name["aP_years"].lower * (1.0 + 1e-9), by_name["aP_years"].upper * (1.0 - 1e-9)))
+            d_ap = d_tdap + inc_ap
+            inc_wp = float(np.clip(mapped["wP_years"] - d_ap, by_name["wP_years"].lower * (1.0 + 1e-9), by_name["wP_years"].upper * (1.0 - 1e-9)))
+            d_wp = d_ap + inc_wp
+            inc_nat = float(np.clip(mapped["natural_immunity_years"] - d_wp, by_name["natural_immunity_years"].lower * (1.0 + 1e-9), by_name["natural_immunity_years"].upper * (1.0 - 1e-9)))
+            mapped["tdap_years"] = d_tdap
+            mapped["aP_years"] = inc_ap
+            mapped["wP_years"] = inc_wp
+            mapped["natural_immunity_years"] = inc_nat
+        return np.asarray([c.to_coordinate(mapped[c.name]) for c in self.coordinates], dtype=float)
 
     def prior_nll(self, z: np.ndarray) -> float:
         z = np.asarray(z, dtype=float)
@@ -416,10 +440,12 @@ def _dated_multipliers(starts: Iterable[Any], ends: Iterable[Any], timeline: pd.
     return out
 
 
-# Profiles without a published annual age composition.  They have no age
-# likelihood: their reporting-shape information must come from priors
-# informed by the other profiles, never from another country's counts.
-NO_AGE_DATA_COUNTRIES = ("Brazil", "Thailand")
+# Profiles whose age observations live in country_health_age_20261027 rather than the legacy shared CSV.
+DEFAULT_COUNTRY_AGE_PATHS = {
+    "Brazil": REPO_ROOT / "data" / "processed" / "brazil_extended_20261029" / "age_observations.csv",
+    "Thailand": REPO_ROOT / "data" / "processed" / "country_health_age_20261027" / "Thailand" / "age_observations.csv",
+}
+NO_AGE_DATA_COUNTRIES: tuple[str, ...] = ()
 
 
 class Core2026Inference:
@@ -442,9 +468,11 @@ class Core2026Inference:
             raise ValueError("England case observations must identify England geography")
         # The legacy workbook has no Brazil/Thailand age rows. A separately
         # verified explicit source must be usable once it has been acquired.
-        no_age_source = country in NO_AGE_DATA_COUNTRIES and not settings.age_observations_path
-        self.age_years = [] if no_age_source else source_age_years(
-            country, path=Path(settings.age_observations_path) if settings.age_observations_path else None)
+        default_country_age = DEFAULT_COUNTRY_AGE_PATHS.get(country)
+        chosen_age_path = (Path(settings.age_observations_path) if settings.age_observations_path
+                           else (default_country_age if default_country_age and default_country_age.exists() else None))
+        no_age_source = country in NO_AGE_DATA_COUNTRIES and chosen_age_path is None
+        self.age_years = [] if no_age_source else source_age_years(country, path=chosen_age_path)
         self.model_overrides = dict(settings.model_overrides)
         if len(self.model_overrides) != len(settings.model_overrides):
             raise ValueError("duplicate fixed model override")
@@ -944,7 +972,6 @@ class ParallelGradient:
 
     def value_and_grad(self, z: np.ndarray) -> tuple[float, np.ndarray]:
         z = np.asarray(z, dtype=float)
-        f0 = self.problem.objective_z(z)
         grad = np.zeros_like(z)
         h = self.step
         points = []
@@ -954,8 +981,11 @@ class ParallelGradient:
                 zi[i] += sign * h
                 points.append(zi)
         if self.pool is not None:
-            values = list(self.pool.map(_worker_objective, points, chunksize=1))
+            futs = [self.pool.submit(_worker_objective, p) for p in points]
+            f0 = self.problem.objective_z(z)
+            values = [f.result() for f in futs]
         else:
+            f0 = self.problem.objective_z(z)
             values = [self.problem.objective_z(p) for p in points]
         for k, i in enumerate(self.problem.structural_index):
             grad[i] = (values[2 * k] - values[2 * k + 1]) / (2 * h)

@@ -64,30 +64,20 @@ def age_check(item):
 
 
 def mortality_risks():
-    eng = BASE/'programme_scenarios_20261029/England_risk_2001_2023'
-    aus = BASE/'v2_australia_mortality_20261102'
-    hist = pd.read_csv(BASE/'health_outcomes_20261026/fitted_cycle2025_england_main/historical_age_onsets.csv.gz')
-    deaths = pd.read_csv(DATA/'england_linked_infant_deaths.csv').query('2001 <= year <= 2023')
-    au = pd.read_csv(aus/'risk_draws.csv.gz')
-    en = pd.read_csv(eng/'risk_draws.csv.gz')
-    def strata(scenario):
-        return au[au.risk_scenario.eq(scenario)].sort_values('risk_age').drop_duplicates('risk_age')
-    ref = strata('ACR_reference')
-    typical = ref.historical_effective_onsets.to_numpy()
-    mild = strata('ACR_equal_course_risk').historical_effective_onsets.to_numpy()-typical
-    totals = pd.read_csv(DATA/'australia_infant_death_total_constraints.csv').query("stream == 'ACR' and start_year == 2012").iloc[0]
+    local_root = BASE / '01_primary/local_mortality_risks_20261207'
     risks = {}
-    for ratio in RISK_RATIOS:
-        aq = joint_risk_posterior_draws(ref.count_lower.to_numpy(),ref.count_upper.to_numpy(),
-                typical + ratio*mild,total_lower=int(totals.infant_total_lower),total_upper=int(totals.infant_total_upper),
-                ascertainment=1.,prior_shape=.5,size=4096,seed=20261102)
-        eq = coarsened_two_age_risk_draws(deaths.deaths_lower.to_numpy(),exposure_by_year(hist,deaths.year,ratio),
-                ascertainment=1.,prior_shape=.5,size=4096,seed=20261026)
-        for label, q, frame, scenario in [('Australia', aq, au, 'ACR_reference'), ('England', eq, en, 'reference')]:
-            if ratio == 0:
-                saved = frame[frame.risk_scenario.eq(scenario)].pivot(index='risk_draw_id',columns='risk_age',values='p_death_given_typical')
-                np.testing.assert_allclose(q, saved, rtol=1e-7, atol=1e-14)
-            risks[label, ratio] = q
+    for country in sorted(set(DEATH_RISK_SOURCE.values())):
+        frame = pd.read_csv(local_root / country / 'risk_draws.csv.gz')
+        for ratio in RISK_RATIOS:
+            if country == 'Australia':
+                scen = 'ACR_reference' if ratio == 0. else f'ACR_mild_risk_ratio_{ratio:g}'
+            else:
+                scen = 'reference' if ratio == 0. else f'mild_risk_ratio_{ratio:g}'
+            sub = frame[frame.risk_scenario.eq(scen)]
+            if sub.empty:
+                raise ValueError(f'Missing {scen!r} in {country} risk_draws.csv.gz')
+            saved = sub.pivot(index='risk_draw_id', columns='risk_age', values='p_death_given_typical').sort_index()
+            risks[country, ratio] = saved.to_numpy(float)
     return risks
 
 

@@ -1,7 +1,7 @@
 "country","horizon","route","profile_id","maternal_baseline","maternal_coverage","nasal_coverage","tdap_coverage","strategy_id","comparator","infant_yll_averted","yll_q025","yll_q975"
-"Sweden",20,"coadmin","b050_a050_d03_point",0.5,0.5,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current","current",12.3476609946624,8.28135462424588,21.1608483993932
-"Sweden",30,"coadmin","b050_a050_d03_point",0.5,0.5,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current","current",7.51615584082369,5.05085663881538,12.8447046732969
-"Sweden",20,"coadmin","b050_a050_d03_point",0.5,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.7_Akeep","current_M0.7_Akeep",9.94598549887949,5.9961651618962,19.5634893322176
-"Sweden",30,"coadmin","b050_a050_d03_point",0.5,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.7_Akeep","current_M0.7_Akeep",6.08148804739059,3.67507681096991,11.9320938921273
-"Sweden",20,"coadmin","b050_a050_d03_point",0.5,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.9_Akeep","current_M0.9_Akeep",7.53095875237051,3.67500992487768,17.823223015137
-"Sweden",30,"coadmin","b050_a050_d03_point",0.5,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.9_Akeep","current_M0.9_Akeep",4.63097575856312,2.26630789637416,10.9386243677447
+"Sweden",20,"coadmin","b050_a050_d03_point",0.5,0.5,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current","current",4.86875701799957,1.08741572694374,11.9590090147435
+"Sweden",30,"coadmin","b050_a050_d03_point",0.5,0.5,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current","current",5.34621889423934,1.19390981573245,13.1264650752674
+"Sweden",20,"coadmin","b050_a050_d03_point",0.5,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.7_Akeep","current_M0.7_Akeep",3.64031838651217,0.7807953839515,9.08750525157222
+"Sweden",30,"coadmin","b050_a050_d03_point",0.5,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.7_Akeep","current_M0.7_Akeep",4.162083215598,0.89278834396859,10.3909577242116
+"Sweden",20,"coadmin","b050_a050_d03_point",0.5,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.9_Akeep","current_M0.9_Akeep",2.45907269611863,0.490394506611862,6.63694516158561
+"Sweden",30,"coadmin","b050_a050_d03_point",0.5,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.9_Akeep","current_M0.9_Akeep",2.9150466192096,0.581451740560316,7.86552470777983

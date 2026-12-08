@@ -20,8 +20,9 @@ from scipy.special import expit
 from ..config import REPO_ROOT
 from ..grid import AgeGrid, band_matrix
 from .evaluate import (BAND_BOUNDS, DEATH_RISK_SOURCE, HOSPITAL_DONOR, LOGIT_COLUMNS, LOS_DONOR,
-                       bin_bounds, life_expectancy, reference_infant_risks, sample_bin_values,
-                       sample_cost, sample_entry, severity_doc_iso3, thresholds, yll_by_bin)
+                       bin_bounds, hospital_donor_for, life_expectancy, reference_infant_risks,
+                       sample_bin_values, sample_cost, sample_entry, severity_doc_iso3, thresholds,
+                       yll_by_bin)
 
 
 def risk_file_infant_risks(path, scenario, rng, n, grid):
@@ -118,7 +119,7 @@ def evaluate_programme(country, scenario_dir, severity_doc, costs_doc, life_tabl
 
     sev = severity_doc['countries'][country]
     own = sev.get('entries') or []
-    donor = severity_doc['countries'][HOSPITAL_DONOR]['entries']
+    donor = severity_doc['countries'][hospital_donor_for(country, severity_doc)]['entries']
     hosp, _ = sample_bin_values(
         [e for e in own if e['quantity'] == 'hospitalisation_proportion'], grid, rng, n_draws,
         donor_entries=[e for e in donor if e['quantity'] == 'hospitalisation_proportion'])

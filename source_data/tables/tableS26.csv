@@ -1,10 +1,10 @@
 Setting,Infant mortality source,Noninfant mortality in primary analysis,Hospitalization probability source
-Australia,Australian calibrated infant risks,Unestimated,Brazilian age-specific donor
-England,England calibrated infant risks,Unestimated,Brazilian age-specific donor
-Sweden,England infant risk transfer,Unestimated,Swedish historical <6-month cohort; Brazilian donor at older ages
-Japan,England infant risk transfer,Unestimated,Brazilian age-specific donor
-New Zealand,England infant risk transfer,Unestimated,Earlier New Zealand infant estimate; Brazilian donor at older ages
-United States,English infant risks with the UN WPP US life table,Unestimated,CDC age-specific hospitalization proportions among cases with known hospitalization status
-China,Australian infant risk transfer,Unestimated,Brazilian age-specific donor
-Brazil,National recorded-outcome CFR,National recorded-outcome CFR,National known-hospitalization-status data
-Thailand,National age-specific CFR,National age-specific CFR,Brazilian age-specific donor
+Australia,Australian ACR root-cause calibrated infant risks (0–<2 and 2–<12 months),Unestimated,Australian NHMD/CDI 2016–2018 age-specific admission-to-notification ratios (Brazilian SINAN donor in sensitivity)
+England,"UKHSA linked HES/ONS calibrated infant risks (0–<3 and 3–<12 months, 2001–2023)",Unestimated,Surveillance-matched high-income notification hospitalization profile
+Sweden,WHO Mortality Database / Socialstyrelsen calibrated infant A37 risks,Unestimated,Swedish <6-month cohort (218/345); surveillance-matched notification profile at older ages
+Japan,WHO Mortality Database / MHLW Vital Statistics calibrated infant A37 risks,Unestimated,Surveillance-matched high-income notification hospitalization profile
+New Zealand,WHO Mortality Database / ESR-PHF calibrated infant A37 risks,Unestimated,PHF Science national epidemic age-specific hospitalization ratios (Oct 2024–Feb 2026)
+United States,NCHS NVSS underlying-cause A37 death-certificate infant calibration with WPP 2024 US life table,Unestimated,CDC NNDSS age-specific hospitalization proportions among cases with known hospitalization status (2016–2025)
+China,NHC/NDCPA statutory national pertussis death calibration,Unestimated,Australian NHMD/NNDSS broad-PCR admission-to-notification donor paired with Chengdu pediatric inpatient length of stay
+Brazil,National SINAN recorded-outcome CFR,National SINAN recorded-outcome CFR (≥20-year adult strata pooled),National SINAN known-hospitalization-status data
+Thailand,National MOPH DDC annual infant death calibration (2016–2023; 0 non-infant deaths recorded in 2016–2024),Unestimated,New Zealand PHF Science epidemic hospitalization donor

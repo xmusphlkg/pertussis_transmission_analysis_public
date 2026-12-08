@@ -8,7 +8,7 @@ data_a <- subset(read.csv(input_files[1]), route == "standalone" & maternal_cove
 names(data_a)[names(data_a) == "comparator"] <- "maternal_expansion_strategy"
 data_a$comparator <- "current"
 data_b <- subset(read.csv(input_files[2]), contrast == "maternal_to_90")
-stopifnot(nrow(data_a) == 9, !anyDuplicated(data_a$country), nrow(data_b) == 28,
+stopifnot(nrow(data_a) == 9, !anyDuplicated(data_a$country), nrow(data_b) == 32,
           !anyDuplicated(data_b[c("country","mild_to_typical_risk")]), all(data_b$q025 > 0))
 data_a$setting <- factor(gsub("_", " ", data_a$country), levels = rev(country_levels))
 a <- ggplot(data_a, aes(maternal_only_deaths_averted, setting)) +
@@ -31,6 +31,6 @@ b <- ggplot(data_b, aes(100 * mild_to_typical_risk, mean_deaths_averted)) +
   theme(axis.text = element_text(size = 8), panel.grid.major.x = element_blank())
 caption <- paste("**Figure S19. Infant deaths averted by expanding maternal vaccination.**",
   "(A) Mean cumulative infant deaths averted by expanding maternal coverage from baseline to 90% over 20 years in nine settings, with 95% conditional intervals from 1,000 paired clinical-risk draws (logarithmic horizontal axis).",
-  "(B) In the seven settings with onset-based mortality estimates, points show means under four assumed mortality-risk ratios for mild versus typical disease. Intervals give the 2.5th and 97.5th percentiles of 4,096 mortality-risk draws on the same transmission trajectories. Vertical scales vary by setting. Both panels retain baseline adolescent Tdap coverage and exclude intranasal vaccination.")
+  "(B) In the eight settings with onset-based mortality estimates, points show means under four assumed mortality-risk ratios for mild versus typical disease. Intervals give the 2.5th and 97.5th percentiles of 4,096 mortality-risk draws on the same transmission trajectories. Vertical scales vary by setting. Both panels retain baseline adolescent Tdap coverage and exclude intranasal vaccination.")
 plot <- (a / b) + plot_layout(heights = c(1, 1.4))
 save_figure("S19", plot, list(A = a, B = b), list(A = data_a, B = data_b), caption, height = 186, width = 190)

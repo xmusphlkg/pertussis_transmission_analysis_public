@@ -1,70 +1,54 @@
 {
   "country": "Sweden",
   "history": "recovery_365",
-  "fit_directory": "outputs/core2026/04_covid/full_refit_20261105T070745Z/Sweden/recovery_365",
-  "seconds": 19.692537878639996,
+  "fit_directory": "outputs/core2026/04_covid/full_refit_20261207/Sweden/recovery_365",
+  "seconds": 20.288512139581144,
   "new_projection_integrations": 8,
   "history_replays": 1,
   "reproduction_checks": [
     {
       "arm": "low_maternal_no_nasal",
-      "maximum_absolute_onset_difference": 2.3283064365386963e-10
+      "maximum_absolute_onset_difference": 1.1641532182693481e-10
     },
     {
       "arm": "low_maternal_nasal",
-      "maximum_absolute_onset_difference": 1.1641532182693481e-10
+      "maximum_absolute_onset_difference": 0.0
     }
   ],
   "low_maternal_coverage": 0.5,
   "high_maternal_coverage": 0.9,
   "nasal_coverage": 0.9,
   "mean_nasal_protection_years": 3.0,
-  "source_sha256": {
-    "analysis/05_evidence/mucosal_vaccines/clinical_endpoints_20261107.json": "8316ff368e8263eb96563882a861c143b350b7dc40154bbbd132a81c3e3af6b6",
-    "config/core2026/economics/costs_unified_provenance_20261102.yaml": "58dd42b991344e9c52f4f9af3093c85dc15040a5e46379d4c996727a67e35e31",
-    "config/core2026/economics/severity_revised_sensitivity_20261103.yaml": "94b9a5ba29287121a270e708eaf7010828217986444ddeffda3ed600070da32f",
-    "config/extensions/bpze1_policy_20261107.json": "61698105419a9ab67fd64f8e0704de99fecb76024e78de2d55fd92a9ddeb989b",
-    "data/processed/economics_20261029/wpp2024_life_tables_2024_8countries.csv": "4975701cf6de9a14c799d89ca3c9d8745134fd8a6e269d27bc6369c2fc392892",
-    "data/raw/covid_npi_contact_reduction_timeline.csv": "12e1f15a2a670904f86c9e1c03ee1cebf9ee3291a9cb4ee5e792762041f544d1",
-    "data/raw/external/WPP data.csv": "88a519faf56e35d709c9b1a0b6dcb410452360a5afd2e2b9d52431d08197ebb4",
-    "data/raw/external/core2026_prem_contact_matrices_by_location_16.csv": "4b050e95883c19ba18f2a920dfbf8c78f19310960f0f0f6cf4fe3db42930f743",
-    "data/raw/external/core2026_prem_reference_population_16.csv": "338c253de41255d176e3810e3506b4656d06215ca45c26c4a81751be4d495c4e",
-    "data/raw/external/wpp2024_population_by_age_sex_1990_2050.csv": "f82df4cda3733c354c10e05ac8fbfdd2338b6e944724cbd984874359b787242e",
-    "outputs/core2026/02_sensitivity/review_round4/refits_Sweden.csv": "10aba8910bba9584d79e53a5065a62527a4f9767e4352b23c36b57b4e146b475",
-    "outputs/core2026/02_sensitivity/review_round4/refits_Sweden_adopted.npz": "4a497cc7149d5cbd13ebf29961522894dc4bfbf64185bad27feced7f9f551cd8",
-    "outputs/core2026/02_sensitivity/review_round4/refits_Sweden_baseline.npz": "1975667be03208b4c54918a6739def12007863836de9f55ef1e4161ba0d2f81e",
-    "outputs/core2026/02_sensitivity/review_round4/refits_Sweden_manifest.json": "6c3166ea225e075237b6420d4eb52cfacd7d61dafba36321c6f9175a7b296131",
-    "outputs/core2026/02_sensitivity/review_round4/refits_Sweden_recovery_365.npz": "6b8846fbea5593aad1ef688a13547292c8b012b1d9170609e367d4b827c3019e",
-    "outputs/core2026/04_covid/full_refit_20261105T070745Z/Sweden/baseline/complete.json": "800676bc223cd9a72142503513080c9cee2eff83df687175e2912f1da3404640",
-    "outputs/core2026/04_covid/full_refit_20261105T070745Z/Sweden/baseline/fit_summary.csv": "79cb83b62f7ed74c915ebe00b688e137f3eb184979f3b9133912ef395a44cec2",
-    "outputs/core2026/04_covid/full_refit_20261105T070745Z/Sweden/baseline/run_spec.json": "204b0766137f175db89c635e336db19119793058bb1276dfa8c9fcfb99dccd2a",
-    "outputs/core2026/04_covid/full_refit_20261105T070745Z/Sweden/recovery_365/complete.json": "f1b4429c3efe71ae036d6d3ce5f60955a6c33fd5a52a682d5a91ea899858e1c3",
-    "outputs/core2026/04_covid/full_refit_20261105T070745Z/Sweden/recovery_365/fit_summary.csv": "e5b736f31b3b91b95049f8a1f05f9f1ea6ffada67a582a2129c497dfd32192a0",
-    "outputs/core2026/04_covid/full_refit_20261105T070745Z/Sweden/recovery_365/run_spec.json": "0d9eb7b0f19a0e189e11c823e9a2074d8309477dbe13d78267fe56dac38eb275",
-    "outputs/core2026/04_covid/full_refit_20261105T070745Z/policy/projections/baseline/Sweden/complete.json": "2f064427b215faa454e201b081fd5a37cb81531c748dc436c2dc61c9ba27d177",
-    "outputs/core2026/04_covid/full_refit_20261105T070745Z/policy/projections/recovery_365/Sweden/complete.json": "6f1704059721c4c9ac491a7316b9556ea0307060e9918df43183bfcf48bbacbe",
-    "outputs/core2026/05_evidence/mucosal_vaccines/trial_reanalysis/bootstrap_joint_effects.csv.gz": "ad546abc0a2f38f8fc06d65a46ea3ab0a3ccb3e4d8973006942839d0d021306e",
-    "outputs/core2026/05_evidence/mucosal_vaccines/trial_reanalysis/effect_decomposition.csv": "06d8b01e52bd95369d3d13b9e8e39ece11b4b37768a86cdee2f09a3bd273e5ce",
-    "outputs/core2026/05_evidence/mucosal_vaccines/trial_reanalysis/metadata.json": "502e8ff7dcbc29b648b76b31217cd72f68a1238fdebe52daf8d5ebff6b21bf39",
-    "outputs/core2026/06_development/cross_setting/country_health_calibration_20261027/Sweden/fit/programme_snapshot.yaml": "374f390c88a60e405142824af3a9921a3064b48bcdbeb8f4c0a429fa93af0297",
-    "outputs/core2026/90_history/cross_setting/programme_scenarios_20261029/England_risk_2001_2023/risk_draws.csv.gz": "b30141a9c2bbe2fb75989e49fc384d1637fafe07b23f4242cc7c659c7b8c3e41",
-    "outputs/core2026/current_preserving_strategies_20261103/Sweden/complete.json": "a14964688c9893e4fa7b857cb118c2553444537b30d0cda63d24e064e390227f",
-    "outputs/core2026/v2_refit_continued_20261102/Sweden/complete.json": "de2184dbe1b7b2b129b2995046370654d8a169ed2505e6b181295036f030e9ed",
-    "outputs/core2026/v2_refit_continued_20261102/Sweden/fit_summary.csv": "834ebe3952593cddbd24ed24b3c1273749e6817e60565f4ac822fbc4b75503a1",
-    "outputs/core2026/v2_refit_continued_20261102/Sweden/run_spec.json": "ffdef901f3107955e49c520362be2229cae45bda1a7f6bcedf21c2abaf712116",
-    "scripts/analyse_maternal_refit_interaction_20261113.py": "f549e7d5f825d43b9d8170de8cfad57c332221680fb4f94c701bf715a78cfab1",
-    "scripts/analyse_review_revision_20261110.py": "f8c29820806a86cda158e15d2a287d8fd33bc326ed4e0a206a54731a1b039d78",
-    "scripts/analyse_review_round4_20261112.py": "3718422967b0e69a3479952250093d0128c4b48fa3607c8066c9f751949295da",
-    "scripts/build_bpze1_policy_design_20261107.py": "1dad010593bdba42d0b1cede5e5a071bc315e3ca30116731a30b91e9cf9a1d41",
-    "scripts/evaluate_current_preserving_strategies_20261103.py": "985db139c1575f8ffcb814d8b5d8b5ac13e577a28d9367e3e91c6dae3a550c3e",
-    "src_python/pertussis/extensions/bpze1.py": "dc6679cf014ef0d1a14a4cb17bb2cdee4e79c27aa8925d44ca48760e064eaf42",
-    "src_python/pertussis/model/kernel.py": "2f42f0213ebe3a05c075c1e9eb0427dea12a2d502194fea140eaa5c2e079b2e2",
-    "src_python/pertussis/scenarios/fitted.py": "80a40322e4dafe7cb3de9f851ad07bae8c97316eeb6583353662e3c472db5456"
-  },
-  "output_sha256": {
-    "outputs/core2026/02_sensitivity/mucosal_vaccines/maternal_refit_interaction/jobs/Sweden__recovery_365/arms.csv": "a131c1cad57843037bdd461fe73f1331d6a9fe2ce8336b6dd540a01ad8816f9f",
-    "outputs/core2026/02_sensitivity/mucosal_vaccines/maternal_refit_interaction/jobs/Sweden__recovery_365/paired_draws.npz": "fde4c0d5ab8a3bad82819799f40a168426f704e73ef49de502789fbebc39dd4f",
-    "outputs/core2026/02_sensitivity/mucosal_vaccines/maternal_refit_interaction/jobs/Sweden__recovery_365/summary.csv": "609eeb84d31e817918eab6bc9778c21a4e0b8d62fc23596474dcb71fbb024fea",
-    "outputs/core2026/02_sensitivity/mucosal_vaccines/maternal_refit_interaction/jobs/Sweden__recovery_365/trajectories.npz": "4c8b289211d6c0aafc0591de210e0283cb9588f101a7375195d15b09c9c1ffb8"
-  }
+  "input_files": [
+    "config/core2026/economics/costs_public_procurement_20261207.yaml",
+    "config/core2026/economics/severity_local_primary_20261207.yaml",
+    "config/extensions/bpze1_policy_20261107.json",
+    "data/processed/economics_20261029/wpp2024_life_tables_2024_8countries.csv",
+    "data/raw/covid_npi_contact_reduction_timeline.csv",
+    "data/raw/external/WPP data.csv",
+    "data/raw/external/core2026_prem_contact_matrices_by_location_16.csv",
+    "data/raw/external/core2026_prem_reference_population_16.csv",
+    "data/raw/external/wpp2024_population_by_age_sex_1990_2050.csv",
+    "outputs/core2026/01_primary/local_mortality_risks_20261207/Sweden/risk_draws.csv.gz",
+    "outputs/core2026/01_primary/recalibrated_fits_20261207/Sweden/programme_snapshot.yaml",
+    "outputs/core2026/02_sensitivity/review_round4/refits_Sweden.csv",
+    "outputs/core2026/02_sensitivity/review_round4/refits_Sweden_manifest.json",
+    "outputs/core2026/02_sensitivity/review_round4/refits_Sweden_recovery_365.npz",
+    "outputs/core2026/04_covid/full_refit_20261207/Sweden/recovery_365/complete.json",
+    "outputs/core2026/04_covid/full_refit_20261207/Sweden/recovery_365/fit_summary.csv",
+    "outputs/core2026/04_covid/full_refit_20261207/Sweden/recovery_365/run_spec.json",
+    "outputs/core2026/04_covid/full_refit_20261207/policy/projections/recovery_365/Sweden/complete.json",
+    "outputs/core2026/current_preserving_strategies_20261103/Sweden/complete.json",
+    "scripts/analyse_maternal_refit_interaction_20261113.py",
+    "scripts/analyse_review_revision_20261110.py",
+    "scripts/analyse_review_round4_20261112.py",
+    "scripts/build_bpze1_policy_design_20261107.py",
+    "scripts/evaluate_current_preserving_strategies_20261103.py"
+  ],
+  "output_files": [
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/maternal_refit_interaction/jobs/Sweden__recovery_365/summary.csv",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/maternal_refit_interaction/jobs/Sweden__recovery_365/arms.csv",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/maternal_refit_interaction/jobs/Sweden__recovery_365/paired_draws.npz",
+    "outputs/core2026/02_sensitivity/mucosal_vaccines/maternal_refit_interaction/jobs/Sweden__recovery_365/trajectories.npz"
+  ]
 }

@@ -73,10 +73,11 @@ def main():
         training = values[values.role == "training"]
         later = values[values.role == "posttraining_holdout"]
         start, cutoff = int(training.reporting_year.min()), int(training.reporting_year.max())
+        native_freq = training.native_frequency.iloc[0]
         row = {
             "Setting": setting,
             "Fitted years": f"{start}–{cutoff}",
-            "Observation interval": "Annual" if country == "United_States" else FREQUENCY_LABELS[training.native_frequency.iloc[0]],
+            "Observation interval": "Annual" if country == "United_States" else FREQUENCY_LABELS[native_freq],
             "Training WAPE": wape(training.observed_cases, training.expected_cases),
             "Later year": "NA",
             "Later WAPE": "NA",
@@ -100,6 +101,8 @@ def main():
             shares = ages[totals.index] / totals
             tv = (shares.expected_cases - shares.observed_cases).abs().sum() / 2
             row["Later age TV"] = f"{tv:.3f}"
+        if country == "England":
+            continue
         benchmarks.append(
             {
                 "Setting": setting,

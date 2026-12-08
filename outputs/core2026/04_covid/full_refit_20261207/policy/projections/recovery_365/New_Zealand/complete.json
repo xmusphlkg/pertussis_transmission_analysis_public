@@ -1,0 +1,15 @@
+{
+  "country": "New_Zealand",
+  "fit_directory": "outputs/core2026/04_covid/full_refit_20261207/New_Zealand/recovery_365",
+  "draw_id": 0,
+  "scenario_id": "recovery_365",
+  "reporting": {
+    "reporting_logit_<1": -1.4869860038733416,
+    "reporting_logit_1-4": -2.4651794570307035,
+    "reporting_logit_5-9": -3.763722107393385,
+    "reporting_logit_10-19": -3.989893835644741,
+    "reporting_logit_20-59": -3.173373449917147,
+    "reporting_logit_60+": -3.165984565686563,
+    "breakthrough_reporting_ratio": 0.0902765043164457
+  }
+}

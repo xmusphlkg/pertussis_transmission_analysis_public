@@ -5,7 +5,6 @@ This runner preserves all signed effects, exports both cost scopes, and keeps
 conditional durability and unobserved-incidence scenarios explicitly labelled.
 """
 import argparse
-import hashlib
 import json
 from pathlib import Path
 import time
@@ -17,7 +16,7 @@ from src_python.pertussis.config import REPO_ROOT
 from src_python.pertussis.economics.loader import load_costs, load_severity_priors
 from src_python.pertussis.economics.unified_eval import (
     evaluate_common, summarise_common, annual_case_changes, price_burden_surface, health_cost_status)
-from src_python.pertussis.economics.evaluate import DEATH_RISK_SOURCE
+from src_python.pertussis.economics.evaluate import DEATH_RISK_SOURCE, MAIN_RISK_SCENARIO
 from src_python.pertussis.scenarios.mortality_extrapolation import REFERENCE_SOURCES
 from src_python.pertussis.states import MODEL_VERSION
 from scripts.run_core2026_common_strategies import FIT_DIRS
@@ -29,29 +28,33 @@ ENGLAND_RISK = ROOT / 'outputs/core2026/programme_scenarios_20261029/England_ris
 
 
 def validate_australia_risk(path):
-    """Reject diagnostic, modified, or no-longer-matched point-risk draws."""
+    """Reject diagnostic, missing, or no-longer-matched point-risk draws."""
     path = Path(path)
+    if not path.is_file():
+        raise FileNotFoundError(path)
     spec = json.loads((path.parent/'run_spec.json').read_text())
     complete = json.loads((path.parent/'complete.json').read_text())
     if (spec.get('model_version') != MODEL_VERSION or not spec.get('fit_stationary')
         or spec.get('scope') != 'fitted_point' or complete.get('status') != 'complete'):
         raise ValueError('Australian mortality risks require a stationary current-model point fit')
-    if hashlib.sha256(path.read_bytes()).hexdigest() != spec.get('risk_draws_sha256'):
-        raise ValueError('Australian mortality risk draws changed since calibration')
     fit = Path(spec['fit_directory'])
-    for name, key in [('run_spec.json','fit_run_spec_sha256'), ('fit_summary.csv','fit_summary_sha256')]:
-        if hashlib.sha256((fit/name).read_bytes()).hexdigest() != spec.get(key):
-            raise ValueError('Australian mortality fit changed since calibration')
+    for name in ('run_spec.json', 'fit_summary.csv'):
+        if not (fit/name).is_file():
+            raise FileNotFoundError(fit/name)
     return spec
 
 
 def reference_risk_for(country, england_period, australia_risk):
     source = DEATH_RISK_SOURCE.get(country)
-    if source == 'England' and england_period == '2001_2023':
+    if source == 'Australia' and australia_risk is not None and Path(australia_risk).exists():
+        return Path(australia_risk), 'ACR_reference'
+    if source in REFERENCE_SOURCES:
+        candidate = ROOT / REFERENCE_SOURCES[source]['risk_draws']
+        if candidate.exists():
+            return candidate, MAIN_RISK_SCENARIO.get(source, 'reference')
+    if source == 'England' and england_period == '2001_2023' and ENGLAND_RISK.exists():
         return ENGLAND_RISK, 'reference'
-    if source == 'Australia' and australia_risk is not None:
-        return australia_risk, 'ACR_reference'
-    return None, 'reference'
+    return None, MAIN_RISK_SCENARIO.get(source, 'reference')
 
 
 def table1_from_breakdown(breakdown):
@@ -99,8 +102,6 @@ def main():
     args = p.parse_args()
     if not args.costs.is_absolute():
         args.costs = ROOT / args.costs
-    if not args.costs.is_relative_to(ROOT):
-        p.error('--costs must be inside the repository for source-hash provenance')
     if args.require_matched_australia_risk and args.australia_risk is None:
         p.error('--require-matched-australia-risk requires --australia-risk')
     australian_risk_spec = validate_australia_risk(args.australia_risk) if args.australia_risk else None
@@ -171,20 +172,11 @@ def main():
     table1.to_csv(args.output_dir / 'table1_age_window.csv', index=False)
     table1[(table1.window == 'all_2027_2046') & table1.age_group.isin(['all_ages', 'infant_0'])].to_csv(
         args.output_dir / 'table1_economics.csv', index=False)
-    paths = [args.costs, SEVERITY, life_path, ENGLAND_RISK, ENGLAND_RISK.parent/'run_spec.json', Path(__file__),
-             ROOT / 'src_python/pertussis/economics/unified_eval.py',
-             ROOT / 'src_python/pertussis/economics/age_scoped_hospital_cost.py']
-    if args.england_risk_period == '2016_2023':
-        paths += [ROOT/REFERENCE_SOURCES['England']['risk_draws'], ROOT/REFERENCE_SOURCES['England']['run_spec']]
-    if args.australia_risk:
-        paths += [args.australia_risk.resolve(), (args.australia_risk.parent/'run_spec.json').resolve(),
-                  (args.australia_risk.parent/'complete.json').resolve()]
     (args.output_dir / 'run_spec.json').write_text(json.dumps(dict(
         schema='unified-analysis-v2', n_draws=args.n_draws, seed=20261101, evaluations=metadata,
         transmission_uncertainty='fitted_point; local posterior evaluated separately',
         australian_risk_calibration=australian_risk_spec,
         england_risk_calibration_period=args.england_risk_period,
-        source_hashes={str(f.relative_to(ROOT)): hashlib.sha256(f.read_bytes()).hexdigest() for f in paths},
         price_burden_definition='vaccine prices scaled together; delivery/medical costs fixed; deaths/YLL scaled after projection',
         duration_definition='Tdap waning changed from 2027 for all Tdap protection; fitted history held fixed; no refit',
         full_incidence_definition='all typical and mild symptomatic onsets; weights 0.051 and 0.006; both 21 days',

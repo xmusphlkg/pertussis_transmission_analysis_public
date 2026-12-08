@@ -9,9 +9,13 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import json
+import os
 from pathlib import Path
 import re
 import time
+
+for _k in ("NUMBA_NUM_THREADS", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_k, "1")
 
 import numpy as np
 import pandas as pd
@@ -424,8 +428,8 @@ def main():
     parser.add_argument('--plan', action='store_true')
     args = parser.parse_args()
     args.config, args.output_dir = args.config.resolve(), args.output_dir.resolve()
-    if not 1 <= args.workers <= 4 or len(set(args.countries)) != len(args.countries):
-        raise ValueError('Use 1-4 workers and unique countries')
+    if not 1 <= args.workers <= 12 or len(set(args.countries)) != len(args.countries):
+        raise ValueError('Use 1-12 workers and unique countries')
     config = load_design(args.config)
     profiles = selected_profiles(config, args.profiles)
     ids = [p['candidate_id'] for p in profiles]

@@ -1,28 +1,28 @@
 Setting,Fit history,Onward DALYs,Equal-allocation DALYs,Acquisition DALYs,Onward minus acquisition
-Australia,Adopted,87.19,71.1,61.65,25.53
-Australia,Matched baseline,87.19,71.1,61.66,25.53
-Australia,365-day recovery,87.19,71.1,61.66,25.53
-Brazil,Adopted,14.25,-28.46,-46.81,61.06
-Brazil,Matched baseline,14.25,-28.47,-46.81,61.06
-Brazil,365-day recovery,155.9,136,126,29.85
-China,Adopted,"2,207","1,580","1,214",993.3
-China,Matched baseline,"2,207","1,580","1,214",993.3
-China,365-day recovery,"1,939","1,325",958.5,980.6
-England,Adopted,66.24,55.87,44.88,21.36
-England,Matched baseline,66.24,55.88,44.88,21.36
-England,365-day recovery,75.11,60.6,45.83,29.29
-Japan,Adopted,2.706,-2.793,12.87,-10.16
-Japan,Matched baseline,2.706,-2.793,12.87,-10.16
-Japan,365-day recovery,145.8,152.2,161.6,-15.82
-New Zealand,Adopted,3.632,4.278,4.722,-1.09
-New Zealand,Matched baseline,3.632,4.278,4.722,-1.09
-New Zealand,365-day recovery,4.115,5.031,5.517,-1.402
-Sweden,Adopted,14.14,9.431,6.92,7.216
-Sweden,Matched baseline,14.14,9.431,6.92,7.216
-Sweden,365-day recovery,14.89,10.68,8.444,6.447
-Thailand,Adopted,26.48,15.26,10.43,16.05
-Thailand,Matched baseline,26.48,15.26,10.43,16.05
-Thailand,365-day recovery,6.263,2.008,0.5837,5.679
-United States,Adopted,928.2,821.4,763.2,165
-United States,Matched baseline,928.1,821.3,763.1,165
-United States,365-day recovery,991.2,881,820.1,171
+Australia,Adopted,32.42,34.97,35.63,-3.207
+Australia,Matched baseline,32.42,34.97,35.63,-3.207
+Australia,365-day recovery,32.42,34.97,35.63,-3.207
+Brazil,Adopted,74.49,-98.17,-183.9,258.4
+Brazil,Matched baseline,74.50,-98.16,-183.9,258.4
+Brazil,365-day recovery,24.82,-142.0,-225.3,250.1
+China,Adopted,50.20,41.91,36.81,13.38
+China,Matched baseline,50.20,41.91,36.81,13.38
+China,365-day recovery,45.52,38.15,33.62,11.90
+England,Adopted,129,97.46,85.78,43.24
+England,Matched baseline,129,97.46,85.78,43.24
+England,365-day recovery,87.19,74.97,66.01,21.18
+Japan,Adopted,47.98,47.75,45.66,2.325
+Japan,Matched baseline,47.98,47.75,45.66,2.325
+Japan,365-day recovery,47.88,47.62,45.44,2.432
+New Zealand,Adopted,33.49,26.08,21.45,12.04
+New Zealand,Matched baseline,33.49,26.08,21.45,12.04
+New Zealand,365-day recovery,34.25,25.51,20.7,13.55
+Sweden,Adopted,8.948,7.592,6.864,2.084
+Sweden,Matched baseline,8.948,7.592,6.864,2.084
+Sweden,365-day recovery,8.039,6.47,5.636,2.403
+Thailand,Adopted,32.37,23.03,18.52,13.85
+Thailand,Matched baseline,32.37,23.03,18.52,13.85
+Thailand,365-day recovery,28.76,22.93,18.14,10.62
+United States,Adopted,630.9,569.5,534.7,96.15
+United States,Matched baseline,630.9,569.5,534.7,96.15
+United States,365-day recovery,678,608,567.5,110.5

@@ -21,13 +21,12 @@ parameters:
     estimated: true
     distribution: lognormal
     median: 8.0
-    log_sd: 0.5
-    bounds: [2.0, 30.0]
+    log_sd: 0.4
+    bounds: [3.0, 18.0]
     note: >-
       Naive-population R0 with the reference-year total contact matrix.
-      Published values depend strongly on model structure (about 2.4 with a
-      separate breakthrough class in Brett 2026; 5.5 or more from serology and
-      contacts; 12-17 classically), hence the wide prior.
+      Bounded to [3.0, 18.0] consistent with serological and household/contact
+      estimates (5.5-17), preventing unphysical boundary collisions.
     sources: [anderson_may_1991, kretzschmar_2010, brett_2026]
   seasonal_amplitude:
     scope: structural
@@ -86,47 +85,55 @@ parameters:
     value: 14.0
     sources: []
 
-  # --- Immunity ----------------------------------------------------------
+  # --- Immunity (parameterised via positive increments D_nat > D_wP > D_aP > D_Tdap) ---
   natural_immunity_years:
     scope: structural
     estimated: true
     distribution: lognormal
-    median: 30.0
-    log_sd: 0.5
-    bounds: [5.0, 150.0]
-    note: Mean of R + W (Erlang-2).
+    median: 20.0
+    log_sd: 0.45
+    bounds: [4.0, 55.0]
+    note: >-
+      Excess mean duration of natural immunity (R + W, Erlang-2) above wP_years:
+      D_natural = D_wP + delta_natural, guaranteeing D_natural > D_wP.
     sources: [wearing_rohani_2009, wendelboe_2005, lavine_2013]
   boosting_kappa:
     scope: structural
     estimated: true
     distribution: lognormal
     median: 2.0
-    log_sd: 0.8
-    bounds: [0.05, 50.0]
+    log_sd: 0.7
+    bounds: [0.05, 30.0]
     sources: [lavine_2011]
   wP_years:
     scope: structural
     estimated: true
     distribution: lognormal
-    median: 10.0
-    log_sd: 0.4
-    bounds: [2.0, 50.0]
+    median: 5.0
+    log_sd: 0.45
+    bounds: [1.5, 20.0]
+    note: >-
+      Excess mean duration of wP protection above aP_years:
+      D_wP = D_aP + delta_wP, guaranteeing D_wP > D_aP.
     sources: [wendelboe_2005, gambhir_2015]
   aP_years:
     scope: structural
     estimated: true
     distribution: lognormal
-    median: 6.0
+    median: 3.0
     log_sd: 0.45
-    bounds: [1.0, 30.0]
+    bounds: [0.5, 9.0]
+    note: >-
+      Excess mean duration of primary/childhood aP protection above tdap_years:
+      D_aP = D_Tdap + delta_aP, guaranteeing D_aP > D_Tdap.
     sources: [klein_2012, mcgirr_fisman_2015, choi_2026]
   tdap_years:
     scope: structural
     estimated: true
     distribution: lognormal
-    median: 3.0
-    log_sd: 0.45
-    bounds: [0.5, 20.0]
+    median: 2.8
+    log_sd: 0.35
+    bounds: [1.0, 6.0]
     sources: [klein_2016, brett_2026]
   maternal_days:
     scope: structural
@@ -185,10 +192,12 @@ parameters:
     scope: structural
     estimated: true
     distribution: beta
-    a: 3.0
-    b: 7.0
-    bounds: [0.01, 0.99]
-    note: aP protects against disease more than against infection.
+    a: 3.5
+    b: 5.5
+    bounds: [0.22, 0.90]
+    note: >-
+      aP protects against disease more than against infection; strictly bounded
+      above sigma_wP (0.17) consistent with nonhuman primate challenge data.
     sources: [warfel_2014]
   sigma_tdap:
     scope: structural
@@ -209,9 +218,9 @@ parameters:
     scope: structural
     estimated: true
     distribution: beta
-    a: 2.0
-    b: 3.0
-    bounds: [0.01, 0.99]
+    a: 2.5
+    b: 3.5
+    bounds: [0.05, 0.85]
     note: >-
       Typical-course probability for waned aP-primed people; the cohort route
       by which aP priming changes the age of reported disease.

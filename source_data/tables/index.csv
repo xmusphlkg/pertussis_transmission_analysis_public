@@ -24,11 +24,11 @@ S20,"Clinical evidence, assumed product properties and projected outcomes",5
 S21,Independent acquisition and onward-transmission strengths,18
 S22,Mechanism contrasts at matched adolescent case reductions,18
 S23,Matched adolescent outcomes under full-parameter fitted histories,36
-S24,Mechanism comparisons across matching targets and non-monotonic branches,4
+S24,Mechanism comparisons across matching targets and non-monotonic branches,3
 S25,Harmonized health-loss differences at equal assumed protection strength,9
 S26,Clinical and economic input scope,9
 S27,"Vaccination, delivery and treatment-cost input scope",9
-S28,Route-specific delivered-cost ceilings across setting-specific opportunity-cost valuations,22
+S28,Route-specific delivered-cost ceilings across setting-specific opportunity-cost valuations,20
 S29,DALY threshold evidence and currency conversion,9
 S30,Prospective maternal coverage anchors in New Zealand and Sweden,4
 S31,Coverage-anchor thresholds for the first program expansion,4
@@ -37,12 +37,12 @@ S33,Maternal vaccine effectiveness across infant clinical windows,9
 S34,Components of uncertainty,9
 S35,Sensitivity analyses,10
 S36,Retrospective predictive accuracy of the nine main fits,9
-S37,Predictive accuracy with explicit observation windows,10
-S38,Seasonal surveillance benchmarks,7
+S37,Predictive accuracy with explicit observation windows,9
+S38,Seasonal surveillance benchmarks,8
 S39,Retrospective predictions at additional historical fitting cutoffs,40
 S40,Burden and epidemic peak timing in the 2024–2025 surveillance window,9
 S41,Future program choices with persistent end-2025 ascertainment,9
-S42,Swedish program choices under alternative full-parameter recovery histories,4
+S42,Program choices differing between full-parameter recovery histories,4
 S43,Historical case burden with contact and import restrictions removed,9
 S44,"Temporal, age-composition and peak diagnostics",9
 S45,Biological and reported outcomes of adolescent Tdap expansion,6
@@ -56,7 +56,7 @@ S52,Japanese prospective transmission perturbations,30
 S53,"Brazilian start-year, duration and transmission scenarios",4
 S54,Daily and half-day integration of Brazilian long-term outcomes,4
 S55,Sensitivity of incremental infant protection to 17 vaccine profiles at 90% standalone uptake,18
-S56,Infant outcomes under onward-transmission protection compared with acquisition protection,30
+S56,Infant outcomes under onward-transmission protection compared with acquisition protection,34
 S57,Paired population-health differences between protection mechanisms,24
 S58,Total and population-scaled mechanism contrasts,9
 S59,Effect allocation and age-specific outcomes at fixed coverage,27
@@ -66,7 +66,7 @@ S62,Nasal outcomes under full-parameter refits,27
 S63,Marginal nasal benefit across maternal coverage levels in China,4
 S64,Maternal–nasal interaction under alternative fitted histories and maternal protection,72
 S65,"Health gains per 1,000 additional doses when assumed maternal protection against typical disease is halved",14
-S66,"Infant outcomes after increasing maternal coverage to 90% under alternative mild-course mortality risks, 2027–2046",7
+S66,"Infant outcomes after increasing maternal coverage to 90% under alternative mild-course mortality risks, 2027–2046",8
 S67,Common infant-only mortality: delivered-cost ceilings at the highest sourced valuation,36
 S68,Components of discounted health gains under setting-specific and infant-only mortality assumptions,18
 S69,Relative health gains from program expansion under a common infant-only mortality assumption,30
@@ -74,7 +74,7 @@ S70,Conditional uncertainty and thresholds for the first expansion,9
 S71,Health gains and costs of the best expansion at each setting's highest source threshold,9
 S72,Nasal cost ceilings and selected coverage in the reference profile,36
 S73,Nasal adoption intervals across all sourced health valuations,18
-S74,Joint program choices across nasal price intervals,83
+S74,Joint program choices across nasal price intervals,80
 S75,Components of the nasal cost boundary over 20 years,18
 S76,Australian nasal price boundaries under hospital and unit-cost assumptions,20
 S77,Mortality burden and hospital-treatment savings,9

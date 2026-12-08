@@ -1,5 +1,4 @@
 citation_key,title,source
-ai2026,"Pertussis resurgence after the COVID-19 pandemic in four Western Pacific Countries and the USA, highlighting the 2025 outbreak in Japan",https://doi.org/10.1038/s41598-026-47780-4
 bpze1_adult_registry,"Study of BPZE1 Intranasal Pertussis Vaccine (Administered Via VaxINator(TM)), Prime + Boost, in Healthy Adults",https://clinicaltrials.gov/study/NCT03942406?tab=results
 bpze1_challenge2025,"Efficacy, immunogenicity, and safety of the live attenuated nasal pertussis vaccine, BPZE1, in the UK: a randomised, placebo-controlled, phase 2b trial using a controlled human infection model with virulent Bordetella pertussis",https://doi.org/10.1016/j.lanmic.2025.101211
 bpze1_immune2026,BPZE1 vaccination induces IL-17+ and IL-22+ CD4+ T cells associated with nasal mucosal secretory IgA responses in humans: effects on virulent Bordetella pertussis colonisation,https://doi.org/10.1038/s41541-026-01443-7
@@ -7,37 +6,6 @@ bpze1_phase3_application2026,"Genetically modified organisms: ILiAD Biotechnolog
 bpze1_super2026,"Immunogenicity and safety of BPZE1, an intranasal live attenuated pertussis vaccine, evaluated with and without tetanus-reduced diphtheria-acellular pertussis vaccine in healthy children aged 6–17 years: a randomised, active-controlled and placebo-controlled, phase 2b trial",https://doi.org/10.1016/S1473-3099(26)00470-6
 bpze1_super_registry,Immunogenicity and Safety of BPZE1 Intranasal Pertussis Vaccine in Healthy School-age Children,https://clinicaltrials.gov/study/NCT05116241?tab=results
 bpze1_tdap2023,"Immunogenicity and safety of BPZE1, an intranasal live attenuated pertussis vaccine, versus tetanus–diphtheria–acellular pertussis vaccine: a randomised, double-blind, phase 2b trial",https://doi.org/10.1016/S0140-6736(22)02644-7
-brent1971,An algorithm with guaranteed convergence for finding a zero of a function,https://doi.org/10.1093/comjnl/14.4.422
-byrd1995,A Limited Memory Algorithm for Bound Constrained Optimization,https://doi.org/10.1137/0916069
-cheers2022,Consolidated Health Economic Evaluation Reporting Standards 2022 (CHEERS 2022) statement: updated reporting guidance for health economic evaluations,https://doi.org/10.1136/bmj-2021-067975
-choi2016,"Investigating the pertussis resurgence in England and Wales, and options for future control",https://doi.org/10.1186/s12916-016-0665-8
-dasilvaantunes2018,Th1/Th17 polarization persists following whole-cell pertussis vaccination despite repeated acellular boosters,https://doi.org/10.1172/JCI121309
-domenech2018,The impact of past vaccination coverage and immunity on pertussis resurgence,https://doi.org/10.1126/scitranslmed.aaj1748
-fitzpatrick2016nextgen,Cost-effectiveness of next-generation vaccines: The case of pertussis,https://doi.org/10.1016/j.vaccine.2016.04.010
 gamlpv_delivery2025,"Immunogenicity of GamLPV, an intranasal live vaccine for pertussis prevention, in adult volunteers: a blind, randomised, placebo-controlled trial to optimise the method and schedule of administration",https://doi.org/10.30895/2221-996X-2025-610
 gamlpv_immunogenicity2024,A clinical study of the immunogenicity and protective potency of a live recombinant GamLPV vaccine for intranasal use for the prevention of whooping cough in adult volunteers,https://doi.org/10.36233/0372-9311-585
 gamlpv_phase3_safety,Multicenter blind randomized placebo-controlled study of a live recombinant pertussis vaccine «GamLPV»: evaluation of safety and tolerability,https://doi.org/10.31631/2073-3046-2025-24-6-19-27
-gbdpertussis2026,"Global, regional and national burden of pertussis in 1990–2023: a Global Burden of Disease study",https://doi.org/10.1038/s41591-026-04660-8
-gorringe2025,Global incidence of pertussis after the COVID-19 pandemic,https://doi.org/10.1001/jamanetworkopen.2025.45963
-grutters2019,Problems and promises of health technologies: the role of early health economic modeling,https://doi.org/10.15171/ijhpm.2019.36
-hesterberg2015,What Teachers Should Know About the Bootstrap: Resampling in the Undergraduate Statistics Curriculum,https://doi.org/10.1080/00031305.2015.1089789
-kim2021maternal_dynamic,Cost-effectiveness of maternal pertussis immunization: Implications of a dynamic transmission model for low- and middle-income countries,https://doi.org/10.1016/j.vaccine.2020.09.012
-klein2016,Waning Tdap effectiveness in adolescents,https://doi.org/10.1542/peds.2015-3326
-levin2022,"WHO-led consensus statement on vaccine delivery costing: process, methods, and findings",https://doi.org/10.1186/s12916-022-02278-4
-ochalek2018,Estimating health opportunity costs in low-income and middle-income countries: a novel approach and evidence from cross-country data,https://doi.org/10.1136/bmjgh-2018-000964
-ochalek_china2020,Informing a cost-effectiveness threshold for health technology assessment in China: a marginal productivity approach,https://doi.org/10.1007/s40273-020-00954-y
-ochalek_lomas2020,Reflecting the health opportunity costs of funding decisions within value frameworks: initial estimates and the need for further research,https://doi.org/10.1016/j.clinthera.2019.12.002
-ons_england_projection,"National population projections: 2024-based, England, principal projection",https://www.ons.gov.uk/file?uri=%2Fpeoplepopulationandcommunity%2Fpopulationandmigration%2Fpopulationprojections%2Fdatasets%2Fz3zippedpopulationprojectionsdatafilesengland%2F2024based%2Fen1.zip
-ons_population_estimates,"Population estimates for the UK and constituent countries by sex and age: historical time series, 1838 to 2025",https://www.ons.gov.uk/file?uri=%2Fpeoplepopulationandcommunity%2Fpopulationandmigration%2Fpopulationestimates%2Fdatasets%2Fpopulationestimatesforukenglandandwalesscotlandandnorthernireland%2Fukpopulationestimates1838to2025%2Fukpopulationestimates18382025.xlsx
-pitman2012,Dynamic transmission modeling: a report of the ISPOR-SMDM Modeling Good Research Practices Task Force-5,https://doi.org/10.1016/j.jval.2012.06.011
-prem2021,Projecting contact matrices in 177 geographical regions: An update and comparison with empirical data for the COVID-19 era,https://doi.org/10.1371/journal.pcbi.1009098
-regan2023,"Maternal Pertussis Vaccination, Infant Immunization, and Risk of Pertussis",https://doi.org/10.1542/peds.2023-062664
-rohani2010,Contact network structure explains the changing epidemiology of pertussis,https://doi.org/10.1126/science.1194134
-rozenbaum2012,Cost-effectiveness of pertussis booster vaccination in the Netherlands,https://doi.org/10.1016/j.vaccine.2012.06.026
-salomon2015,Disability weights for the Global Burden of Disease 2013 study,https://doi.org/10.1016/S2214-109X(15)00069-8
-sandmann2021maternal,Evaluating the impact of a continued maternal pertussis immunisation programme in England: A modelling study and cost-effectiveness analysis,https://doi.org/10.1016/j.vaccine.2021.06.042
-skoff2015,Sources of Infant Pertussis Infection in the United States,https://doi.org/10.1542/peds.2015-1120
-vanhoek2014,The Burden of Disease and Health Care Use among Pertussis Cases in School Aged Children and Adults in England and Wales; A Patient Survey,https://doi.org/10.1371/journal.pone.0111807
-walker2026,Antenatal pertussis vaccine effectiveness in England remains high post COVID-19,https://doi.org/10.1016/j.jinf.2026.106836
-warfel2014,Acellular pertussis vaccines protect against disease but fail to prevent infection and transmission in a nonhuman primate model,https://doi.org/10.1073/pnas.1314688110
-wpp2024,World Population Prospects 2024,https://population.un.org/wpp/

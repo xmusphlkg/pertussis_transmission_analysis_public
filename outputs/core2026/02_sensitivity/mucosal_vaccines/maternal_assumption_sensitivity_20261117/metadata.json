@@ -9,7 +9,7 @@
       "maternal_days": 120.0,
       "maternal_waning_stages": 4,
       "sigma_maternal": 1.0,
-      "pi_maternal": 0.015727069246195144,
+      "pi_maternal": 0.0157270691848136,
       "timely_entry_share": 0.9,
       "role": "duration_recalibrated"
     },
@@ -18,7 +18,7 @@
       "maternal_days": 180.0,
       "maternal_waning_stages": 4,
       "sigma_maternal": 1.0,
-      "pi_maternal": 0.03453932809536592,
+      "pi_maternal": 0.03453932803544739,
       "timely_entry_share": 0.9,
       "role": "duration_recalibrated"
     },
@@ -27,7 +27,7 @@
       "maternal_days": 240.0,
       "maternal_waning_stages": 4,
       "sigma_maternal": 1.0,
-      "pi_maternal": 0.039090138257120634,
+      "pi_maternal": 0.039090138197556495,
       "timely_entry_share": 0.9,
       "role": "duration_recalibrated"
     },
@@ -63,7 +63,7 @@
       "maternal_days": 120.0,
       "maternal_waning_stages": 4,
       "sigma_maternal": 0.3,
-      "pi_maternal": 0.052392954035997766,
+      "pi_maternal": 0.05239295397979653,
       "timely_entry_share": 0.9,
       "role": "acquisition_plus_course_recalibrated"
     }

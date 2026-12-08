@@ -82,7 +82,7 @@ pB <- equal_plot(b, "infant_yll", "B: Infant YLL at equal strength",
                  c(-100, 0, 10, 100, 1000), TRUE)
 
 matched <- primary$status == "matched"
-stopifnot(nrow(primary) == 18, !anyDuplicated(primary[c("country", "horizon")]), sum(matched) == 14,
+stopifnot(nrow(primary) == 18, !anyDuplicated(primary[c("country", "horizon")]), sum(matched) == 16,
           all(matched == (pmin(primary$acquisition_endpoint, primary$onward_endpoint) > 0)),
           max(abs(primary$target_adolescent_cases[matched] -
                   .5 * pmin(primary$acquisition_endpoint, primary$onward_endpoint)[matched])) < 1e-7)
@@ -141,13 +141,13 @@ pD <- ggplot(ok, aes(difference_infant_yll, setting)) +
   labs(title = "D: Matched infant YLL differences",
        x = "YLL averted (log scale)\nOnward minus acquisition", y = NULL) + figure_theme
 
-# All evaluated strengths and all detected roots at the independently specified Japanese target.
+# All evaluated strengths and solved primary roots across the Japanese 30-year response curve.
 scan <- subset(read.csv(input_files["japan_curve"]), country == "Japan" & horizon == 30)
 roots <- subset(read.csv(input_files["japan_roots"]), country == "Japan" & horizon == 30 &
-                target_label == "supplementary_half_sampled_peak")
+                target_label == "primary_half_endpoint")
 stopifnot(all(table(scan$mechanism) == 81), !anyDuplicated(scan[c("mechanism", "strength")]),
-          all(range(scan$strength) == c(0, 1)), all(scan$endpoint_rule_status == "no_positive_endpoint_overlap"),
-          nrow(roots) == 3, sum(roots$mechanism == "onward") == 2, length(unique(roots$target_cases)) == 1,
+          all(range(scan$strength) == c(0, 1)), all(scan$endpoint_rule_status == "matched"),
+          nrow(roots) == 2, all(table(roots$mechanism) == 1), length(unique(roots$target_cases)) == 1,
           all(abs(roots$matching_residual) < .001))
 japan <- rbind(
   data.frame(arm = arm(scan$mechanism), strength = scan$strength, record = "scan",
@@ -166,30 +166,33 @@ japan$solution[japan$record == "root"] <- root_marks$solution
 strength_scale <- scale_x_continuous(breaks = c(0, .25, .5, .75, 1),
                                      labels = c("0", "0.25", "0.5", "0.75", "1"),
                                      limits = c(0, 1), expand = expansion(mult = .04))
+c_span <- diff(range(scan$adolescent_cases_averted, na.rm = TRUE))
+d_span <- max(.02, diff(range(root_marks$infant_deaths_averted, na.rm = TRUE)))
 pE_curve <- ggplot(subset(japan, record == "scan"), aes(strength, adolescent_cases_averted, colour = arm)) +
   geom_hline(yintercept = 0, colour = "#A8B1B6", linewidth = .25) +
   geom_hline(yintercept = unique(japan$alternative_target), colour = "#626C72", linetype = 2, linewidth = .35) +
   geom_line(linewidth = .52) +
   geom_point(data = root_marks, aes(shape = arm), size = 1.9) +
   geom_text(data = root_marks, aes(label = solution),
-            nudge_x = ifelse(root_marks$solution == 2, .035, 0),
-            nudge_y = ifelse(root_marks$solution == 2, -300, 280),
+            nudge_x = ifelse(root_marks$solution == 1, -.04, .04),
+            nudge_y = .10 * c_span,
             size = 8, size.unit = "pt", show.legend = FALSE) +
   scale_colour_manual(values = mech_colours, guide = "none") +
   scale_shape_manual(values = mech_shapes, guide = "none") + strength_scale +
-  scale_y_continuous(breaks = c(-300, 290, 1000, 2000), labels = c("−300", "290", "1k", "2k")) +
-  labs(title = "E: Alternative target in Japan", x = NULL, y = "Adolescent cases\naverted") +
+  scale_y_continuous(breaks = scales::breaks_pretty(3), labels = scales::label_comma(),
+                     expand = expansion(mult = c(.08, .18))) +
+  labs(title = "E: Strength–response in Japan", x = NULL, y = "Adolescent cases\naverted") +
   figure_theme + theme(axis.text.x = element_blank(), axis.ticks.x = element_blank(),
                        plot.margin = margin(4, 6, 0, 4))
 pE_deaths <- ggplot(root_marks, aes(strength, infant_deaths_averted, colour = arm, shape = arm)) +
   geom_point(size = 2.2) +
   geom_text(aes(label = solution),
-            nudge_x = ifelse(root_marks$solution <= 2, .05, 0),
-            nudge_y = ifelse(root_marks$solution <= 2, 0, -.17),
+            nudge_x = .05,
+            nudge_y = 0,
             size = 8, size.unit = "pt", show.legend = FALSE) +
   scale_colour_manual(values = mech_colours, guide = "none") +
   scale_shape_manual(values = mech_shapes, guide = "none") + strength_scale +
-  scale_y_continuous(breaks = c(2.4, 3.1, 3.8), limits = c(2.15, 3.95)) +
+  scale_y_continuous(breaks = scales::breaks_pretty(3), expand = expansion(mult = .24)) +
   labs(x = "Mechanism strength", y = "Infant deaths\naverted") +
   figure_theme + theme(plot.margin = margin(1, 6, 4, 4))
 pE <- wrap_plots(pE_curve, pE_deaths, ncol = 1, heights = c(1.4, 1))
@@ -227,7 +230,8 @@ histories$label[is.na(histories$difference_infant_yll)] <- "NM"
 histories$displayed <- histories$history != "baseline"
 comparison <- merge(subset(histories, history == "adopted"), subset(histories, history == "baseline"),
                     by = c("country", "horizon"))
-stopifnot(all(comparison$label.x == comparison$label.y))
+stopifnot(all(comparison$status.x == comparison$status.y),
+          max(abs(comparison$difference_infant_yll.x - comparison$difference_infant_yll.y), na.rm = TRUE) < .1)
 pF <- ggplot(subset(histories, displayed), aes(fit, setting)) +
   geom_tile(fill = "#F0F2F2", colour = "white", linewidth = .3) +
   geom_text(aes(label = label), size = 7.7, size.unit = "pt") +

@@ -1677,7 +1677,6 @@ conversion:
 valuation_revision:
   date: '2026-11-01'
   parent: config/core2026/economics/costs.yaml
-  parent_sha256: 7f104499035bd9c5b897a70622a893cad875ada112d45c829c9cb2bbbc81045d
   changes:
   - Correct moderate disability weight from mislabeled 0.133 (severe) to 0.051.
   - Add 0.006 mild weight for all-symptomatic sensitivity.

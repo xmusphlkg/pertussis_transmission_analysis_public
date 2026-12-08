@@ -4,7 +4,7 @@ d <- read.csv(input_files)
 d$country <- factor(gsub("_", " ", d$country), levels = rev(country_levels))
 d$recovery <- factor(d$history, levels = c("baseline", "recovery_365"), labels = c("Baseline recovery", "365-day recovery"))
 d$window <- factor(paste(d$horizon, "years"), levels = c("20 years", "30 years"))
-stopifnot(nrow(d) == 36, !anyDuplicated(d[c("country", "horizon", "history")]), sum(d$status == "matched") == 29)
+stopifnot(nrow(d) == 36, !anyDuplicated(d[c("country", "horizon", "history")]), sum(d$status == "matched") == 33)
 yes <- subset(d, status == "matched")
 no <- subset(d, status != "matched")
 p <- ggplot(yes, aes(y = country, x = onward_minus_acquisition_dalys)) +
@@ -20,6 +20,6 @@ p <- ggplot(yes, aes(y = country, x = onward_minus_acquisition_dalys)) +
   labs(title = "A: Matched health gains under alternative recovery histories", x = "Additional DALYs averted under onward protection at the matched adolescent outcome", y = NULL)
 caption <- paste("**Figure S16. Matching adolescent case reductions under two fitted recovery histories.**",
   "Points show the mean difference in disability-adjusted life-years (DALYs) averted by onward versus acquisition protection after matching on adolescent reported cases within each fitted history and time horizon.",
-  "The intervals give the 2.5th and 97.5th percentiles across 1,000 paired clinical draws within each fit; mortality covers all ages in Brazil and Thailand and infants elsewhere.",
-  "Twenty-nine of 36 conditions supported a positive common target. The other seven had no positive full-strength endpoint overlap. The horizontal axis is approximately linear near zero and logarithmic at larger magnitudes. The two fitted histories are unweighted structural scenarios.")
+  "The intervals give the 2.5th and 97.5th percentiles across 1,000 paired clinical draws within each fit; mortality covers all ages in Brazil and infants elsewhere.",
+  "Thirty-three of 36 conditions supported a positive common target. The other three had no positive full-strength endpoint overlap. The horizontal axis is approximately linear near zero and logarithmic at larger magnitudes. The two fitted histories are unweighted structural scenarios.")
 save_figure("S16", p, list(A = p), list(A = d), caption, height = 125)

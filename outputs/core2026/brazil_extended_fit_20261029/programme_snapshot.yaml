@@ -47,8 +47,8 @@ sources:
     ledger: country_health_migration_20261027
   age_case_source_verification:
     url: analysis/country_age_source_verification_20261027.md
-    citation: Independent checks of official national age and month cells with original-file
-      SHA256; 2026-10-27
+    citation: Independent checks of official national age and month cells against original
+      files; 2026-10-27
     ledger: analysis/country_age_verification/decisions.csv
 primary_product:
 - start: '1970-01-01'

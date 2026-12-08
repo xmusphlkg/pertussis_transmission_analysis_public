@@ -1,0 +1,27 @@
+{
+  "schema": "local-mortality-sources-v1",
+  "who_release": "2026-02-23",
+  "generated_files": {
+    "who_summary": {
+      "path": "data/processed/health_outcomes_20261026/who_mortality_a37_summary_2013_2024.csv"
+    },
+    "japan": {
+      "path": "data/processed/health_outcomes_20261026/japan_who_infant_deaths.csv"
+    },
+    "sweden": {
+      "path": "data/processed/health_outcomes_20261026/sweden_who_infant_deaths.csv"
+    },
+    "new_zealand": {
+      "path": "data/processed/health_outcomes_20261026/new_zealand_national_infant_deaths.csv"
+    },
+    "united_states": {
+      "path": "data/processed/health_outcomes_20261026/us_nchs_infant_deaths.csv"
+    },
+    "china": {
+      "path": "data/processed/health_outcomes_20261026/china_nhc_statutory_deaths.csv"
+    },
+    "thailand": {
+      "path": "data/processed/health_outcomes_20261026/thailand_ddc_infant_deaths.csv"
+    }
+  }
+}

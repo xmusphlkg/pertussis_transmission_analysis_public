@@ -1,3 +1,5 @@
 Death certificate definition,"2016–2023 deaths, <3 / 3–11 months",2024 observed / expected infant deaths,20-year infant deaths averted,20-year discounted infant YLL averted,20-year standalone ceiling per dose (Int$)
-Pertussis as underlying cause,22 / 8,7 / 7.9,21.6,443,2.14–2.70
-Pertussis as underlying cause or among record-axis conditions,24 / 12,9 / 9.5,25.9,531,2.27–2.93
+Primary NCHS underlying-cause A37 posterior (2016–2024),22 / 8 (plus 7 in 2024),7 / 8.0,22.6,481,2.10–2.71
+Pertussis as underlying cause (2016–2023 point risk),22 / 8,7 / 7.8,21.9,466,2.08–2.67
+Pertussis as underlying cause or record-axis condition (2016–2023),24 / 12,9 / 9.3,26.3,559,2.22–2.89
+Transferred English infant-risk sensitivity,—,—,41.4,882,2.69–3.66

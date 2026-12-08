@@ -1,0 +1,15 @@
+{
+  "country": "England",
+  "fit_directory": "outputs/core2026/04_covid/full_refit_20261207/England/baseline",
+  "draw_id": 0,
+  "scenario_id": "baseline",
+  "reporting": {
+    "reporting_logit_<1": -3.22228042704755,
+    "reporting_logit_1-4": -4.588235560659654,
+    "reporting_logit_5-9": -5.274489644106406,
+    "reporting_logit_10-19": -4.5302046908668645,
+    "reporting_logit_20-59": -4.137273936201265,
+    "reporting_logit_60+": -4.048252348373547,
+    "breakthrough_reporting_ratio": 0.0344597618136867
+  }
+}

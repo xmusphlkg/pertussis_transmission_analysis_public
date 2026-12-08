@@ -1,9 +1,9 @@
 "country","horizon","route","profile_id","maternal_baseline","maternal_coverage","nasal_coverage","tdap_coverage","strategy_id","comparator","infant_yll_averted","yll_q025","yll_q975"
-"Japan",20,"standalone","b050_a050_d03_point",0,0,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_Mkeep_A0.9","current",364.673012186033,287.045157416895,446.869038587252
-"Japan",30,"standalone","b050_a050_d03_point",0,0,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_Mkeep_A0.9","current",-9.69632265191786,-35.8218250568408,47.3888120862318
-"Japan",20,"standalone","b050_a050_d03_point",0,0.5,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.5_A0.9","current_M0.5_Akeep",326.234669817668,239.080482226129,455.304625133129
-"Japan",30,"standalone","b050_a050_d03_point",0,0.5,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.5_A0.9","current_M0.5_Akeep",-42.4902433883644,-62.5857310559245,-11.743501217072
-"Japan",20,"standalone","b050_a050_d03_point",0,0.7,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.7_A0.9","current_M0.7_Akeep",282.546255809268,188.938077358666,453.478288640637
-"Japan",30,"standalone","b050_a050_d03_point",0,0.7,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.7_A0.9","current_M0.7_Akeep",-42.54487175181,-55.7906112595148,-28.0365735269692
-"Japan",20,"standalone","b050_a050_d03_point",0,0.9,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.9_A0.9","current_M0.9_Akeep",223.533303113959,124.36665073892,442.344109484459
-"Japan",30,"standalone","b050_a050_d03_point",0,0.9,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.9_A0.9","current_M0.9_Akeep",-35.5930752558469,-45.5897525432315,-27.5077902520967
+"Japan",20,"standalone","b050_a050_d03_point",0,0,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_Mkeep_A0.9","current",-0.364310331703749,-1.00607954803888,-0.0531707794897493
+"Japan",30,"standalone","b050_a050_d03_point",0,0,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_Mkeep_A0.9","current",15.5404918612734,2.98076092906927,38.2448892964296
+"Japan",20,"standalone","b050_a050_d03_point",0,0.5,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.5_A0.9","current_M0.5_Akeep",-1.42044223922483,-3.49150371424892,-0.273498806876009
+"Japan",30,"standalone","b050_a050_d03_point",0,0.5,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.5_A0.9","current_M0.5_Akeep",9.13798158372721,1.75070274979202,22.3130758621017
+"Japan",20,"standalone","b050_a050_d03_point",0,0.7,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.7_A0.9","current_M0.7_Akeep",-1.30363981808373,-3.23197113654961,-0.246005022065699
+"Japan",30,"standalone","b050_a050_d03_point",0,0.7,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.7_A0.9","current_M0.7_Akeep",6.71135967557512,1.31212114353478,16.4769343427926
+"Japan",20,"standalone","b050_a050_d03_point",0,0.9,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.9_A0.9","current_M0.9_Akeep",-0.980732138395551,-2.40995850002995,-0.191670278725906
+"Japan",30,"standalone","b050_a050_d03_point",0,0.9,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.9_A0.9","current_M0.9_Akeep",4.36047819895054,0.815787162922292,11.1286629528558

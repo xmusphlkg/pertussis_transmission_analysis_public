@@ -30,7 +30,7 @@ from ..grid import AgeGrid, band_matrix
 from ..scenarios.aggregation import (AGE_GROUPS, WINDOWS_20Y, WINDOWS_30Y_EXTRA, age_group_matrix)
 from ..scenarios.common_strategies import STRATEGY_IDS
 from .evaluate import (BAND_BOUNDS, DEATH_RISK_SOURCE, HOSPITAL_DONOR, LOGIT_COLUMNS, LOS_DONOR,
-                       bin_bounds, life_expectancy, reference_infant_risks, sample_bin_values,
+                       bin_bounds, hospital_donor_for, life_expectancy, reference_infant_risks, sample_bin_values,
                        sample_cost, sample_entry, severity_doc_iso3, thresholds, yll_by_bin)
 from .programme_eval import risk_file_infant_risks
 from .age_scoped_hospital_cost import MissingAgeCostError, allocate_hospital_cost
@@ -166,7 +166,8 @@ def evaluate_common(country, scenario_dir, severity_doc, costs_doc, life_table, 
 
     sev = severity_doc['countries'][country]
     own = sev.get('entries') or []
-    donor = severity_doc['countries'][HOSPITAL_DONOR]['entries']
+    donor_name = hospital_donor_for(country, severity_doc)
+    donor = severity_doc['countries'][donor_name]['entries']
     hosp_own = [e for e in own if e['quantity'] == 'hospitalisation_proportion']
     hosp_donor = [e for e in donor if e['quantity'] == 'hospitalisation_proportion']
     hosp, hosp_use_own, hosp_entries = sample_bin_values(
@@ -438,7 +439,7 @@ def evaluate_common(country, scenario_dir, severity_doc, costs_doc, life_table, 
                 inpatient_episode_age_ranges=[dict(age_start_years=i.get('age_start_years', 0),
                                                    age_end_years=i.get('age_end_years', None))
                                               for i in item_list if i['item'] == 'inpatient_episode'],
-                hospital_donor=HOSPITAL_DONOR,
+                hospital_donor=donor_name,
                 transmission_uncertainty=('posterior_draws' if completion.get('inference_status') == 'posterior_draw'
                                           else 'none_fitted_point'),
                 fit_directory=completion['fit_directory'], scenario_dir=str(scenario_dir),

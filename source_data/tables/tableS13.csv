@@ -1,19 +1,19 @@
 Setting,History,Objective difference,Fitting WAPE (%),Later window,Later WAPE (%),Later predicted/observed
-Australia,Matched baseline,+0.000,26.3,Included in fitting,—,—
-Australia,365-day contact recovery,+0.000,26.3,Included in fitting,—,—
-England,Matched baseline,+0.000,34.2,Included in fitting,—,—
-England,365-day contact recovery,-1.679,37.0,Included in fitting,—,—
-Sweden,Matched baseline,+0.000,34.8,2025,317.6,4.176
-Sweden,365-day contact recovery,-1.193,33.6,2025,312.1,4.121
-Japan,Matched baseline,+0.000,26.6,2024,114.2,2.142
-Japan,365-day contact recovery,-0.309,26.7,2024,125.5,2.255
-New Zealand,Matched baseline,+0.000,27.7,2025,172.3,2.723
-New Zealand,365-day contact recovery,+1.898,27.6,2025,182.2,2.822
-United States,Matched baseline,+0.000,11.2,2025,98.8,1.988
-United States,365-day contact recovery,+1.448,10.2,2025,111.8,2.118
-China,Matched baseline,+0.000,111.5,2025,29.8,0.757
-China,365-day contact recovery,-10.804,109.3,2025,36.9,1.104
-Brazil,Matched baseline,+0.000,86.5,2025,23.8,1.019
-Brazil,365-day contact recovery,-5.227,81.9,2025,26.4,1.232
-Thailand,Matched baseline,+0.000,72.2,2024,77.6,0.799
-Thailand,365-day contact recovery,-0.145,70.3,2024,78.0,0.797
+Australia,Matched baseline,+0.000,20.7,2025,135.4,2.354
+Australia,365-day contact recovery,+0.000,20.7,2025,135.4,2.354
+England,Matched baseline,+0.000,30.5,2025,"1,451.5",15.515
+England,365-day contact recovery,+0.705,33.4,2025,966.3,10.663
+Sweden,Matched baseline,+0.000,35.9,2025,185.2,2.852
+Sweden,365-day contact recovery,−3.483,33.7,2025,173.4,2.734
+Japan,Matched baseline,+0.000,27.2,2025,79.5,0.212
+Japan,365-day contact recovery,+1.645,27.7,2025,79.2,0.215
+New Zealand,Matched baseline,+0.000,33.6,2025,150.7,2.507
+New Zealand,365-day contact recovery,+3.888,33.9,2025,156.3,2.563
+United States,Matched baseline,+0.000,11.3,2025,86.0,1.860
+United States,365-day contact recovery,+0.936,9.9,2025,98.1,1.981
+China,Matched baseline,+0.000,81.9,2025,44.3,0.772
+China,365-day contact recovery,−11.015,75.1,2025,43.1,0.630
+Brazil,Matched baseline,+0.000,71.3,2025,"1,337.8",14.378
+Brazil,365-day contact recovery,−5.210,67.9,2025,"1,529.9",16.299
+Thailand,Matched baseline,+0.000,225.8,2024,416.3,4.148
+Thailand,365-day contact recovery,+1.050,226.4,2024,433.6,4.256

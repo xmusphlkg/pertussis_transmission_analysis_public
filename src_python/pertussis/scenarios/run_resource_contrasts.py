@@ -14,7 +14,6 @@ once a country fit has passed the inference checks.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from dataclasses import asdict
 from pathlib import Path
@@ -36,10 +35,6 @@ ALL_PROFILES = (
     "United_Kingdom", "Australia", "Brazil", "China", "Japan",
     "New_Zealand", "Sweden", "Thailand",
 )
-
-
-def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def _prior_mode_parameters(country: str) -> tuple[ModelParameters, dict[str, float]]:
@@ -239,7 +234,6 @@ def run_profile(
         "budget_denominator": "annual_births_common_dose_mass",
         "common_dose_mass_across_strategies": True,
         "programme_path": str(programme_path),
-        "programme_sha256": _sha256(programme_path),
         "shared_historical_state": True,
         "typical_onset_endpoint": True,
     }

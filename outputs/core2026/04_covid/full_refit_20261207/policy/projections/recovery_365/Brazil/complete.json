@@ -1,0 +1,15 @@
+{
+  "country": "Brazil",
+  "fit_directory": "outputs/core2026/04_covid/full_refit_20261207/Brazil/recovery_365",
+  "draw_id": 0,
+  "scenario_id": "recovery_365",
+  "reporting": {
+    "reporting_logit_<1": -1.3940060282092646,
+    "reporting_logit_1-4": -3.4350787999675503,
+    "reporting_logit_5-9": -4.999640555990515,
+    "reporting_logit_10-19": -6.2,
+    "reporting_logit_20-59": -6.170356748661796,
+    "reporting_logit_60+": -5.7456194539280485,
+    "breakthrough_reporting_ratio": 0.0217425159637025
+  }
+}

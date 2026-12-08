@@ -22,21 +22,21 @@
     "test_interpretation": "Prior predictive migration and sensitivity test; not calibrated burden estimates or posterior strategy probabilities",
     "adolescent_age": 12.0,
     "adolescent_policy": "Hypothetical new adolescent pertussis booster",
-    "context": "wP childhood series; maternal aP national benefit since 2024; uptake and product-specific effectiveness unresolved; 2016\u20132024 official reported-case age likelihood",
+    "context": "wP childhood series; maternal aP national benefit since 2024; uptake and product-specific effectiveness unresolved; 2016–2024 official reported-case age likelihood",
     "sources": {
       "national_policy": {
         "url": "https://www.ddc.moph.go.th/uploads/publish/1518520240108084839.pdf",
-        "citation": "DDC January 2024 guidance: one aP dose per pregnancy at 20\u201332 weeks, national benefit from 2024",
+        "citation": "DDC January 2024 guidance: one aP dose per pregnancy at 20–32 weeks, national benefit from 2024",
         "ledger": "country_health_migration_20261027"
       },
       "migration_assumption": {
         "url": "analysis/country_health_migration_20261027.md",
-        "citation": "Exploratory scenario assumption; uptake levels are not observed national estimates; nominal monthly spacing for Japan doses 2\u20133",
+        "citation": "Exploratory scenario assumption; uptake levels are not observed national estimates; nominal monthly spacing for Japan doses 2–3",
         "ledger": "country_health_migration_20261027"
       },
       "age_case_source_verification": {
         "url": "analysis/country_age_source_verification_20261027.md",
-        "citation": "Independent checks of official national age and month cells with original-file SHA256; 2026-10-27",
+        "citation": "Independent checks of official national age and month cells with original-file provenance; 2026-10-27",
         "ledger": "analysis/country_age_verification/decisions.csv"
       }
     },
@@ -153,8 +153,7 @@
     "case_observations_path": "data/processed/country_health_age_20261027/Thailand/monthly_cases.csv",
     "seasonal_phase_prior": "auto",
     "childhood_coverage_variant": "inherited_proxy",
-    "programme_path": "outputs/core2026/country_health_calibration_20261027/Thailand/fit/programme_snapshot.yaml",
-    "diagnostic_geography": "national_only"
+    "programme_path": "outputs/core2026/country_health_calibration_20261027/Thailand/fit/programme_snapshot.yaml"
   },
   "clinical_variant": "erlang4_120d_sigma1",
   "structure": "erlang2",
@@ -187,5 +186,16 @@
   "seasonal_prior_uses": "training_within_year_counts",
   "candidate_starts": "new prior draws screened using training objective only",
   "model_version": "overlapping_tdap_v2_39",
-  "selection": "single local fit with provincial multiplier removed; not a main-analysis parameter estimate"
+  "parent_fit": "outputs/core2026/country_health_calibration_20261027/Thailand/fit",
+  "selection": "single local fit with provincial multiplier removed; not a main-analysis parameter estimate",
+  "detection_sensitivity": {
+    "scope": "Thailand national",
+    "removed_interval": [
+      "2023-09-01",
+      "2024-06-01"
+    ],
+    "removed_multiplier": 1.45,
+    "replacement": "default 1.0, unvalidated",
+    "replay_script": "scripts/verify_thailand_national_reference_20261102.py"
+  }
 }

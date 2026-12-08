@@ -1,10 +1,10 @@
 Setting,Calibration period,Projected/observed cases (year),Ages with mortality inputs,"Infant cases, *n* (rate)","Infant deaths, mean"
-Australia,2016–2025,—,Infant,"5,435 (87.4)",7.8
-England,2016–2025,—,Infant,"2,103 (19.1)",28.1
-Sweden,2016–2024,4.18 (2025),Infant,772 (38.4),10.5
-Japan,2018–2023,2.14 (2024),Infant,"4,456 (28.8)",216.1
-New Zealand,2016–2024,2.72 (2025),Infant,"1,256 (110.3)",3.4
-China,2016–2024,0.76 (2025),Infant,"296,146 (174.7)","2,707.9"
-Brazil,2010–2024,1.02 (2025),All ages,"16,281 (36.1)",212.8
-Thailand,2016–2023,0.80 (2024),All ages,"1,179 (11.1)",9.1
-United States,2016–2024,1.99 (2025),Infant,"33,881 (44.0)",154.3
+Australia,2016–2024,2.35 (2025),Infant,"5,848 (94.8)",7.9
+England,2016–2024,15.51 (2025),Infant,"2,045 (18.6)",21.5
+Sweden,2016–2024,2.85 (2025),Infant,414 (20.7),2.8
+Japan,2018–2024,0.21 (2025),Infant,"4,494 (29.1)",3.7
+New Zealand,2016–2024,2.51 (2025),Infant,"1,037 (91.4)",5.2
+China,2016–2024,0.77 (2025),Infant,"263,663 (155.0)",33.2
+Brazil,2010–2024,14.38 (2025),All ages,"24,141 (53.3)",314.0
+Thailand,2016–2023,4.15 (2024),Infant,"5,353 (50.6)",31.1
+United States,2016–2024,1.86 (2025),Infant,"34,010 (44.4)",74.8

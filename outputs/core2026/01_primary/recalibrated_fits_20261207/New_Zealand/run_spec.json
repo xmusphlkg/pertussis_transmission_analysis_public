@@ -1,0 +1,74 @@
+{
+  "country": "New_Zealand",
+  "model_version": "overlapping_tdap_v2_39",
+  "settings": {
+    "history_start_year": 1970,
+    "spinup_years": 70,
+    "last_year": 2025,
+    "reference_year": 2019,
+    "n_starts": 3,
+    "max_iterations": 130,
+    "gradient_step": 0.0005,
+    "n_workers": 26,
+    "seed": 20261205,
+    "variant": "baseline",
+    "train_start_year": 2016,
+    "train_end_year": 2024,
+    "holdout_years": [],
+    "model_overrides": [
+      [
+        "maternal_days",
+        120.0
+      ],
+      [
+        "maternal_waning_stages",
+        4
+      ],
+      [
+        "sigma_maternal",
+        1.0
+      ],
+      [
+        "pi_maternal",
+        0.01572706908584722
+      ]
+    ],
+    "age_observations_path": "data/processed/pertussis_age_case_observations_source_audited.csv",
+    "case_observations_path": "data/processed/analysis_observations/New_Zealand.csv",
+    "seasonal_phase_prior": "auto",
+    "childhood_coverage_variant": "inherited_proxy",
+    "programme_path": "outputs/core2026/01_primary/recalibrated_fits_20261207/New_Zealand/programme_snapshot.yaml",
+    "diagnostic_geography": null
+  },
+  "clinical_variant": "erlang4_120d_sigma1",
+  "structure": "erlang2",
+  "train_case_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "holdout_case_years": [
+    2025
+  ],
+  "train_age_years": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2022,
+    2023,
+    2024
+  ],
+  "holdout_age_years": [
+    2015
+  ],
+  "seasonal_prior_uses": "training_within_year_counts",
+  "candidate_starts": "prior mode + warm-projected historical fit + random prior draws screened on training objective only"
+}

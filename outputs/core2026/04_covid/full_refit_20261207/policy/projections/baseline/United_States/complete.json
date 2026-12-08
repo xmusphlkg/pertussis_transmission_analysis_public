@@ -1,0 +1,15 @@
+{
+  "country": "United_States",
+  "fit_directory": "outputs/core2026/04_covid/full_refit_20261207/United_States/baseline",
+  "draw_id": 0,
+  "scenario_id": "baseline",
+  "reporting": {
+    "reporting_logit_<1": -2.223186807945776,
+    "reporting_logit_1-4": -3.02297899726693,
+    "reporting_logit_5-9": -4.270838032566037,
+    "reporting_logit_10-19": -4.508704821732857,
+    "reporting_logit_20-59": -5.193662789777705,
+    "reporting_logit_60+": -5.247260249144717,
+    "breakthrough_reporting_ratio": 0.0588978159514558
+  }
+}

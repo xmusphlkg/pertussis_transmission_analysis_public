@@ -1,0 +1,72 @@
+{
+  "status": "completed_full_refit_policy_comparison",
+  "batch": "outputs/core2026/04_covid/full_refit_20261207",
+  "fits": 18,
+  "trajectories": 152,
+  "n_draws": 1000,
+  "horizons": [
+    20,
+    30
+  ],
+  "comparisons": [
+    {
+      "burden": "reported_uniform",
+      "matched_scenario_comparisons": 108,
+      "changed_optimal_sets": 1
+    },
+    {
+      "burden": "symptomatic_differentiated",
+      "matched_scenario_comparisons": 108,
+      "changed_optimal_sets": 1
+    }
+  ],
+  "against_adopted": [
+    {
+      "burden": "reported_uniform",
+      "scenario": "baseline",
+      "comparisons": 108,
+      "changed_optimal_sets": 0
+    },
+    {
+      "burden": "reported_uniform",
+      "scenario": "recovery_365",
+      "comparisons": 108,
+      "changed_optimal_sets": 1
+    },
+    {
+      "burden": "symptomatic_differentiated",
+      "scenario": "baseline",
+      "comparisons": 108,
+      "changed_optimal_sets": 0
+    },
+    {
+      "burden": "symptomatic_differentiated",
+      "scenario": "recovery_365",
+      "comparisons": 108,
+      "changed_optimal_sets": 1
+    }
+  ],
+  "primary_optimal_sets": [
+    "current",
+    "current_M0.9_Akeep"
+  ],
+  "uncertainty": "Clinical/cost draws conditional on fitted transmission parameters; scenarios are not independent replicates.",
+  "source_files": [
+    "scripts/summarize_full_refit_policy_20261105.py",
+    "outputs/core2026/current_preserving_optimization_20261103/decisions.csv",
+    "outputs/core2026/04_covid/full_refit_20261207/policy/metadata.json",
+    "outputs/core2026/04_covid/full_refit_20261207/policy_receipts.json",
+    "outputs/core2026/04_covid/full_refit_20261207/policy/summary.csv",
+    "outputs/core2026/04_covid/full_refit_20261207/policy/decisions.csv",
+    "outputs/core2026/04_covid/full_refit_20261207/policy/price_intervals.csv",
+    "outputs/core2026/04_covid/full_refit_20261207/policy/threshold_intervals.csv"
+  ],
+  "output_files": [
+    "policy_scenario_comparison.csv",
+    "policy_vs_adopted.csv",
+    "policy_summary.csv",
+    "policy_decisions.csv",
+    "policy_price_intervals.csv",
+    "policy_threshold_intervals.csv"
+  ]
+}

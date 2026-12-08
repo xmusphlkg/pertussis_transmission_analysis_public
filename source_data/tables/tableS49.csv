@@ -1,27 +1,27 @@
 Setting,Scenario,Years,DALYs averted,DALYs averted q025,DALYs averted q975,Deaths averted,Infant deaths averted
-Brazil,adopted more recovered,30,24.32,10.55,37.93,-12.57,-11.61
-Brazil,adopted more recovered,50,616.7,502.2,753.4,49.4,43.77
-Brazil,adopted more waned,30,112,88.52,137.6,-5.844,-5.599
-Brazil,adopted more waned,50,696.8,567.3,847.1,59.9,53.14
-Brazil,adopted unchanged,10,4.912,0.9851,9.251,-1.242,-1.236
-Brazil,adopted unchanged,20,967.9,787.8,1182,50.16,45.04
-Brazil,adopted unchanged,30,9.605,-3.664,22.86,-13.43,-12.41
-Brazil,adopted unchanged,40,254.7,206.5,312.2,4.899,3.725
-Brazil,adopted unchanged,50,605.7,493.1,739.8,48.87,43.26
-Brazil,baseline unchanged,30,9.61,-3.658,22.86,-13.43,-12.41
-Brazil,baseline unchanged,50,605.8,493.2,739.8,48.87,43.26
-Brazil,recovery 365 unchanged,30,217.1,175.9,264.4,0.9979,0.6713
-Brazil,recovery 365 unchanged,50,711.9,580.1,865.9,58.99,52.42
-Japan,adopted more recovered,30,-28.07,-56.14,27.09,-9.851,-9.851
-Japan,adopted more recovered,50,257.6,195.7,342.2,11.42,11.42
-Japan,adopted more waned,30,253.9,200.9,314.1,12,12
-Japan,adopted more waned,50,350.3,276.8,432.1,25.55,25.55
-Japan,adopted unchanged,10,-84.79,-107.9,-61.02,-4.421,-4.421
-Japan,adopted unchanged,20,374.3,296.7,456.5,16.08,16.08
-Japan,adopted unchanged,30,-8.61,-34.74,48.47,-8.135,-8.135
-Japan,adopted unchanged,40,462.7,365.9,569.7,31.65,31.65
-Japan,adopted unchanged,50,256.9,193.8,343.6,11.84,11.84
-Japan,baseline unchanged,30,-8.611,-34.74,48.47,-8.135,-8.135
-Japan,baseline unchanged,50,256.9,193.8,343.6,11.84,11.84
-Japan,recovery 365 unchanged,30,108.9,73.03,175.7,0.734,0.734
-Japan,recovery 365 unchanged,50,280.4,208.8,383.7,14.93,14.93
+Brazil,adopted more recovered,30,41.74,-27.05,120.9,-89.74,-85.9
+Brazil,adopted more recovered,50,"2,312","1,880","2,836",104.1,91.51
+Brazil,adopted more waned,30,-9.485,-77.29,68.97,-92.07,-88.12
+Brazil,adopted more waned,50,"2,245","1,827","2,752",97.69,85.55
+Brazil,adopted unchanged,10,"5,199","4,238","6,362",216.8,198.6
+Brazil,adopted unchanged,20,629.1,505.0,775.8,-5.092,-6.808
+Brazil,adopted unchanged,30,35.52,-33.85,113.4,-90.16,-86.29
+Brazil,adopted unchanged,40,"2,218","1,805","2,720",81.75,72
+Brazil,adopted unchanged,50,"2,307","1,876","2,829",103.6,91
+Brazil,baseline unchanged,30,35.52,-33.85,113.4,-90.16,-86.29
+Brazil,baseline unchanged,50,"2,307","1,876","2,829",103.6,91
+Brazil,recovery 365 unchanged,30,-155.2,-225.6,-77.46,-83.24,-79.68
+Brazil,recovery 365 unchanged,50,"1,952","1,590","2,393",92.49,81.26
+Japan,adopted more recovered,30,49.02,36.66,71.37,0.9805,0.9805
+Japan,adopted more recovered,50,19.62,16.14,25.87,-0.002198,-0.002198
+Japan,adopted more waned,30,46.28,34.54,67.5,0.9053,0.9053
+Japan,adopted more waned,50,30.24,23.55,42.4,0.5748,0.5748
+Japan,adopted unchanged,10,-12,-18.89,-8.211,-0.2391,-0.2391
+Japan,adopted unchanged,20,4.716,4.074,5.027,-0.0921,-0.0921
+Japan,adopted unchanged,30,49.75,37.19,72.46,0.9964,0.9964
+Japan,adopted unchanged,40,18.65,14.32,26.49,0.1539,0.1539
+Japan,adopted unchanged,50,22.21,17.96,29.86,0.1321,0.1321
+Japan,baseline unchanged,30,49.75,37.19,72.46,0.9964,0.9964
+Japan,baseline unchanged,50,22.21,17.96,29.86,0.1321,0.1321
+Japan,recovery 365 unchanged,30,49.53,37.02,72.15,0.9908,0.9908
+Japan,recovery 365 unchanged,50,22.93,18.43,31.03,0.1734,0.1734

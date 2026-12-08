@@ -61,15 +61,15 @@ python -m scripts.run_bpze1_policy_extension_20261107 \
 
 ## Pandemic recovery sensitivity
 
-The adopted 18 full-coordinate fits across nine settings are indexed by `validated_fit_map.json` under `outputs/core2026/04_covid/full_refit_20261105T070745Z/`. In the same directory `warm_starts.json` lists the matched starting fits used for each optimisation. To reproduce the policy comparison from the supplied full refits, run the first command. The second command illustrates re-estimation of England's recovery scenario from its recorded starting fit. A full refit uses up to 150 optimisation iterations.
+The adopted 18 full-coordinate fits across nine settings are indexed by `validated_fit_map.json` under `outputs/core2026/04_covid/full_refit_20261207/`. In the same directory `warm_starts.json` lists the matched starting fits used for each optimisation. To reproduce the policy comparison from the supplied full refits, run the first command. The second command illustrates re-estimation of England's recovery scenario from its recorded starting fit. A full refit uses up to 150 optimisation iterations.
 
 ```bash
-batch=outputs/core2026/04_covid/full_refit_20261105T070745Z
+batch=outputs/core2026/04_covid/full_refit_20261207
 python -m scripts.run_covid_policy_20261104 \
   --fit-map "$batch/validated_fit_map.json" --observation-modes reference_1 \
   --n-draws 1000 --output-dir results/recovery-policy
 python -m scripts.run_covid_refit_20261104 \
   --country England --scenario recovery_365 --scope full --iterations 150 --workers 2 \
-  --parent outputs/core2026/covid_refit_20261104/England/recovery_365 \
+  --parent outputs/core2026/01_primary/recalibrated_fits_20261207/England \
   --output-root results/recovery-refits
 ```

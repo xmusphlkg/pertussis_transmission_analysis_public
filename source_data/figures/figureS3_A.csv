@@ -1,9 +1,9 @@
 "country","horizon","route","profile_id","maternal_baseline","maternal_coverage","nasal_coverage","tdap_coverage","strategy_id","comparator","infant_yll_averted","yll_q025","yll_q975"
-"China",20,"coadmin","b050_a050_d03_point",0,0,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_Mkeep_A0.9","current_Mkeep_A0.9",1646.34883168035,655.713126555421,3091.85974218708
-"China",30,"coadmin","b050_a050_d03_point",0,0,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_Mkeep_A0.9","current_Mkeep_A0.9",1686.67298199787,671.814845457399,3167.4948331887
-"China",20,"coadmin","b050_a050_d03_point",0,0.5,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.5_A0.9","current_M0.5_A0.9",1132.01546835952,452.755886419215,2118.92020881942
-"China",30,"coadmin","b050_a050_d03_point",0,0.5,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.5_A0.9","current_M0.5_A0.9",1168.00263991396,467.145664907584,2186.5011428561
-"China",20,"coadmin","b050_a050_d03_point",0,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.7_A0.9","current_M0.7_A0.9",909.979870224281,361.651960421985,1761.80577659739
-"China",30,"coadmin","b050_a050_d03_point",0,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.7_A0.9","current_M0.7_A0.9",940.67398985867,373.797053868649,1821.23509541707
-"China",20,"coadmin","b050_a050_d03_point",0,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.9_A0.9","current_M0.9_A0.9",679.29423175248,253.946491312364,1400.05519669322
-"China",30,"coadmin","b050_a050_d03_point",0,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.9_A0.9","current_M0.9_A0.9",703.052238315219,262.830111974863,1449.08379338539
+"China",20,"coadmin","b050_a050_d03_point",0,0,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_Mkeep_A0.9","current_Mkeep_A0.9",9.70490545123021,7.06566869797835,12.9615190225542
+"China",30,"coadmin","b050_a050_d03_point",0,0,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_Mkeep_A0.9","current_Mkeep_A0.9",10.6043020820874,7.72197453239633,14.1650185700348
+"China",20,"coadmin","b050_a050_d03_point",0,0.5,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.5_A0.9","current_M0.5_A0.9",6.15167983405955,4.41174107650293,8.54617394928856
+"China",30,"coadmin","b050_a050_d03_point",0,0.5,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.5_A0.9","current_M0.5_A0.9",6.75024097404386,4.83973617756444,9.37971393644509
+"China",20,"coadmin","b050_a050_d03_point",0,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.7_A0.9","current_M0.7_A0.9",4.6972201027232,3.20948345752707,6.81450536953442
+"China",30,"coadmin","b050_a050_d03_point",0,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.7_A0.9","current_M0.7_A0.9",5.16425713877993,3.52763811302545,7.49373438631011
+"China",20,"coadmin","b050_a050_d03_point",0,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.9_A0.9","current_M0.9_A0.9",3.22607588466299,1.93710886961389,5.08135987269429
+"China",30,"coadmin","b050_a050_d03_point",0,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.9_A0.9","current_M0.9_A0.9",3.55438958940899,2.1332520297397,5.59973329946752

@@ -15,7 +15,7 @@ from src_python.pertussis.config import REPO_ROOT as ROOT
 from src_python.pertussis.grid import AgeGrid
 from src_python.pertussis.economics.age_scoped_hospital_cost import MissingAgeCostError, allocate_hospital_cost
 from src_python.pertussis.economics.evaluate import (
-    DEATH_RISK_SOURCE, HOSPITAL_DONOR, LOS_DONOR, bin_bounds, life_expectancy,
+    DEATH_RISK_SOURCE, HOSPITAL_DONOR, LOS_DONOR, bin_bounds, hospital_donor_for, life_expectancy,
     reference_infant_risks, sample_bin_values, sample_cost, sample_entry,
     severity_doc_iso3, yll_by_bin,
 )
@@ -29,9 +29,9 @@ from scripts.complete_core2026_unified_analysis import reference_risk_for
 from scripts.revise_clinical_inputs_20261103 import sample_noninfant_risk_endpoints, MISSING_NONINFANT
 
 BASE = ROOT/'outputs/core2026'
-COST = ROOT/'config/core2026/economics/costs_unified_provenance_20261102.yaml'
-SEV = ROOT/'config/core2026/economics/severity_revised_sensitivity_20261103.yaml'
-AU = BASE/'v2_australia_mortality_20261102/risk_draws.csv.gz'
+COST = ROOT/'config/core2026/economics/costs_public_procurement_20261207.yaml'
+SEV = ROOT/'config/core2026/economics/severity_local_primary_20261207.yaml'
+AU = BASE/'01_primary/local_mortality_risks_20261207/Australia/risk_draws.csv.gz'
 BURDENS = ('reported_uniform', 'reported_differentiated', 'symptomatic_uniform', 'symptomatic_differentiated')
 
 
@@ -74,7 +74,8 @@ def sample_kernel(country, severity, costs, life, grid, logits, n=1000, seed=202
     rng = np.random.default_rng(seed)
     own = severity['countries'][country].get('entries') or []
     ho = [e for e in own if e['quantity'] == 'hospitalisation_proportion']
-    hd = [e for e in severity['countries'][HOSPITAL_DONOR]['entries'] if e['quantity'] == 'hospitalisation_proportion']
+    donor_name = hospital_donor_for(country, severity)
+    hd = [e for e in severity['countries'][donor_name]['entries'] if e['quantity'] == 'hospitalisation_proportion']
     hosp, use, samples = sample_bin_values(ho, grid, rng, n, donor_entries=hd, return_entry_samples=True)
     hargs = (grid, AGE_GROUPS, logits, ho, hd, *samples, use, hosp)
     hospital = clinical_risk_endpoints(*hargs)

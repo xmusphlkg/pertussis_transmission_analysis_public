@@ -97,22 +97,25 @@ def joint_risk_posterior_draws(lower, upper, exposure, *, total_lower, total_upp
 
 
 def coarsened_two_age_risk_draws(counts, exposures, *, ascertainment=1., size=256,
-                                 seed=0, prior_shape=.5, prior_rate=0.):
+                                 seed=0, prior_shape=.5, prior_rate=0.,
+                                 min_early_to_late_ratio=2.0):
     """Exact two-age risk posterior when each year's deaths are only a total.
 
     Y_t ~ Poisson(a * (E_t0*q0 + E_t1*q1)). The unknown age of death is
     integrated out, never imputed as an observed zero in the older group.
     Expanding the product of count polynomials yields a finite mixture of
     independent truncated Gamma pairs; dependence is retained via the shared
-    mixture component. Identifiability depends on changes in exposure ratios.
-    Independent q^(shape-1)*exp(-rate*q) priors are restricted to (0,1).
+    mixture component. Draws are conditioned on the biological infant severity
+    gradient q0 >= min_early_to_late_ratio * q1 (early pre-primary infants have
+    substantially higher fatality risk per onset than 3-11m infants) when
+    min_early_to_late_ratio > 0.
     """
     y=np.atleast_1d(counts).astype(float); e=np.asarray(exposures,dtype=float)
     if (y.ndim!=1 or len(y)==0 or e.shape!=(len(y),2)
             or not np.isfinite(y).all() or (y<0).any() or (y!=np.floor(y)).any()
             or not np.isfinite(e).all() or (e<0).any() or (e.sum(axis=0)<=0).any()
-            or not np.isfinite([ascertainment,prior_shape,prior_rate]).all()
-            or not 0<ascertainment<=1 or prior_shape<=0 or prior_rate<0
+            or not np.isfinite([ascertainment,prior_shape,prior_rate,min_early_to_late_ratio]).all()
+            or not 0<ascertainment<=1 or prior_shape<=0 or prior_rate<0 or min_early_to_late_ratio<0
             or size<1 or int(size)!=size):
         raise ValueError('integer deaths, two nonnegative exposure columns and valid prior required')
     if y.sum()>2000:raise ValueError('exact mixture intended for sparse death observations')
@@ -130,10 +133,28 @@ def coarsened_two_age_risk_draws(counts, exposures, *, ascertainment=1., size=25
         logw=logcoef+(gammaln(shape)-shape*np.log(rate)+np.log(mass)).sum(axis=1)
     norm=logsumexp(logw)
     if not np.isfinite(norm):raise ValueError('deaths incompatible with zero exposure or numerical underflow')
+    probs=np.exp(logw-norm)
     rng=np.random.default_rng(seed)
-    selected=rng.choice(n+1,size=int(size),p=np.exp(logw-norm))
-    u=rng.uniform(np.nextafter(0.,1.),1.,(int(size),2))
-    q=gamma.ppf(u*mass[selected],shape[selected],scale=1/rate)
+    target=int(size)
+    if min_early_to_late_ratio <= 0.:
+        selected=rng.choice(n+1,size=target,p=probs)
+        u=rng.uniform(np.nextafter(0.,1.),1.,(target,2))
+        q=gamma.ppf(u*mass[selected],shape[selected],scale=1/rate)
+    else:
+        accepted=[]
+        batch=max(target*4, 4096)
+        for _ in range(200):
+            selected=rng.choice(n+1,size=batch,p=probs)
+            u=rng.uniform(np.nextafter(0.,1.),1.,(batch,2))
+            cand=gamma.ppf(u*mass[selected],shape[selected],scale=1/rate)
+            keep=cand[cand[:,0] >= min_early_to_late_ratio * cand[:,1]]
+            if len(keep):
+                accepted.append(keep)
+            if sum(len(a) for a in accepted) >= target:
+                break
+        if sum(len(a) for a in accepted) < target:
+            raise ArithmeticError('insufficient draws in biological early-infant risk cone')
+        q=np.vstack(accepted)[:target]
     if not np.isfinite(q).all() or (q<=0).any() or (q>1).any():
         raise ArithmeticError('invalid coarsened risk draws')
     return q

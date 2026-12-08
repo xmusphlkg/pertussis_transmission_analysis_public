@@ -71,8 +71,5 @@
     "pi_aP_waned": 0.1481555977145187,
     "nudge_years": 0.25
   },
-  "source_hashes": {
-    "scripts/project_japan_official_age_structural_sensitivity_20261102.py": "b40d72488625f682ad35925d2f5473633e474dfc2d86a2b390fe6f027232eb58"
-  },
   "scope": "posthoc nonvalidated structural sensitivity using official aggregate age training"
 }

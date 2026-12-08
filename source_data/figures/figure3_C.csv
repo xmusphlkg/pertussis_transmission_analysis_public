@@ -1,7 +1,7 @@
 "country","horizon","route","profile_id","maternal_baseline","maternal_coverage","nasal_coverage","tdap_coverage","strategy_id","comparator","infant_yll_averted","yll_q025","yll_q975"
-"Sweden",20,"standalone","b050_a050_d03_point",0.5,0.5,0.9,0.9,"bpze1_b050_a050_d03_point_standalone__current","current",13.8996839514708,9.31324426488881,23.8535521632467
-"Sweden",30,"standalone","b050_a050_d03_point",0.5,0.5,0.9,0.9,"bpze1_b050_a050_d03_point_standalone__current","current",8.18438815487317,5.49129222832402,14.0181089617739
-"Sweden",20,"standalone","b050_a050_d03_point",0.5,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_standalone__current_M0.7_Akeep","current_M0.7_Akeep",11.1860644645707,6.73588946609243,22.0298735333745
-"Sweden",30,"standalone","b050_a050_d03_point",0.5,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_standalone__current_M0.7_Akeep","current_M0.7_Akeep",6.63380637882344,4.00130345303957,13.0417602937502
-"Sweden",20,"standalone","b050_a050_d03_point",0.5,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_standalone__current_M0.9_Akeep","current_M0.9_Akeep",8.46261317159084,4.12377691511894,20.0475269560509
-"Sweden",30,"standalone","b050_a050_d03_point",0.5,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_standalone__current_M0.9_Akeep","current_M0.9_Akeep",5.06154542310341,2.4713412463558,11.9744225215922
+"Sweden",20,"standalone","b050_a050_d03_point",0.5,0.5,0.9,0.9,"bpze1_b050_a050_d03_point_standalone__current","current",5.02480167222822,1.12230319631713,12.3436038231881
+"Sweden",30,"standalone","b050_a050_d03_point",0.5,0.5,0.9,0.9,"bpze1_b050_a050_d03_point_standalone__current","current",5.57044354940601,1.24404401661104,13.6792272626264
+"Sweden",20,"standalone","b050_a050_d03_point",0.5,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_standalone__current_M0.7_Akeep","current_M0.7_Akeep",3.7556377113873,0.805473212657431,9.37473117943963
+"Sweden",30,"standalone","b050_a050_d03_point",0.5,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_standalone__current_M0.7_Akeep","current_M0.7_Akeep",4.33479481389439,0.9297377432423,10.821013899632
+"Sweden",20,"standalone","b050_a050_d03_point",0.5,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_standalone__current_M0.9_Akeep","current_M0.9_Akeep",2.53624747700641,0.505841274289656,6.84430589241913
+"Sweden",30,"standalone","b050_a050_d03_point",0.5,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_standalone__current_M0.9_Akeep","current_M0.9_Akeep",3.03466164722812,0.605410138247945,8.18663586119865

@@ -1,0 +1,15 @@
+{
+  "country": "New_Zealand",
+  "fit_directory": "outputs/core2026/04_covid/full_refit_20261207/New_Zealand/baseline",
+  "draw_id": 0,
+  "scenario_id": "baseline",
+  "reporting": {
+    "reporting_logit_<1": -1.4498258134347168,
+    "reporting_logit_1-4": -2.4419931050333865,
+    "reporting_logit_5-9": -3.744056184361249,
+    "reporting_logit_10-19": -3.9448759495381673,
+    "reporting_logit_20-59": -3.1360521504887857,
+    "reporting_logit_60+": -3.1207108874996914,
+    "breakthrough_reporting_ratio": 0.0874266631809361
+  }
+}

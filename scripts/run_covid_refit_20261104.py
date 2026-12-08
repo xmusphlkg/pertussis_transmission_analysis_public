@@ -9,8 +9,12 @@ from __future__ import annotations
 import argparse
 from dataclasses import asdict, replace
 import json
+import os
 from pathlib import Path
 import time
+
+for _k in ("NUMBA_NUM_THREADS", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    os.environ.setdefault(_k, "1")
 
 import numpy as np
 import pandas as pd
@@ -113,7 +117,8 @@ def fit_one(country, scenario_id, *, iterations=150, workers=2, scope='restricte
     replay = float(baseline_objective)
     del baseline_problem
     run = dict(spec)
-    run.update(settings=asdict(problem.settings), parent_fit=str(parent), covid_scenario=scenario_id,
+    rel_parent = str(parent.resolve().relative_to(ROOT.resolve())) if parent.resolve().is_relative_to(ROOT.resolve()) else str(parent)
+    run.update(settings=asdict(problem.settings), parent_fit=rel_parent, covid_scenario=scenario_id,
                reestimation_scope=scope, estimated_coordinate_names=[problem.space.names[i] for i in active],
                fixed_coordinate_names=[n for i,n in enumerate(problem.space.names) if i not in active],
                parent_baseline_replay_objective=replay, initial_scenario_objective=float(initial),
@@ -156,6 +161,26 @@ def fit_one(country, scenario_id, *, iterations=150, workers=2, scope='restricte
             gradient.step=step;f,g=gradient.value_and_grad(z)
             projected=np.where((np.isclose(z,lower)&(g>0))|(np.isclose(z,upper)&(g<0)),0,g)
             checks.append({'step':step,'objective':float(f),'max_active_projected_gradient':float(np.max(np.abs(projected[active])))})
+        if not all(c['max_active_projected_gradient']<.05 for c in checks):
+            # Re-anchor curvature preconditioning and polish fine stationarity
+            z0 = best[1].copy()
+            initial = best[0]
+            gradient.step = .00005
+            points = []
+            for i in active:
+                for sign in (1,-1):
+                    zp = z0.copy();zp[i] = np.clip(zp[i] + sign*h, lower[i], upper[i]);points.append(zp)
+            values = gradient.evaluate_many(points)
+            curvature = np.array([(values[2*k]-2*initial+values[2*k+1])/h**2 for k in range(len(active))])
+            scales = np.clip(1/np.sqrt(np.where(np.isfinite(curvature)&(curvature>0),curvature,1)), .001,2.)
+            result = minimize(fun,np.zeros(len(active)),jac=True,method='L-BFGS-B',
+                              bounds=list(zip((lower[active]-z0[active])/scales,(upper[active]-z0[active])/scales)),
+                              callback=callback,options={'maxiter':iterations,'maxcor':20,'gtol':1e-6,'ftol':1e-12})
+            z=best[1];checks=[]
+            for step in (.00005,.00001):
+                gradient.step=step;f,g=gradient.value_and_grad(z)
+                projected=np.where((np.isclose(z,lower)&(g>0))|(np.isclose(z,upper)&(g<0)),0,g)
+                checks.append({'step':step,'objective':float(f),'max_active_projected_gradient':float(np.max(np.abs(projected[active])))})
         objective,total,age,components=problem.evaluate(z)
         converged=all(c['max_active_projected_gradient']<.05 for c in checks)
         np.save(output/'start_0_coordinates.npy',z)

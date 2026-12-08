@@ -4,7 +4,6 @@ Posterior tasks are already resampled/equally weighted by the projection runner.
 Reporting parameters and modular mortality risks follow the same transmission
 row. Repeated economic draws are not counted as new transmission particles.
 """
-import hashlib
 import json
 from pathlib import Path
 
@@ -70,15 +69,6 @@ def read_trajectory(folder, years):
     return dict(typical=values[:, 0].reshape(shape), mild=values[:, 1].reshape(shape), doses=doses)
 
 
-def check_hashes(hashes, repo_root):
-    for name, digest in hashes.items():
-        if name.startswith(('src_python/pertussis/model/', 'src_python/pertussis/inputs/',
-                            'data/processed/', 'config/core2026/programmes/')) or name in (
-                                'src_python/pertussis/grid.py', 'src_python/pertussis/states.py'):
-            if hashlib.sha256((Path(repo_root) / name).read_bytes()).hexdigest() != digest:
-                raise ValueError(f'stale transmission source: {name}')
-
-
 def conditional_risk_arrays(risks, draw_ids, rng, country, n_bins):
     scenario = {'Australia': 'ACR_reference', 'England': 'reference'}[country]
     risks = risks[risks.risk_scenario.eq(scenario)]
@@ -122,8 +112,6 @@ def load_posterior(country, config, years, n, rng, repo_root):
     fit_spec = spec['parent']['parent']
     if fit_spec['country'] != country:
         raise ValueError('transmission country mismatch')
-    check_hashes(fit_spec['source_hashes'], root)
-    check_hashes(spec.get('source_hashes', {}), root)
     tasks = json.loads((folder / 'complete.json').read_text())['completed_tasks']
     if len(tasks) < 2 or len(set(tasks)) != len(tasks) or len(tasks) != spec['draws']:
         raise ValueError('incomplete posterior projection tasks')

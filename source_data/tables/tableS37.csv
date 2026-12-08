@@ -1,11 +1,10 @@
 Setting,Intervals,Fit years,"Fit WAPE, %",Later year,"Later WAPE, %",Predicted/observed,"Peak delay, days",Peak year,Peak at edge,Total bias
-Australia,Monthly,2016–2025,26.32,Not available,—,—,—,Not available,—,Not available
-England,Annual / quarterly,2016–2025,34.22,Not available,—,—,—,Not available,—,Not available
-Sweden,Monthly,2016–2024,34.81,2025,317.6,4.176,0,2025,Yes,Overprediction
-Japan,Weekly,2018–2023,26.62,2024,114.2,2.142,63,2024,Yes,Overprediction
-New Zealand,Monthly,2016–2024,27.73,2025,172.3,2.723,59,2025,Yes,Overprediction
-China,Monthly,2016–2024,111.4,2025,29.81,0.7574,120,2025,Yes,Underprediction
-Brazil,Monthly,2010–2024,86.54,2025,23.8,1.019,0,2025,Yes,Overprediction
-Thailand,Monthly,2016–2023,72.15,2024,77.62,0.7991,213,2024,Yes,Underprediction
-United States,Annual,2016–2024,11.23,2025,98.77,1.988,0,2025,Yes,Overprediction
-Japan (separate rapid-report extension),Weekly,2018–2023,26.62,2025,82,0.2091,-168,2025,No,Underprediction
+Australia,Monthly,2016–2024,20.67,2025,135.4,2.354,0,2025,Yes,Overprediction
+England,Annual / quarterly,2016–2024,30.52,2025,"1,451.5",15.515,90.5,2025,Yes,Overprediction
+Sweden,Monthly,2016–2024,35.93,2025,185.2,2.852,0,2025,Yes,Overprediction
+Japan,Weekly,2018–2024,27.24,2025,79.26,0.2100,70,2025,No,Underprediction
+New Zealand,Monthly,2016–2024,33.65,2025,150.7,2.507,59,2025,Yes,Overprediction
+China,Monthly,2016–2024,81.90,2025,44.26,0.7717,150.5,2025,Yes,Underprediction
+Brazil,Monthly,2010–2024,71.35,2025,"1,337.8",14.378,334,2025,Yes,Overprediction
+Thailand,Monthly,2016–2023,225.8,2024,416.3,4.148,274,2024,Yes,Overprediction
+United States,Annual,2016–2024,11.33,2025,86.03,1.860,0,2025,Yes,Overprediction

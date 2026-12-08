@@ -1,0 +1,46 @@
+{
+  "country": "New_Zealand",
+  "model_version": "overlapping_tdap_v2_39",
+  "fit_directory": "outputs/core2026/01_primary/recalibrated_fits_20261207/New_Zealand",
+  "fit_stationary": true,
+  "scope": "fitted_point",
+  "inference": "mortality risk conditional on one stationary local transmission point",
+  "trajectory": {
+    "draw_id": 0,
+    "structure_id": "erlang2",
+    "maternal_variant": "erlang4_120d_sigma1",
+    "start_year": 2027
+  },
+  "risk_draws": 4096,
+  "sources": [
+    "data/processed/health_outcomes_20261026/new_zealand_national_infant_deaths.csv"
+  ],
+  "risk_age_groups_months": [
+    [
+      0,
+      3
+    ],
+    [
+      3,
+      12
+    ]
+  ],
+  "train_years": [
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "holdout_years": [
+    2024,
+    2025
+  ],
+  "unknown_age_model": "two_age_exact_poisson_mixture_early_severity_cone_2x"
+}

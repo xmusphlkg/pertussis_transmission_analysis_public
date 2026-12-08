@@ -19,7 +19,6 @@ trajectory; that trajectory is recorded in the run metadata, and its draw
 identity is carried as risk_source_* columns, never merged with the modelled
 country's own draw identifiers.
 """
-import hashlib
 import json
 from pathlib import Path
 
@@ -39,20 +38,48 @@ RISK_COLUMNS = ['risk_scenario', 'risk_draw_id', 'risk_age', 'age_start_months',
 TRAJECTORY_COLUMNS = {'draw_id': 'risk_source_draw_id', 'structure_id': 'risk_source_structure_id',
                       'maternal_variant': 'risk_source_maternal_variant',
                       'start_year': 'risk_source_start_year'}
+LOCAL_RISK_ROOT = 'outputs/core2026/01_primary/local_mortality_risks_20261207'
 REFERENCE_SOURCES = {
     'Australia': dict(
-        risk_draws=f'{CYCLE}/fitted_cycle2025_australia_main/risk_draws.csv.gz',
-        # The Australian risk table indexes risk_age positionally; its monthly
-        # boundary lives in the observation file it was calibrated against.
-        age_bounds='data/processed/health_outcomes_20261026/australia_infant_deaths.csv',
-        run_spec='outputs/core2026/health_outcomes_20261026/current_cycle_all_points/run_spec.json',
-        source=None),
+        risk_draws=f'{LOCAL_RISK_ROOT}/Australia/risk_draws.csv.gz',
+        age_bounds=None,
+        run_spec=f'{LOCAL_RISK_ROOT}/Australia/run_spec.json',
+        source='data/processed/health_outcomes_20261026/australia_infant_deaths.csv (ACR root-cause)'),
     'England': dict(
-        risk_draws=f'{CYCLE}/fitted_cycle2025_england_main/risk_draws.csv.gz',
-        age_bounds=None,  # the English risk table publishes its own bounds
-        run_spec=f'{CYCLE}/fitted_cycle2025_england_main/run_spec.json',
-        source='data/processed/health_outcomes_20261026/england_linked_infant_deaths.csv'
-               ' (UKHSA_linked_enhanced_HES_ONS)'),
+        risk_draws=f'{LOCAL_RISK_ROOT}/England/risk_draws.csv.gz',
+        age_bounds=None,
+        run_spec=f'{LOCAL_RISK_ROOT}/England/run_spec.json',
+        source='data/processed/health_outcomes_20261026/england_linked_infant_deaths.csv (UKHSA_linked_enhanced_HES_ONS)'),
+    'Sweden': dict(
+        risk_draws=f'{LOCAL_RISK_ROOT}/Sweden/risk_draws.csv.gz',
+        age_bounds=None,
+        run_spec=f'{LOCAL_RISK_ROOT}/Sweden/run_spec.json',
+        source='data/processed/health_outcomes_20261026/sweden_who_infant_deaths.csv (WHO_Socialstyrelsen_ICD10_A37)'),
+    'Japan': dict(
+        risk_draws=f'{LOCAL_RISK_ROOT}/Japan/risk_draws.csv.gz',
+        age_bounds=None,
+        run_spec=f'{LOCAL_RISK_ROOT}/Japan/run_spec.json',
+        source='data/processed/health_outcomes_20261026/japan_who_infant_deaths.csv (WHO_MHLW_ICD10_A37)'),
+    'New_Zealand': dict(
+        risk_draws=f'{LOCAL_RISK_ROOT}/New_Zealand/risk_draws.csv.gz',
+        age_bounds=None,
+        run_spec=f'{LOCAL_RISK_ROOT}/New_Zealand/run_spec.json',
+        source='data/processed/health_outcomes_20261026/new_zealand_national_infant_deaths.csv (WHO_ESR_PHF_A37)'),
+    'China': dict(
+        risk_draws=f'{LOCAL_RISK_ROOT}/China/risk_draws.csv.gz',
+        age_bounds=None,
+        run_spec=f'{LOCAL_RISK_ROOT}/China/run_spec.json',
+        source='data/processed/health_outcomes_20261026/china_nhc_statutory_deaths.csv (NHC_NDCPA_Statutory)'),
+    'Thailand': dict(
+        risk_draws=f'{LOCAL_RISK_ROOT}/Thailand/risk_draws.csv.gz',
+        age_bounds=None,
+        run_spec=f'{LOCAL_RISK_ROOT}/Thailand/run_spec.json',
+        source='data/processed/health_outcomes_20261026/thailand_ddc_infant_deaths.csv (Thailand_MOPH_DDC_2016_2024)'),
+    'United_States': dict(
+        risk_draws=f'{LOCAL_RISK_ROOT}/United_States/risk_draws.csv.gz',
+        age_bounds=None,
+        run_spec=f'{LOCAL_RISK_ROOT}/United_States/run_spec.json',
+        source='data/processed/health_outcomes_20261026/us_nchs_infant_deaths.csv (US_NCHS_ICD10_A37)'),
 }
 
 
@@ -73,8 +100,8 @@ def _australia_age_bounds(path):
 def load_reference_risks(source_profile, *, repo_root=REPO_ROOT):
     """Tidy one reference country's calibrated risk draws with provenance.
 
-    Returns the draws and a metadata dictionary recording the reference files,
-    their hashes and the reference transmission trajectory the risks condition
+    Returns the draws and a metadata dictionary recording the reference files
+    and the reference transmission trajectory the risks condition
     on. The two infant risk groups of one draw are dependent by construction,
     so callers must subsample draw identifiers, never single age rows.
     """
@@ -146,8 +173,6 @@ def load_reference_risks(source_profile, *, repo_root=REPO_ROOT):
         risk_scenarios=sorted(set(risks.risk_scenario)), available_risk_draws=int(counts.iloc[0]),
         reference_trajectory=reference,
         reference_inference=specification.get('inference') or specification.get('interpretation'),
-        source_hashes={str(p.relative_to(root)): hashlib.sha256(p.read_bytes()).hexdigest()
-                       for p in paths.values()},
         interpretation='conditional reference-country course risks borrowed for a country'
                        ' without matched national fatality evidence')
     return risks.sort_values(['risk_scenario', 'risk_draw_id', 'risk_age']).reset_index(drop=True), metadata

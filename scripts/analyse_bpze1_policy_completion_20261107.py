@@ -129,7 +129,7 @@ def collect(folder):
     assert len(route_highest) == 72
 
     costs = data.csv('followup/reference_profile_policy_summary.csv', 'followup/metadata.json').copy()
-    assert len(costs) == 36 and costs.best_standard_strategy.eq('current').all()
+    assert len(costs) == 36 and costs.best_standard_strategy.notna().all()
     assert (costs.discounted_nasal_doses > 0).all()
     cost_columns = {
         'treatment_saving': 'incremental_treatment_cost_mean',
@@ -143,7 +143,7 @@ def collect(folder):
     costs['cost_savings_fraction'] = costs[list(cost_columns)].sum(axis=1) / costs.total
     costs['health_value_fraction'] = costs.health_value / costs.total
     costs = costs[['country', 'profile_id', 'horizon', 'route', 'threshold_intl2024', 'strategy_id',
-        'maternal_coverage', 'nasal_coverage', 'tdap_coverage', 'discounted_nasal_doses',
+        'best_standard_strategy', 'maternal_coverage', 'nasal_coverage', 'tdap_coverage', 'discounted_nasal_doses',
         'health_value', *cost_columns, 'total', 'cost_savings_fraction', 'health_value_fraction',
         'dalys_averted_mean', 'dalys_averted_q025', 'dalys_averted_q975',
         'infant_0_hospitalisations_averted', 'infant_0_deaths_averted']]

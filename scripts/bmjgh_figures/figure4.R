@@ -15,7 +15,7 @@ input_files <- c(file.path(round2, c("price_boundaries.csv", "health_components.
 caps <- subset(read.csv(input_files[1]), burden == "reported_uniform")
 catalog <- subset(read.csv(input_files[3]), profile_id == "b050_a050_d03_point")
 key <- c("country", "strategy_id", "route")
-stopifnot(!anyDuplicated(catalog[key]), all(caps$comparator == "current"))
+stopifnot(!anyDuplicated(catalog[key]), all(nzchar(caps$comparator)))
 caps <- merge(caps, catalog[c(key, "profile_id", "maternal_coverage", "nasal_coverage", "tdap_coverage")],
               by = key, sort = FALSE)
 baseline <- unique(subset(catalog, route == "standalone", c(country, tdap_coverage)))
@@ -62,8 +62,8 @@ forest <- function(d, title, breaks) {
                        expand = expansion(mult = .06)) +
     sites() + labs(x = money, y = NULL, title = title)
 }
-a <- forest(da, "A: Standalone delivery", c(0, 2, 4, 6, 8, 10))
-b <- forest(db, "B: Coadministration", c(-150, -100, -50, 0)) +
+a <- forest(da, "A: Standalone delivery", scales::breaks_pretty(5))
+b <- forest(db, "B: Coadministration", scales::breaks_pretty(4)) +
   theme(axis.text.y = element_blank())
 
 dc <- subset(caps, route == "standalone" & horizon == 20 & mortality_scope == "infant_only")
@@ -80,7 +80,8 @@ pack_records <- function(x) {
     used <- lanes[neighbours[abs(x[neighbours] - x[i]) < .050]]
     lanes[i] <- setdiff(seq_along(x), used)[1]
   }
-  (lanes - mean(range(lanes))) * .15
+  step <- if (diff(range(lanes)) > 0) min(.15, .72 / diff(range(lanes))) else .15
+  (lanes - mean(range(lanes))) * step
 }
 dc$y <- as.integer(dc$setting) + ave(dc$price_ceiling, dc$country, FUN = pack_records)
 counts <- dc$n_records[match(rev(country_levels), dc$setting)]
@@ -89,7 +90,7 @@ cplot <- ggplot(dc, aes(price_ceiling, y)) +
   geom_point(aes(fill = record), shape = 21, colour = "#354B5B", stroke = .16, size = .8) +
   scale_fill_manual(NULL, values = c("Highest valuation" = horizon_colours[["20"]],
                                      "Other valuation" = "white")) +
-  scale_x_log10(breaks = c(.005, .05, .5, 4), labels = c("0.005", "0.05", "0.5", "4")) +
+  scale_x_log10(breaks = c(.02, .05, .2, .5, 2), labels = c("0.02", "0.05", "0.2", "0.5", "2")) +
   sites(paste0(rev(country_levels), " (", counts, ")")) +
   guides(fill = guide_legend(override.aes = list(size = 1.4))) +
   theme(legend.location = "plot", axis.text.y = element_blank()) +
@@ -102,6 +103,17 @@ cost_fields <- c("hospital_episode_savings", "outpatient_savings", "standard_pro
 join <- c("country", "horizon", "strategy_id")
 totals <- merge(subset(da, horizon == 20), health, by = join)
 totals <- merge(totals, cost[c(join, "discounted_nasal_receipts", cost_fields)], by = join)
+comp_health <- health
+names(comp_health) <- c("country", "horizon", "comparator", "comp_infant_yll", "comp_yld", "comp_dalys")
+comp_cost <- cost[c(join, cost_fields)]
+names(comp_cost) <- c("country", "horizon", "comparator", paste0("comp_", cost_fields))
+totals <- merge(totals, comp_health, by = c("country", "horizon", "comparator"))
+totals <- merge(totals, comp_cost, by = c("country", "horizon", "comparator"))
+totals <- totals[order(match(totals$country, settings)), ]
+totals$infant_yll <- totals$infant_yll - totals$comp_infant_yll
+totals$yld <- totals$yld - totals$comp_yld
+totals$dalys <- totals$dalys - totals$comp_dalys
+for (cf in cost_fields) totals[[cf]] <- totals[[cf]] - totals[[paste0("comp_", cf)]]
 stopifnot(nrow(totals) == 9L, setequal(totals$country, settings),
           all(totals$discounted_nasal_receipts > 0),
           max(abs(totals$infant_yll + totals$yld - totals$dalys)) < 1e-8)
@@ -127,15 +139,14 @@ d <- ggplot(dd, aes(value, row)) + zero_x +
         legend.spacing.y = grid::unit(.2, "mm")) +
   labs(title = "D: Ceiling components", x = "Standalone contribution (2024 Int$/dose)", y = NULL)
 
-de <- subset(top, route == "standalone" & ((country == "Thailand" & horizon == 20) |
-                                           (country == "Brazil" & horizon == 30)))
+de <- subset(top, route == "standalone" & country == "Brazil" & horizon %in% c(20, 30))
 pair_keys <- c("country", "horizon", "threshold_id", "threshold", "strategy_id", "comparator")
 stopifnot(nrow(de) == 4L, nrow(unique(de[pair_keys])) == 2L)
 de$scope <- factor(de$mortality_scope, levels = c("infant_only", "included"), labels = c("Infant", "All ages"))
 de$condition <- factor(paste(de$country, de$horizon, "years"),
-                       levels = c("Thailand 20 years", "Brazil 30 years"),
-                       labels = c("Thailand, 20 years", "Brazil, 30 years"))
-e <- ggplot(de, aes(scope, price_ceiling, group = country)) + zero_y +
+                       levels = c("Brazil 20 years", "Brazil 30 years"),
+                       labels = c("Brazil, 20 years", "Brazil, 30 years"))
+e <- ggplot(de, aes(scope, price_ceiling, group = condition)) + zero_y +
   geom_line(linewidth = .4, colour = "#80909A") +
   geom_errorbar(aes(ymin = price_ceiling_q025, ymax = price_ceiling_q975, colour = period),
                 width = .14, linewidth = .42) +
@@ -157,7 +168,7 @@ stopifnot(nrow(local) == 1L, local$threshold == primary$threshold,
           local$best_standard_strategies == primary$comparator,
           abs(local$ceiling_vs_same_coverage_standard - local$ceiling_vs_best_standard) < 1e-9)
 df <- primary[rep(1, 2), ]
-df$assumption <- factor(c("Primary risks", "Local ratios"), levels = c("Primary risks", "Local ratios"))
+df$assumption <- factor(c("Local ratios", "Brazil donor"), levels = c("Local ratios", "Brazil donor"))
 df[2, c("price_ceiling", "price_ceiling_q025", "price_ceiling_q975")] <-
   local[c("ceiling_vs_best_standard", "same_coverage_ceiling_q025", "same_coverage_ceiling_q975")]
 f <- ggplot(df, aes(assumption, price_ceiling, group = 1)) + zero_y +
@@ -167,7 +178,7 @@ f <- ggplot(df, aes(assumption, price_ceiling, group = 1)) + zero_y +
   geom_point(size = 2.0, shape = horizon_shapes[["20"]], colour = horizon_colours[["20"]]) +
   geom_text(aes(label = sprintf("%.2f", price_ceiling)), nudge_x = .08, hjust = 0, size = 2.85) +
   scale_x_discrete(expand = expansion(add = .55)) +
-  scale_y_continuous(breaks = c(0, 1, 2), expand = expansion(mult = c(.06, .08))) +
+  scale_y_continuous(breaks = scales::breaks_pretty(3), expand = expansion(mult = c(.06, .10))) +
   theme(panel.grid.major.x = element_blank()) +
   labs(title = "F: Australian admission risks", x = "Admission assumptions", y = "Ceiling\n(2024 Int$/dose)")
 
@@ -184,9 +195,9 @@ caption <- c("**Figure 4. Delivered-cost ceilings and their determinants.**", ""
     "Ceilings are in 2024 international dollars per administered intranasal dose. A–D use the highest mean ceiling within each route, setting, horizon and valuation, relative to the standard programme with the highest expected net health benefit (table S28). A negative ceiling indicates lower expected net monetary benefit than the comparator at zero intranasal procurement and administration cost. All panels use the three-year reference profile and reported acute morbidity at all ages.",
     "**A, B** show standalone and coadministered ceilings at each setting’s highest sourced valuation with infant mortality included. Selected coadministration introduces adolescent Tdap in England, Japan, China, Brazil and Thailand and retains baseline Tdap coverage elsewhere. Horizontal axes have different ranges.",
     "**C** shows the 54 published valuation records for 20-year standalone delivery, with counts by setting. Filled points mark all records tied for the highest valuation. Records have equal visual weight.",
-    "**D** breaks down the 20-year standalone ceilings in A into the health value of infant years of life lost and all-age acute disability averted, and savings on hospital, outpatient and other programme costs. Signed contributions are divided by discounted intranasal doses. Diamonds give their algebraic sum. Thailand’s outpatient contribution is −0.000041 Int$/dose.",
-    "**E** compares standalone ceilings at the highest valuation under infant-only and all-age mortality. Selecting the strategy and standard comparator separately under each mortality scope yielded the same pair within each setting. Vertical scales differ by setting.",
-    "**F** shows Australia’s 20-year standalone ceiling at its highest valuation, holding strategy and comparator fixed while replacing primary hospitalisation risks with local age-specific admission-to-notification ratios. Points in A, B, E and F show mean ceilings. Intervals span the central 95% of 1,000 paired clinical-risk and cost draws conditional on the fitted transmission parameters and reference vaccine profile."
+    "**D** breaks down the 20-year standalone ceilings in A into the health value of infant years of life lost and all-age acute disability averted, and savings on hospital, outpatient and other programme costs. Signed contributions are divided by discounted intranasal doses. Diamonds give their algebraic sum.",
+    "**E** compares standalone ceilings at the highest valuation in Brazil over 20 and 30 years under infant-only and all-age mortality. Selecting the strategy and standard comparator separately under each mortality scope yielded the same pair within each horizon. Vertical scales differ by horizon.",
+    "**F** shows Australia’s 20-year standalone ceiling at its highest valuation, holding strategy and comparator fixed while comparing primary local age-specific admission-to-notification ratios with the Brazilian hospitalisation-donor profile. Points in A, B, E and F show mean ceilings. Intervals span the central 95% of 1,000 paired clinical-risk and cost draws conditional on the fitted transmission parameters and reference vaccine profile."
   )
 )
 save_figure(4, figure, panels, list(A = da, B = db, C = dc, D = dd, E = de, F = df),

@@ -1,7 +1,7 @@
 "country","horizon","route","profile_id","maternal_baseline","maternal_coverage","nasal_coverage","tdap_coverage","strategy_id","comparator","infant_yll_averted","yll_q025","yll_q975"
-"United_States",20,"coadmin","b050_a050_d03_point",0.55,0.55,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current","current",820.553051110706,583.583568609472,1285.17093569679
-"United_States",30,"coadmin","b050_a050_d03_point",0.55,0.55,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current","current",666.493892074611,473.678000321804,1046.36509377474
-"United_States",20,"coadmin","b050_a050_d03_point",0.55,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.7_Akeep","current_M0.7_Akeep",679.409645248183,452.99856237245,1189.60242155883
-"United_States",30,"coadmin","b050_a050_d03_point",0.55,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.7_Akeep","current_M0.7_Akeep",551.117794509203,367.025328079452,966.769725561483
-"United_States",20,"coadmin","b050_a050_d03_point",0.55,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.9_Akeep","current_M0.9_Akeep",490.731804684108,274.776529004484,1049.13288056347
-"United_States",30,"coadmin","b050_a050_d03_point",0.55,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.9_Akeep","current_M0.9_Akeep",397.31916496686,222.011025830655,850.983847333546
+"United_States",20,"coadmin","b050_a050_d03_point",0.55,0.55,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current","current",477.659077957205,333.347075605162,645.649972497726
+"United_States",30,"coadmin","b050_a050_d03_point",0.55,0.55,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current","current",404.686412249815,282.318451566027,546.764808588958
+"United_States",20,"coadmin","b050_a050_d03_point",0.55,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.7_Akeep","current_M0.7_Akeep",375.843703819736,261.129394410058,511.482114543987
+"United_States",30,"coadmin","b050_a050_d03_point",0.55,0.7,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.7_Akeep","current_M0.7_Akeep",321.636606136482,223.393002968199,438.141637447274
+"United_States",20,"coadmin","b050_a050_d03_point",0.55,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.9_Akeep","current_M0.9_Akeep",248.249242937145,167.944185024865,344.937419788031
+"United_States",30,"coadmin","b050_a050_d03_point",0.55,0.9,0.9,0.9,"bpze1_b050_a050_d03_point_coadmin__current_M0.9_Akeep","current_M0.9_Akeep",215.797599963228,146.000183928315,299.583278772354

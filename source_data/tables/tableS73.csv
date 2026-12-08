@@ -1,19 +1,19 @@
 Setting,Horizon (years),Valuation records,Records with a positive-price nasal interval,Route within nasal interval,Range of joint cost boundaries (Int$/dose)
-Australia,20,4,4,With Tdap,1.636 to 2.170
-Australia,30,4,4,Standalone,5.620 to 7.365
-England,20,4,4,Standalone,0.858 to 2.158
-England,30,4,4,Standalone,0.382 to 1.035
-Sweden,20,4,4,Standalone,0.959 to 2.464
-Sweden,30,4,4,Standalone,0.451 to 1.147
-Japan,20,4,4,Standalone,1.008 to 3.957
-Japan,30,4,4,Standalone,0.368 to 1.250
-New Zealand,20,4,4,Standalone,0.583 to 0.991
-New Zealand,30,4,4,Standalone,0.770 to 1.298
-United States,20,2,2,Standalone,2.776 to 3.741
-United States,30,2,2,Standalone,1.716 to 2.307
-China,20,16,16,Standalone,0.159 to 0.341
-China,30,16,16,Standalone,0.131 to 0.282
-Brazil,20,10,10,Standalone,0.202 to 0.672
-Brazil,30,10,10,Standalone,0.0012 to 0.0048
-Thailand,20,6,0,Standard,−0.0080 to −0.0045
-Thailand,30,6,6,Standalone,0.0501 to 0.0724
+Australia,20,4,4,Standalone,0.614 to 1.400
+Australia,30,4,4,Standalone,0.779 to 1.666
+England,20,4,4,Standalone,0.637 to 1.738
+England,30,4,4,Standalone,0.597 to 1.661
+Sweden,20,4,4,Standalone,0.445 to 1.083
+Sweden,30,4,4,Standalone,0.374 to 0.920
+Japan,20,4,4,Standalone,0.231 to 0.360
+Japan,30,4,4,Standalone,0.795 to 1.161
+New Zealand,20,4,4,Standalone,0.984 to 2.228
+New Zealand,30,4,4,Standalone,2.023 to 4.186
+United States,20,2,2,Standalone,2.104 to 2.706
+United States,30,2,2,Standalone,1.307 to 1.696
+China,20,16,16,Standalone,0.0198 to 0.0243
+China,30,16,16,Standalone,0.0183 to 0.0223
+Brazil,20,10,10,Standalone,0.248 to 0.827
+Brazil,30,10,8,Standalone,−0.0019 to 0.0109
+Thailand,20,6,6,Standalone,0.363 to 0.505
+Thailand,30,6,6,Standalone,0.0668 to 0.0948

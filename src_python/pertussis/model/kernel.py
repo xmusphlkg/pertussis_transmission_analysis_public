@@ -87,6 +87,9 @@ _MAT = np.array(MATERNAL_STAGES, dtype=np.int64)
 _JOINT = np.array(JOINT_PROTECTION, dtype=np.int64)
 _PRIMARY = np.array(PRIMARY_PROTECTION, dtype=np.int64)
 _TDAP = np.array(TDAP_PROTECTION, dtype=np.int64)
+_MAT_ADULT_BINS = np.array((43, 44, 45, 46), dtype=np.int64)
+_MAT_ADULT_WEIGHTS = np.array((0.20, 0.35, 0.30, 0.15), dtype=np.float64)
+_MAT_EFFECTIVE_SHARE = 0.9
 _TWO_PI = 2.0 * np.pi
 _DAYS_PER_YEAR = 365.25
 
@@ -104,7 +107,7 @@ def dose_eligible(y, b, kind):
             total += y[b, _MAT[stage, kind]]
         return total
     if kind == CHILD_BOOSTER or kind == TDAP_BOOSTER:
-        total = 0.0
+        total = y[b, S0] if kind == TDAP_BOOSTER else 0.0
         for s in (D1, D2, PW1, PW2, PA1, PA2, T1, T2, SW, SA, R, W):
             total += y[b, s]
         for state in range(TW1, NC):
@@ -188,6 +191,7 @@ def apply_dose(y, b, kind, h, product):
         _move(y, b, SW, TW1, h)
         _move(y, b, D2, p1, h)
         _move(y, b, D1, D2, h)
+        _move(y, b, S0, T1, h)
         _move(y, b, W, R, h)
     elif kind == LATE_PRIMARY:
         # A complete primary series given after infancy, applied as one
@@ -280,6 +284,50 @@ def force_of_infection(
     iota = P[P_IOTA] * imp_mult[d]
     for b in range(nb):
         lam[b] = lamg[group[b]] * contact_mult[b] + iota
+
+
+@njit(cache=True)
+def _apply_tdap_rate_to_bin(y, dy, b, rate, product):
+    """Continuous-time equivalent of TDAP_BOOSTER at per-day hazard ``rate``."""
+    if rate <= 0.0:
+        return
+    p1 = PW1 if product == PRODUCT_WP else PA1
+    for row in range(2):
+        x = rate * y[b, _JOINT[row, 1]]
+        dy[b, _JOINT[row, 1]] -= x
+        dy[b, _JOINT[row, 0]] += x
+        x = rate * y[b, _JOINT[row, 3]]
+        dy[b, _JOINT[row, 3]] -= x
+        dy[b, _JOINT[row, 2]] += x
+    x = rate * y[b, T2]; dy[b, T2] -= x; dy[b, T1] += x
+    x = rate * y[b, TW2]; dy[b, TW2] -= x; dy[b, TW1] += x
+    x = rate * y[b, PA1]; dy[b, PA1] -= x; dy[b, _JOINT[0, 0]] += x
+    x = rate * y[b, PA2]; dy[b, PA2] -= x; dy[b, _JOINT[0, 2]] += x
+    x = rate * y[b, PW1]; dy[b, PW1] -= x; dy[b, _JOINT[1, 0]] += x
+    x = rate * y[b, PW2]; dy[b, PW2] -= x; dy[b, _JOINT[1, 2]] += x
+    x = rate * y[b, SA]; dy[b, SA] -= x; dy[b, T1] += x
+    x = rate * y[b, SW]; dy[b, SW] -= x; dy[b, TW1] += x
+    x = rate * y[b, D2]; dy[b, D2] -= x; dy[b, p1] += x
+    x = rate * y[b, D1]; dy[b, D1] -= x; dy[b, D2] += x
+    x = rate * y[b, S0]; dy[b, S0] -= x; dy[b, T1] += x
+    x = rate * y[b, W]; dy[b, W] -= x; dy[b, R] += x
+
+
+@njit(cache=True)
+def maternal_adult_rates(total_y, births_day, mat_eff_day):
+    """Per-day maternal Tdap immunization hazards across childbearing adult bins 20-39y."""
+    rates = np.zeros(4)
+    if births_day <= 0.0 or mat_eff_day <= 0.0:
+        return rates
+    mat_doses = births_day * (mat_eff_day / _MAT_EFFECTIVE_SHARE)
+    for k in range(4):
+        b = _MAT_ADULT_BINS[k]
+        if b < total_y.shape[0]:
+            elig = dose_eligible(total_y, b, TDAP_BOOSTER)
+            if elig > 1e-9:
+                r = (mat_doses * _MAT_ADULT_WEIGHTS[k]) / elig
+                rates[k] = 0.05 if r > 0.05 else r
+    return rates
 
 
 @njit(cache=True)
@@ -426,6 +474,13 @@ def rhs(
     bth = births[d]
     dy[0, M] += bth * mat_eff[d]
     dy[0, S0] += bth * (1.0 - mat_eff[d])
+    if bth > 0.0 and mat_eff[d] > 0.0:
+        mat_rates = maternal_adult_rates(y, bth, mat_eff[d])
+        prod = primary_product[mi]
+        for k in range(4):
+            b = _MAT_ADULT_BINS[k]
+            if b < nb and mat_rates[k] > 0.0:
+                _apply_tdap_rate_to_bin(y, dy, b, mat_rates[k], prod)
 
 
 @njit(cache=True)

@@ -1,0 +1,10 @@
+country,parameters,at_limit,within_coordinate_1pct,interior_by_1pct_rule,at_limit_names
+Australia,21,0,0,19,
+England,21,0,0,19,
+Sweden,21,0,0,19,
+Japan,21,0,1,18,
+New_Zealand,21,0,0,19,
+China,21,4,0,15,R0;reporting_logit_10-19;reporting_logit_20-59;reporting_logit_60+
+Brazil,21,1,0,18,reporting_logit_10-19
+Thailand,21,3,0,13,wP_years;reporting_logit_10-19;reporting_logit_20-59
+United_States,21,0,0,19,

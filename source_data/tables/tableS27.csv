@@ -1,10 +1,10 @@
 Setting,Vaccination and delivery cost scope,Treatment cost scope
-Australia,Assumed acquisition and delivery values,WHO service proxies plus an assumed infant episode cost
-England,Historical maternal list price and service payments applied to maternal and adolescent doses,Historical disease costs with age transfer
-Sweden,Cross-country acquisition and delivery assumptions,WHO general-service proxies
-Japan,Maternal bundled vaccination cost; adolescent and separate delivery assumptions,WHO general-service proxies
-New Zealand,Acquisition analogies and delivery assumptions,WHO general-service proxies
-United States,CDC public-sector Tdap vaccine price (Int$44.00); published US adult Tdap administration cost (Int$29.99),WHO-CHOICE US outpatient and inpatient bed-day proxies
-China,Regional price analogy and delivery assumptions,"Zhejiang direct costs including transport, extrapolated nationally"
-Brazil,Regional acquisition proxy and assumed delivery cost,Payment proxy and modeled inpatient cost
-Thailand,Assumed product prices and delivery costs,WHO general-service proxies
+Australia,NIP public-schedule dTpa procurement benchmark and marginal antenatal/school delivery fees,WHO-CHOICE Australia primary-hospital outpatient visit and central-hospital inpatient bed-day direct unit costs (2010 Int$ inflated to 2024 Int$; bed-day multiplied by age-specific LOS)
+England,"NHS central-tender Tdap procurement benchmark, GP/pharmacy maternal fee, and NHS SAIS school-based adolescent delivery fee","NHS reference inpatient and primary-care pertussis episode costs (Sandmann et al. 2021, CPI-inflated to 2024 Int$)"
+Sweden,Regional public-tender Tdap procurement and midwife/school-health marginal delivery fees,WHO-CHOICE Sweden primary-hospital outpatient visit and central-hospital inpatient bed-day direct unit costs (2010 Int$ inflated to 2024 Int$)
+Japan,Routine municipal immunization procurement benchmark (DTaP-IPV proxy) and separate marginal delivery fees for maternal and adolescent visits,WHO-CHOICE Japan primary-hospital outpatient visit and central-hospital inpatient bed-day direct unit costs (2010 Int$ inflated to 2024 Int$)
+New Zealand,Pharmac/Health NZ public-schedule Tdap procurement and antenatal/school delivery fees,WHO-CHOICE New Zealand primary-hospital outpatient visit and central-hospital inpatient bed-day direct unit costs (2010 Int$ inflated to 2024 Int$)
+United States,CDC public-sector Tdap contract price and CMS marginal immunization administration fee,WHO-CHOICE United States primary-hospital outpatient visit and tertiary-hospital inpatient bed-day direct unit costs (2010 Int$ inflated to 2024 Int$)
+China,Domestic public-program vaccine procurement benchmark and public-clinic/school administration subsidies,"WHO-CHOICE China primary-hospital outpatient visit and tertiary-hospital inpatient bed-day direct unit costs (2010 Int$ inflated to 2024 Int$, excluding non-medical transport) paired with Chengdu pediatric inpatient LOS"
+Brazil,PAHO Revolving Fund / SUS dTpa procurement price and PNI marginal delivery benchmarks,"SIH/SUS inpatient pertussis reimbursement episode cost (Pieri et al. 2013, IPCA-inflated to 2024 Int$) and WHO-CHOICE Brazil primary-hospital outpatient visit direct unit cost (2010 Int$ inflated to 2024 Int$)"
+Thailand,National EPI/public-tender recombinant aP procurement benchmark (Botwright et al. 2023) and marginal antenatal/school delivery fees,WHO-CHOICE Thailand primary-hospital outpatient visit and central-hospital inpatient bed-day direct unit costs (2010 Int$ inflated to 2024 Int$)

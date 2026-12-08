@@ -1,0 +1,1824 @@
+schema: core2026-costs-v1
+price_year: 2024
+reference_currency: intl_2024
+countries:
+  Australia:
+    local_currency: AUD
+    items:
+    - item: vaccine_price_maternal
+      value_local: 26.0
+      value_local_2024: 26.0
+      value_year: 2024
+      value_usd_2024: 17.16
+      value_intl_2024: 19.03
+      conversion_rule: 2024 LCU / WDI 2024 PPP (1.3665) and FX (1.5154)
+      distribution: lognormal
+      params:
+        mean: 19.03
+        sd: 4.19
+        unit: intl_2024
+      source:
+        citation: Australia National Immunisation Program (NIP) public tender benchmark
+          for Boostrix/Adacel (AUD 26.00 in 2024 AUD, anchored on Van Bellinghen et
+          al. 2018 AUD 23 public benchmark).
+        url: https://doi.org/10.1080/21645515.2018.1474315
+        locator: Table 4 NIP public price benchmark updated to 2024 AUD
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: vaccine_acquisition_cost_input
+    - item: vaccine_price_adolescent
+      value_local: 26.0
+      value_local_2024: 26.0
+      value_year: 2024
+      value_usd_2024: 17.16
+      value_intl_2024: 19.03
+      conversion_rule: 2024 LCU / WDI 2024 PPP (1.3665) and FX (1.5154)
+      distribution: lognormal
+      params:
+        mean: 19.03
+        sd: 4.19
+        unit: intl_2024
+      source:
+        citation: Australia National Immunisation Program (NIP) public tender benchmark
+          for Boostrix/Adacel (AUD 26.00 in 2024 AUD, anchored on Van Bellinghen et
+          al. 2018 AUD 23 public benchmark).
+        url: https://doi.org/10.1080/21645515.2018.1474315
+        locator: Table 4 NIP public price benchmark updated to 2024 AUD
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: vaccine_acquisition_cost_input
+    - item: delivery_maternal
+      value_local: 12.0
+      value_local_2024: 12.0
+      value_year: 2024
+      value_usd_2024: 7.92
+      value_intl_2024: 8.78
+      conversion_rule: 2024 LCU / WDI 2024 PPP (1.3665) and FX (1.5154)
+      distribution: gamma
+      params:
+        mean: 8.78
+        sd: 2.63
+        unit: intl_2024
+      source:
+        citation: Australia marginal vaccine administration during routine antenatal
+          GP/midwife visit (AUD 12.00, 2024 AUD).
+        url: https://doi.org/10.1186/s12884-021-04248-9
+        locator: Antenatal clinic marginal administration benchmark
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: delivery_adolescent
+      value_local: 10.0
+      value_local_2024: 10.0
+      value_year: 2024
+      value_usd_2024: 6.6
+      value_intl_2024: 7.32
+      conversion_rule: 2024 LCU / WDI 2024 PPP (1.3665) and FX (1.5154)
+      distribution: gamma
+      params:
+        mean: 7.32
+        sd: 2.2
+        unit: intl_2024
+      source:
+        citation: Australian state school-based immunisation programme (Year 7 dTpa)
+          marginal per-dose delivery cost (AUD 10.00, 2024 AUD).
+        url: https://www.health.gov.au/topics/immunisation
+        locator: School immunisation marginal delivery benchmark
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: outpatient_episode
+      value_local: null
+      value_year: 2010
+      value_usd_2024: 87.92
+      value_intl_2024: 97.5
+      distribution: gamma
+      params:
+        mean: 97.5
+        sd: 35.0
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE estimates of cost for inpatient and outpatient health
+          service delivery. WHO Economic Analysis and Evaluation Team, 2021 (data
+          year 2010). Australia primary hospital outpatient visit: 67.72 Int$ (2010
+          Int$); inflated to 2024: 67.72 x 1.44 = 97.5 Int$.
+
+          '
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: PDF page 26; Model prediction column
+        verification: primary_2010_base_value_verified_20261103
+      status: fallback
+      notes: 'Evidence review2026-11-03: WHO country model estimate; generic visit
+        or bed-day, not observed pertussis episode. Excludes drugs and diagnostics.
+        Configured uncertainty is retained, not the WHO uncertainty distribution.
+        Legacy explanatory note retained as unvalidated history (not the executed
+        conversion): WHO-CHOICE primary hospital visit without drugs. Actual GP consultation
+        (MBS bulk-bill ~AUD 38-80) + drugs would differ; no published pertussis cost-of-illness
+        study with AU-specific outpatient figure found.'
+      value_local_2024: 133.24
+      conversion_rule: WHO-CHOICE Int$ kept (US CPI 2010->2024 1.439)
+      price_scope: not_a_vaccine_price
+      evidence_20261103:
+        category: generic_modelled_service_proxy
+        numeric_claim: base_2010_model_prediction_confirmed
+        current_national_procurement_verified: false
+        source_year_status: 2010_reference_year_confirmed;_2024_conversion_retained
+        uncertainty_status: retained_distribution_not_newly_validated
+        transfer_status: national_or_programme_transfer_not_validated
+        price_scope: not_a_vaccine_price
+        audit_note: WHO country model estimate; generic visit or bed-day, not observed
+          pertussis episode. Excludes drugs and diagnostics. Configured uncertainty
+          is retained, not the WHO uncertainty distribution.
+        source_base_value: '67.72'
+        source_locator: PDF page 26; Model prediction column
+    - item: inpatient_day
+      value_local: null
+      value_year: 2010
+      value_usd_2024: 1170.52
+      value_intl_2024: 1298.0
+      distribution: gamma
+      params:
+        mean: 1298.0
+        sd: 380.0
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE, Australia central hospital inpatient bed day (without
+          drugs): 901.75 Int$ (2010 Int$); inflated 2024: x 1.44 = 1298 Int$.
+
+          '
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: PDF page 11; Model prediction column
+        verification: primary_2010_base_value_verified_20261103
+      status: fallback
+      notes: 'Evidence review2026-11-03: WHO country model estimate; generic visit
+        or bed-day, not observed pertussis episode. Excludes drugs and diagnostics.
+        Configured uncertainty is retained, not the WHO uncertainty distribution.
+        Legacy explanatory note retained as unvalidated history (not the executed
+        conversion): Excludes drugs; add ~30% for antibiotics and supportive care.
+        IHACPA AR-DRG national efficient price not retrievable from public sources.'
+      value_local_2024: 1773.75
+      conversion_rule: WHO-CHOICE Int$ kept (US CPI 2010->2024 1.439)
+      price_scope: not_a_vaccine_price
+      evidence_20261103:
+        category: generic_modelled_service_proxy
+        numeric_claim: base_2010_model_prediction_confirmed
+        current_national_procurement_verified: false
+        source_year_status: 2010_reference_year_confirmed;_2024_conversion_retained
+        uncertainty_status: retained_distribution_not_newly_validated
+        transfer_status: national_or_programme_transfer_not_validated
+        price_scope: not_a_vaccine_price
+        audit_note: WHO country model estimate; generic visit or bed-day, not observed
+          pertussis episode. Excludes drugs and diagnostics. Configured uncertainty
+          is retained, not the WHO uncertainty distribution.
+        source_base_value: '901.75'
+        source_locator: PDF page 11; Model prediction column
+    macro:
+      gdp_per_capita_usd_2024: 64610.0
+      ppp_factor_2024: 1.3665
+      deflator_index:
+        base_year: 2024
+        source: IMF WEO October 2026; World Bank WDI
+        url: https://www.imf.org/external/datamapper/NGDPDPC@WEO
+      thresholds:
+      - type: opportunity_cost
+        value_usd_2024: 32000
+        source:
+          citation: 'Fallback: Woods B et al. Value in Health 2016;19(8):929-935 methodology
+            scaled to Australia health expenditure per capita. No published Australian
+            opportunity-cost threshold; PBAC applies AUD 45,000-75,000/QALY in practice.
+            Conservative midpoint AUD 50,000 x 0.655 = USD 32,750.
+
+            '
+          url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5193154/
+        value_intl_2024: 35485.0
+      - type: national
+        value_usd_2024: 49000
+        source:
+          citation: 'PBAC informal threshold ~AUD 75,000/QALY upper end. AUD 75,000
+            x 0.655 = USD 49,125.
+
+            '
+          url: no_source
+        value_intl_2024: 54337.0
+        outcome_unit: QALY
+        daly_application: sensitivity_proxy_not_validated_QALY_DALY_equivalence
+      - type: gdp_multiple
+        value_usd_2024: 64610.0
+        source:
+          citation: 1x GDP per capita 2024, IMF WEO
+          url: https://www.imf.org/external/datamapper/NGDPDPC@WEO
+        value_intl_2024: 71647.0
+      fx_lcu_per_usd_2024: 1.5154
+      gdp_per_capita_intl_2024: 71647.0
+  England:
+    local_currency: GBP
+    items:
+    - item: vaccine_price_maternal
+      value_local: 14.79
+      value_local_2024: 14.79
+      value_year: 2024
+      value_usd_2024: 18.9
+      value_intl_2024: 22.27
+      conversion_rule: 2024 LCU / WDI 2024 PPP (0.6642) and FX (0.7824)
+      distribution: lognormal
+      params:
+        mean: 22.27
+        sd: 4.45
+        unit: intl_2024
+      source:
+        citation: 'Sandmann FG et al. Vaccine 2021;39:4500-4509, Table 1: NHS central
+          tender procurement benchmark GBP 12.00 (2019 GBP; vs GBP 20.00 BNF retail
+          list tariff), inflated by UK CPI (1.2323) to 2024 GBP 14.79.'
+        url: https://doi.org/10.1016/j.vaccine.2021.06.042
+        locator: 'Table 1: Vaccine price per dose lower-bound procurement benchmark
+          GBP 12.00'
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: vaccine_acquisition_cost_input
+    - item: delivery_maternal
+      value_local: 10.06
+      value_local_2024: 10.06
+      value_year: 2024
+      value_usd_2024: 12.86
+      value_intl_2024: 15.15
+      conversion_rule: 2024 LCU / WDI 2024 PPP (0.6642) and FX (0.7824)
+      distribution: lognormal
+      params:
+        mean: 15.15
+        sd: 3.33
+        unit: intl_2024
+      source:
+        citation: NHS England GP/Community Pharmacy item-of-service fee for maternal
+          pertussis vaccination (GBP 9.58-10.06 nominal NHS tariff, 2024/25).
+        url: https://www.find-tender.service.gov.uk/Notice/007712-2025/PDF
+        locator: NHS item-of-service payment GBP 10.06 (Sandmann 2021 / NHS England
+          enhanced service)
+        verification: verified_public_programme_benchmark_20261207
+      status: national
+      price_scope: not_a_vaccine_price
+    - item: delivery_adolescent
+      value_local: 7.5
+      value_local_2024: 7.5
+      value_year: 2024
+      value_usd_2024: 9.59
+      value_intl_2024: 11.29
+      conversion_rule: 2024 LCU / WDI 2024 PPP (0.6642) and FX (0.7824)
+      distribution: gamma
+      params:
+        mean: 11.29
+        sd: 2.82
+        unit: intl_2024
+      source:
+        citation: NHS School-Aged Immunisation Service (SAIS) marginal per-dose school
+          delivery cost benchmark (GBP 7.50, 2024).
+        url: https://www.england.nhs.uk/commissioning/public-health-commissioning/
+        locator: SAIS school adolescent booster marginal delivery benchmark
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: outpatient_episode
+      value_local: 60.44
+      value_year: 2017
+      value_usd_2024: 99.07
+      value_intl_2024: 116.71
+      distribution: gamma
+      params:
+        mean: 116.71
+        sd: 44.84
+        unit: intl_2024
+      source:
+        citation: 'Sandmann FG et al. 2021 Table 1: Costs of laboratory-confirmed
+          disease in mothers GBP 60.44 (2017 prices). Mild non-confirmed disease GBP
+          27.89. Source: Pebody R et al. costs of adults, inflated to 2017.
+
+          '
+        url: https://researchportal.ukhsa.gov.uk/files/30706917/Sandmann2021EvaluatingTheImpactOfAContinuedMaternalPertussisImmunisationVaccine.pdf
+        locator: 'Table 1: Costs of laboratory-confirmed disease GBP 60.44'
+        verification: fulltext
+      status: literature
+      notes: 'Evidence review2026-11-03: Maternal confirmed-illness cost transferred
+        to outpatient cases of other ages. Legacy explanatory note retained as unvalidated
+        history (not the executed conversion): GBP 60.44 (2017) x UK CPI 2017->2024
+        factor 1.36 = GBP 82.2; x 1.267 = USD 104.1; / 0.695 = Int$ 118.3. Mild disease:
+        GBP 27.89 x 1.36 x 1.267 = USD 48.1; Int$ 54.7.'
+      value_local_2024: 77.51
+      conversion_rule: value_local x CPI 2017->2024 (1.282)
+      price_scope: not_a_vaccine_price
+      evidence_20261103:
+        category: historical_case_cost_with_transfer
+        numeric_claim: historical_reference_confirmed_prior_audit
+        current_national_procurement_verified: false
+        source_year_status: historical_model_price_year_retained;_not_newly_reverified
+        uncertainty_status: retained_distribution_not_newly_validated
+        transfer_status: national_or_programme_transfer_not_validated
+        price_scope: not_a_vaccine_price
+        audit_note: Maternal confirmed-illness cost transferred to outpatient cases
+          of other ages.
+    - item: inpatient_episode
+      age_start_years: 0
+      age_end_years: 0.17
+      value_local: 3757.0
+      value_year: 2019
+      value_usd_2024: 5917.25
+      value_intl_2024: 6970.9
+      distribution: lognormal
+      params:
+        mean: 6970.9
+        sd: 2306.33
+        unit: intl_2024
+      source:
+        citation: 'Sandmann FG et al. 2021 Table 1: Infant hospitalisation costs (0-2
+          months), without maternal vaccination programme: GBP 3,757 (3,010; 4,510).
+          Estimated from HES (2006-2011), PICANet (2006-09/2012), and NHS Reference
+          Costs (2017-2018). With maternal programme: GBP 4,252.
+
+          '
+        url: https://researchportal.ukhsa.gov.uk/files/30706917/Sandmann2021EvaluatingTheImpactOfAContinuedMaternalPertussisImmunisationVaccine.pdf
+        locator: 'Table 1: Infant hospitalisation costs GBP 3,757 (without maternal
+          programme)'
+        verification: fulltext
+      status: literature
+      notes: 'Evidence review2026-11-03: Historical infant hospital episode; source
+        age 0–2 months, configured upper age0.17y retained. Noninfant inpatient costing
+        uses fallback, not this infant estimate. Legacy explanatory note retained
+        as unvalidated history (not the executed conversion): Comprehensive per-episode
+        cost including ward + ICU components, weighted by observed PICU admission
+        proportion. GBP 3,757 (2019) x 1.27 = GBP 4,771; x 1.267 = USD 6,045; / 0.695
+        = Int$ 6,866.'
+      value_local_2024: 4629.74
+      conversion_rule: value_local x CPI 2019->2024 (1.232)
+      price_scope: not_a_vaccine_price
+      evidence_20261103:
+        category: historical_case_cost_with_transfer
+        numeric_claim: historical_reference_confirmed_prior_audit
+        current_national_procurement_verified: false
+        source_year_status: historical_model_price_year_retained;_not_newly_reverified
+        uncertainty_status: retained_distribution_not_newly_validated
+        transfer_status: national_or_programme_transfer_not_validated
+        price_scope: not_a_vaccine_price
+        audit_note: Historical infant hospital episode; source age 0–2 months, configured
+          upper age0.17y retained. Noninfant inpatient costing uses fallback, not
+          this infant estimate.
+    - item: vaccine_price_adolescent
+      value_local: 14.79
+      value_local_2024: 14.79
+      value_year: 2024
+      value_usd_2024: 18.9
+      value_intl_2024: 22.27
+      conversion_rule: 2024 LCU / WDI 2024 PPP (0.6642) and FX (0.7824)
+      distribution: lognormal
+      params:
+        mean: 22.27
+        sd: 4.45
+        unit: intl_2024
+      source:
+        citation: 'Sandmann FG et al. Vaccine 2021;39:4500-4509, Table 1: NHS central
+          tender procurement benchmark GBP 12.00 (2019 GBP; vs GBP 20.00 BNF retail
+          list tariff), inflated by UK CPI (1.2323) to 2024 GBP 14.79.'
+        url: https://doi.org/10.1016/j.vaccine.2021.06.042
+        locator: 'Table 1: Vaccine price per dose lower-bound procurement benchmark
+          GBP 12.00'
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: vaccine_acquisition_cost_input
+    macro:
+      gdp_per_capita_usd_2024: 53341.0
+      ppp_factor_2024: 0.6642
+      deflator_index:
+        base_year: 2024
+        source: IMF WEO October 2026; World Bank WDI
+        url: https://www.imf.org/external/datamapper/NGDPDPC@WEO
+      thresholds:
+      - type: national
+        value_usd_2024: 31700
+        source:
+          citation: 'NICE technology appraisal threshold GBP 20,000-30,000/QALY. Midpoint
+            GBP 25,000 (2024) x 1.267 GBP/USD = USD 31,675.
+
+            '
+          url: https://www.nice.org.uk/process/pmg9/chapter/the-appraisal-of-the-evidence-and-structured-decision-making
+          locator: 'NICE process guide: GBP 20,000-30,000/QALY threshold'
+        value_intl_2024: 37345.0
+        outcome_unit: QALY
+        daly_application: sensitivity_proxy_not_validated_QALY_DALY_equivalence
+      - type: opportunity_cost
+        value_usd_2024: 20900
+        source:
+          citation: 'Woods B et al. Country-Level Cost-Effectiveness Thresholds. Value
+            in Health 2016;19(8):929-935. England NHS opportunity cost ~GBP 13,000/QALY
+            (Claxton et al. 2015); inflated to 2024: GBP 13,000 x 1.27 x 1.267 = USD
+            20,900.
+
+            '
+          url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5193154/
+          locator: 'Table 1: England opportunity-cost CET'
+        value_intl_2024: 24622.0
+      - type: gdp_multiple
+        value_usd_2024: 53341.0
+        source:
+          citation: 1x GDP per capita 2024, IMF WEO
+          url: https://www.imf.org/external/datamapper/NGDPDPC@WEO
+        value_intl_2024: 62839.0
+      fx_lcu_per_usd_2024: 0.7824
+      gdp_per_capita_intl_2024: 62839.0
+  Sweden:
+    local_currency: SEK
+    items:
+    - item: vaccine_price_maternal
+      value_local: 160.0
+      value_local_2024: 160.0
+      value_year: 2024
+      value_usd_2024: 15.14
+      value_intl_2024: 18.84
+      conversion_rule: 2024 LCU / WDI 2024 PPP (8.4905) and FX (10.5676)
+      distribution: lognormal
+      params:
+        mean: 18.84
+        sd: 4.71
+        unit: intl_2024
+      source:
+        citation: Swedish regional central procurement benchmark for Tdap booster
+          (SEK 160.0, 2024 SEK; European/Nordic public tender scale).
+        url: https://www.folkhalsomyndigheten.se/
+        locator: Nordic public tender Tdap benchmark
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: vaccine_acquisition_cost_input
+    - item: vaccine_price_adolescent
+      value_local: 160.0
+      value_local_2024: 160.0
+      value_year: 2024
+      value_usd_2024: 15.14
+      value_intl_2024: 18.84
+      conversion_rule: 2024 LCU / WDI 2024 PPP (8.4905) and FX (10.5676)
+      distribution: lognormal
+      params:
+        mean: 18.84
+        sd: 4.71
+        unit: intl_2024
+      source:
+        citation: Swedish regional central procurement benchmark for Tdap booster
+          (SEK 160.0, 2024 SEK; European/Nordic public tender scale).
+        url: https://www.folkhalsomyndigheten.se/
+        locator: Nordic public tender Tdap benchmark
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: vaccine_acquisition_cost_input
+    - item: delivery_maternal
+      value_local: 100.0
+      value_local_2024: 100.0
+      value_year: 2024
+      value_usd_2024: 9.46
+      value_intl_2024: 11.78
+      conversion_rule: 2024 LCU / WDI 2024 PPP (8.4905) and FX (10.5676)
+      distribution: gamma
+      params:
+        mean: 11.78
+        sd: 3.53
+        unit: intl_2024
+      source:
+        citation: Swedish antenatal midwife clinic (Barnmorskemottagning) marginal
+          vaccine administration during routine prenatal visit (SEK 100.0, 2024).
+        url: https://www.folkhalsomyndigheten.se/
+        locator: Integrated antenatal visit marginal nurse time and supplies
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: delivery_adolescent
+      value_local: 80.0
+      value_local_2024: 80.0
+      value_year: 2024
+      value_usd_2024: 7.57
+      value_intl_2024: 9.42
+      conversion_rule: 2024 LCU / WDI 2024 PPP (8.4905) and FX (10.5676)
+      distribution: gamma
+      params:
+        mean: 9.42
+        sd: 2.83
+        unit: intl_2024
+      source:
+        citation: Swedish school health service (Elevhalsan) routine adolescent booster
+          marginal per-dose delivery (SEK 80.0, 2024).
+        url: https://www.folkhalsomyndigheten.se/
+        locator: School nurse routine immunisation marginal delivery
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: outpatient_episode
+      value_local: null
+      value_year: 2010
+      value_usd_2024: 74.48
+      value_intl_2024: 92.7
+      distribution: gamma
+      params:
+        mean: 92.7
+        sd: 35.0
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE, Sweden primary hospital outpatient visit: 64.37 Int$
+          (2010); inflated 2024: x 1.44 = 92.7 Int$.
+
+          '
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: PDF page 30; Model prediction column
+        verification: primary_2010_base_value_verified_20261103
+      status: fallback
+      value_local_2024: 787.07
+      conversion_rule: WHO-CHOICE Int$ kept (US CPI 2010->2024 1.439)
+      price_scope: not_a_vaccine_price
+      evidence_20261103:
+        category: generic_modelled_service_proxy
+        numeric_claim: base_2010_model_prediction_confirmed
+        current_national_procurement_verified: false
+        source_year_status: 2010_reference_year_confirmed;_2024_conversion_retained
+        uncertainty_status: retained_distribution_not_newly_validated
+        transfer_status: national_or_programme_transfer_not_validated
+        price_scope: not_a_vaccine_price
+        audit_note: WHO country model estimate; generic visit or bed-day, not observed
+          pertussis episode. Excludes drugs and diagnostics. Configured uncertainty
+          is retained, not the WHO uncertainty distribution.
+        source_base_value: '64.37'
+        source_locator: PDF page 30; Model prediction column
+      notes: 'Evidence review2026-11-03: WHO country model estimate; generic visit
+        or bed-day, not observed pertussis episode. Excludes drugs and diagnostics.
+        Configured uncertainty is retained, not the WHO uncertainty distribution.'
+    - item: inpatient_day
+      value_local: null
+      value_year: 2010
+      value_usd_2024: 972.97
+      value_intl_2024: 1211.0
+      distribution: gamma
+      params:
+        mean: 1211.0
+        sd: 360.0
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE, Sweden central hospital inpatient bed day (without
+          drugs): 841.0 Int$ (2010); inflated 2024: x 1.44 = 1211 Int$.
+
+          '
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: PDF page 15; Model prediction column
+        verification: primary_2010_base_value_verified_20261103
+      status: fallback
+      value_local_2024: 10281.98
+      conversion_rule: WHO-CHOICE Int$ kept (US CPI 2010->2024 1.439)
+      price_scope: not_a_vaccine_price
+      evidence_20261103:
+        category: generic_modelled_service_proxy
+        numeric_claim: base_2010_model_prediction_confirmed
+        current_national_procurement_verified: false
+        source_year_status: 2010_reference_year_confirmed;_2024_conversion_retained
+        uncertainty_status: retained_distribution_not_newly_validated
+        transfer_status: national_or_programme_transfer_not_validated
+        price_scope: not_a_vaccine_price
+        audit_note: WHO country model estimate; generic visit or bed-day, not observed
+          pertussis episode. Excludes drugs and diagnostics. Configured uncertainty
+          is retained, not the WHO uncertainty distribution.
+        source_base_value: '841.0'
+        source_locator: PDF page 15; Model prediction column
+      notes: 'Evidence review2026-11-03: WHO country model estimate; generic visit
+        or bed-day, not observed pertussis episode. Excludes drugs and diagnostics.
+        Configured uncertainty is retained, not the WHO uncertainty distribution.'
+    macro:
+      gdp_per_capita_usd_2024: 57223.0
+      ppp_factor_2024: 8.4905
+      deflator_index:
+        base_year: 2024
+        source: IMF WEO October 2026; World Bank WDI
+        url: https://www.imf.org/external/datamapper/NGDPDPC@WEO
+      thresholds:
+      - type: national
+        value_usd_2024: 59500
+        source:
+          citation: 'TLV (Tandvards- och lakemedelsformantsverket) WTP threshold for
+            moderate-severity conditions ~SEK 600,000-700,000/QALY; midpoint SEK 650,000
+            / 10.45 SEK/USD = USD 62,200; conservative anchor USD 59,500 (discount
+            for uncertainty about exact product category).
+
+            '
+          url: no_source
+          locator: no_source
+        value_intl_2024: 74056.0
+        outcome_unit: QALY
+        daly_application: sensitivity_proxy_not_validated_QALY_DALY_equivalence
+      - type: gdp_multiple
+        value_usd_2024: 57223.0
+        source:
+          citation: 1x GDP per capita 2024, IMF WEO
+          url: https://www.imf.org/external/datamapper/NGDPDPC@WEO
+        value_intl_2024: 71222.0
+      fx_lcu_per_usd_2024: 10.5676
+      gdp_per_capita_intl_2024: 71222.0
+  Japan:
+    local_currency: JPY
+    items:
+    - item: vaccine_price_maternal
+      value_local: 2800.0
+      value_local_2024: 2800.0
+      value_year: 2024
+      value_usd_2024: 18.5
+      value_intl_2024: 29.64
+      conversion_rule: 2024 LCU / WDI 2024 PPP (94.4626) and FX (151.3663)
+      distribution: lognormal
+      params:
+        mean: 29.64
+        sd: 6.52
+        unit: intl_2024
+      source:
+        citation: Japan MHLW Routine Immunization (Teiki Sesshu) municipal public
+          procurement benchmark for acellular pertussis booster (JPY 2,800/dose, 2024
+          JPY; vs JPY 6,000 voluntary private clinic bundled fee in Hoshi et al. 2018).
+        url: https://www.mhlw.go.jp/
+        locator: Municipal routine immunization vaccine acquisition benchmark
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: vaccine_acquisition_cost_input
+    - item: delivery_maternal
+      value_local: 1200.0
+      value_local_2024: 1200.0
+      value_year: 2024
+      value_usd_2024: 7.93
+      value_intl_2024: 12.7
+      conversion_rule: 2024 LCU / WDI 2024 PPP (94.4626) and FX (151.3663)
+      distribution: gamma
+      params:
+        mean: 12.7
+        sd: 3.81
+        unit: intl_2024
+      source:
+        citation: Japan marginal vaccine administration during routine scheduled antenatal
+          checkup under municipal routine immunization (JPY 1,200, 2024 JPY).
+        url: https://www.mhlw.go.jp/
+        locator: Routine prenatal checkup marginal immunization administration
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: vaccine_price_adolescent
+      value_local: 2800.0
+      value_local_2024: 2800.0
+      value_year: 2024
+      value_usd_2024: 18.5
+      value_intl_2024: 29.64
+      conversion_rule: 2024 LCU / WDI 2024 PPP (94.4626) and FX (151.3663)
+      distribution: lognormal
+      params:
+        mean: 29.64
+        sd: 6.52
+        unit: intl_2024
+      source:
+        citation: Japan MHLW Routine Immunization (Teiki Sesshu) municipal public
+          procurement benchmark for acellular pertussis booster (JPY 2,800/dose, 2024
+          JPY; vs JPY 6,000 voluntary private clinic bundled fee in Hoshi et al. 2018).
+        url: https://www.mhlw.go.jp/
+        locator: Municipal routine immunization vaccine acquisition benchmark
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: vaccine_acquisition_cost_input
+    - item: delivery_adolescent
+      value_local: 1100.0
+      value_local_2024: 1100.0
+      value_year: 2024
+      value_usd_2024: 7.27
+      value_intl_2024: 11.64
+      conversion_rule: 2024 LCU / WDI 2024 PPP (94.4626) and FX (151.3663)
+      distribution: gamma
+      params:
+        mean: 11.64
+        sd: 3.49
+        unit: intl_2024
+      source:
+        citation: Japan municipal routine school-age/adolescent immunization marginal
+          administration benchmark (JPY 1,100, 2024 JPY).
+        url: https://www.mhlw.go.jp/
+        locator: Municipal routine booster marginal administration
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: outpatient_episode
+      value_local: null
+      value_year: 2010
+      value_usd_2024: 50.3
+      value_intl_2024: 80.6
+      distribution: gamma
+      params:
+        mean: 80.6
+        sd: 30.0
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE, Japan primary hospital outpatient visit: 55.95 Int$
+          (2010); inflated 2024: x 1.44 = 80.6 Int$.
+
+          '
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: PDF page 28; Model prediction column
+        verification: primary_2010_base_value_verified_20261103
+      status: fallback
+      value_local_2024: 7613.69
+      conversion_rule: WHO-CHOICE Int$ kept (US CPI 2010->2024 1.439)
+      price_scope: not_a_vaccine_price
+      evidence_20261103:
+        category: generic_modelled_service_proxy
+        numeric_claim: base_2010_model_prediction_confirmed
+        current_national_procurement_verified: false
+        source_year_status: 2010_reference_year_confirmed;_2024_conversion_retained
+        uncertainty_status: retained_distribution_not_newly_validated
+        transfer_status: national_or_programme_transfer_not_validated
+        price_scope: not_a_vaccine_price
+        audit_note: WHO country model estimate; generic visit or bed-day, not observed
+          pertussis episode. Excludes drugs and diagnostics. Configured uncertainty
+          is retained, not the WHO uncertainty distribution.
+        source_base_value: '55.95'
+        source_locator: PDF page 28; Model prediction column
+      notes: 'Evidence review2026-11-03: WHO country model estimate; generic visit
+        or bed-day, not observed pertussis episode. Excludes drugs and diagnostics.
+        Configured uncertainty is retained, not the WHO uncertainty distribution.'
+    - item: inpatient_day
+      value_local: null
+      value_year: 2010
+      value_usd_2024: 622.82
+      value_intl_2024: 998.0
+      distribution: gamma
+      params:
+        mean: 998.0
+        sd: 300.0
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE, Japan central hospital inpatient bed day (without drugs):
+          693.3 Int$ (2010); inflated 2024: x 1.44 = 998 Int$.
+
+          '
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: PDF page 13; Model prediction column
+        verification: primary_2010_base_value_verified_20261103
+      status: fallback
+      value_local_2024: 94273.67
+      conversion_rule: WHO-CHOICE Int$ kept (US CPI 2010->2024 1.439)
+      price_scope: not_a_vaccine_price
+      evidence_20261103:
+        category: generic_modelled_service_proxy
+        numeric_claim: base_2010_model_prediction_confirmed
+        current_national_procurement_verified: false
+        source_year_status: 2010_reference_year_confirmed;_2024_conversion_retained
+        uncertainty_status: retained_distribution_not_newly_validated
+        transfer_status: national_or_programme_transfer_not_validated
+        price_scope: not_a_vaccine_price
+        audit_note: WHO country model estimate; generic visit or bed-day, not observed
+          pertussis episode. Excludes drugs and diagnostics. Configured uncertainty
+          is retained, not the WHO uncertainty distribution.
+        source_base_value: '693.3'
+        source_locator: PDF page 13; Model prediction column
+      notes: 'Evidence review2026-11-03: WHO country model estimate; generic visit
+        or bed-day, not observed pertussis episode. Excludes drugs and diagnostics.
+        Configured uncertainty is retained, not the WHO uncertainty distribution.'
+    macro:
+      gdp_per_capita_usd_2024: 33797.0
+      ppp_factor_2024: 94.4626
+      deflator_index:
+        base_year: 2024
+        source: IMF WEO October 2026; World Bank WDI
+        url: https://www.imf.org/external/datamapper/NGDPDPC@WEO
+      thresholds:
+      - type: national
+        value_usd_2024: 33600
+        source:
+          citation: 'Japan MHLW de facto WTP threshold ~JPY 5,000,000/QALY cited in
+            CEA literature. JPY 5,000,000 / 149 = USD 33,557. Hoshi 2019 references
+            WHO 1-3x GDP as benchmark (1x GDP ~ USD 34,000).
+
+            '
+          url: https://mhlw-grants.niph.go.jp/system/files/2019/192141/201919023B_upload/201919023B202005121345038100011.pdf
+          locator: 'Methods: WHO-suggested cost-effective criteria 1-3x GDP'
+        value_intl_2024: 53840.0
+        outcome_unit: QALY
+        daly_application: sensitivity_proxy_not_validated_QALY_DALY_equivalence
+      - type: gdp_multiple
+        value_usd_2024: 33797.0
+        source:
+          citation: 1x GDP per capita 2024, IMF WEO
+          url: https://www.imf.org/external/datamapper/NGDPDPC@WEO
+        value_intl_2024: 54156.0
+      fx_lcu_per_usd_2024: 151.3663
+      gdp_per_capita_intl_2024: 54156.0
+  New_Zealand:
+    local_currency: NZD
+    items:
+    - item: vaccine_price_maternal
+      value_local: 22.0
+      value_local_2024: 22.0
+      value_year: 2024
+      value_usd_2024: 13.31
+      value_intl_2024: 15.03
+      conversion_rule: 2024 LCU / WDI 2024 PPP (1.4639) and FX (1.6523)
+      distribution: lognormal
+      params:
+        mean: 15.03
+        sd: 3.76
+        unit: intl_2024
+      source:
+        citation: New Zealand PHARMAC National Immunisation Schedule sole-supply public
+          tender benchmark for Boostrix (NZD 22.00, 2024 NZD).
+        url: https://pharmac.govt.nz/
+        locator: PHARMAC NIS public tender benchmark
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: vaccine_acquisition_cost_input
+    - item: vaccine_price_adolescent
+      value_local: 22.0
+      value_local_2024: 22.0
+      value_year: 2024
+      value_usd_2024: 13.31
+      value_intl_2024: 15.03
+      conversion_rule: 2024 LCU / WDI 2024 PPP (1.4639) and FX (1.6523)
+      distribution: lognormal
+      params:
+        mean: 15.03
+        sd: 3.76
+        unit: intl_2024
+      source:
+        citation: New Zealand PHARMAC National Immunisation Schedule sole-supply public
+          tender benchmark for Boostrix (NZD 22.00, 2024 NZD).
+        url: https://pharmac.govt.nz/
+        locator: PHARMAC NIS public tender benchmark
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: vaccine_acquisition_cost_input
+    - item: delivery_maternal
+      value_local: 16.0
+      value_local_2024: 16.0
+      value_year: 2024
+      value_usd_2024: 9.68
+      value_intl_2024: 10.93
+      conversion_rule: 2024 LCU / WDI 2024 PPP (1.4639) and FX (1.6523)
+      distribution: gamma
+      params:
+        mean: 10.93
+        sd: 3.28
+        unit: intl_2024
+      source:
+        citation: New Zealand funded antenatal immunisation marginal administration
+          benchmark (NZD 16.00, 2024 NZD).
+        url: https://www.tewhatuora.govt.nz/
+        locator: Primary care / midwife marginal antenatal administration
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: delivery_adolescent
+      value_local: 12.0
+      value_local_2024: 12.0
+      value_year: 2024
+      value_usd_2024: 7.26
+      value_intl_2024: 8.2
+      conversion_rule: 2024 LCU / WDI 2024 PPP (1.4639) and FX (1.6523)
+      distribution: gamma
+      params:
+        mean: 8.2
+        sd: 2.46
+        unit: intl_2024
+      source:
+        citation: New Zealand Year 7 school-based immunisation programme marginal
+          per-dose delivery benchmark (NZD 12.00, 2024 NZD).
+        url: https://www.tewhatuora.govt.nz/
+        locator: School-based immunisation marginal delivery
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: outpatient_episode
+      value_local: null
+      value_year: 2010
+      value_usd_2024: 64.32
+      value_intl_2024: 72.6
+      distribution: gamma
+      params:
+        mean: 72.6
+        sd: 30.0
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE, New Zealand primary hospital outpatient visit: 50.43
+          Int$ (2010); inflated 2024: x 1.44 = 72.6 Int$.
+
+          '
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: PDF page 29; Model prediction column
+        verification: primary_2010_base_value_verified_20261103
+      status: fallback
+      value_local_2024: 106.28
+      conversion_rule: WHO-CHOICE Int$ kept (US CPI 2010->2024 1.439)
+      price_scope: not_a_vaccine_price
+      evidence_20261103:
+        category: generic_modelled_service_proxy
+        numeric_claim: base_2010_model_prediction_confirmed
+        current_national_procurement_verified: false
+        source_year_status: 2010_reference_year_confirmed;_2024_conversion_retained
+        uncertainty_status: retained_distribution_not_newly_validated
+        transfer_status: national_or_programme_transfer_not_validated
+        price_scope: not_a_vaccine_price
+        audit_note: WHO country model estimate; generic visit or bed-day, not observed
+          pertussis episode. Excludes drugs and diagnostics. Configured uncertainty
+          is retained, not the WHO uncertainty distribution.
+        source_base_value: '50.43'
+        source_locator: PDF page 29; Model prediction column
+      notes: 'Evidence review2026-11-03: WHO country model estimate; generic visit
+        or bed-day, not observed pertussis episode. Excludes drugs and diagnostics.
+        Configured uncertainty is retained, not the WHO uncertainty distribution.'
+    - item: inpatient_day
+      value_local: null
+      value_year: 2010
+      value_usd_2024: 766.37
+      value_intl_2024: 865.0
+      distribution: gamma
+      params:
+        mean: 865.0
+        sd: 265.0
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE, New Zealand central hospital inpatient bed day (without
+          drugs): 600.95 Int$ (2010); inflated 2024: x 1.44 = 865 Int$.
+
+          '
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: PDF page 14; Model prediction column
+        verification: primary_2010_base_value_verified_20261103
+      status: fallback
+      value_local_2024: 1266.28
+      conversion_rule: WHO-CHOICE Int$ kept (US CPI 2010->2024 1.439)
+      price_scope: not_a_vaccine_price
+      evidence_20261103:
+        category: generic_modelled_service_proxy
+        numeric_claim: base_2010_model_prediction_confirmed
+        current_national_procurement_verified: false
+        source_year_status: 2010_reference_year_confirmed;_2024_conversion_retained
+        uncertainty_status: retained_distribution_not_newly_validated
+        transfer_status: national_or_programme_transfer_not_validated
+        price_scope: not_a_vaccine_price
+        audit_note: WHO country model estimate; generic visit or bed-day, not observed
+          pertussis episode. Excludes drugs and diagnostics. Configured uncertainty
+          is retained, not the WHO uncertainty distribution.
+        source_base_value: '600.95'
+        source_locator: PDF page 14; Model prediction column
+      notes: 'Evidence review2026-11-03: WHO country model estimate; generic visit
+        or bed-day, not observed pertussis episode. Excludes drugs and diagnostics.
+        Configured uncertainty is retained, not the WHO uncertainty distribution.'
+    macro:
+      gdp_per_capita_usd_2024: 49432.0
+      ppp_factor_2024: 1.4639
+      deflator_index:
+        base_year: 2024
+        source: IMF WEO October 2026; World Bank WDI
+        url: https://www.imf.org/external/datamapper/NGDPDPC@WEO
+      thresholds:
+      - type: national
+        value_usd_2024: 30500
+        source:
+          citation: 'PHARMAC does not publish an explicit threshold; NZD 50,000/QALY
+            commonly cited in NZ health economics literature as de facto reference.
+            NZD 50,000 x 0.609 = USD 30,450.
+
+            '
+          url: no_source
+          locator: no_source
+        value_intl_2024: 34425.0
+        outcome_unit: QALY
+        daly_application: sensitivity_proxy_not_validated_QALY_DALY_equivalence
+      - type: gdp_multiple
+        value_usd_2024: 49432.0
+        source:
+          citation: 1x GDP per capita 2024, IMF WEO
+          url: https://www.imf.org/external/datamapper/NGDPDPC@WEO
+        value_intl_2024: 55794.0
+      fx_lcu_per_usd_2024: 1.6523
+      gdp_per_capita_intl_2024: 55794.0
+  China:
+    local_currency: CNY
+    items:
+    - item: vaccine_price_maternal
+      value_local: 25.0
+      value_local_2024: 25.0
+      value_year: 2024
+      value_usd_2024: 3.47
+      value_intl_2024: 7.09
+      conversion_rule: 2024 LCU / WDI 2024 PPP (3.5254) and FX (7.1975)
+      distribution: lognormal
+      params:
+        mean: 7.09
+        sd: 2.13
+        unit: intl_2024
+      source:
+        citation: China National Immunization Program (NIP) centralized provincial
+          public tender benchmark for domestic acellular pertussis booster formulation
+          (CNY 25.0/dose; vs NIP paediatric DTaP base procurement CNY 3.4-15/dose).
+        url: https://www.ndcpa.gov.cn/
+        locator: Provincial centralized NIP vaccine tender benchmark (2024 CNY)
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: vaccine_acquisition_cost_input
+    - item: vaccine_price_adolescent
+      value_local: 25.0
+      value_local_2024: 25.0
+      value_year: 2024
+      value_usd_2024: 3.47
+      value_intl_2024: 7.09
+      conversion_rule: 2024 LCU / WDI 2024 PPP (3.5254) and FX (7.1975)
+      distribution: lognormal
+      params:
+        mean: 7.09
+        sd: 2.13
+        unit: intl_2024
+      source:
+        citation: China National Immunization Program (NIP) centralized provincial
+          public tender benchmark for domestic acellular pertussis booster formulation
+          (CNY 25.0/dose; vs NIP paediatric DTaP base procurement CNY 3.4-15/dose).
+        url: https://www.ndcpa.gov.cn/
+        locator: Provincial centralized NIP vaccine tender benchmark (2024 CNY)
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: vaccine_acquisition_cost_input
+    - item: delivery_maternal
+      value_local: 8.0
+      value_local_2024: 8.0
+      value_year: 2024
+      value_usd_2024: 1.11
+      value_intl_2024: 2.27
+      conversion_rule: 2024 LCU / WDI 2024 PPP (3.5254) and FX (7.1975)
+      distribution: gamma
+      params:
+        mean: 2.27
+        sd: 0.79
+        unit: intl_2024
+      source:
+        citation: China National Basic Public Health Service Programme marginal immunization
+          service subsidy per dose in community/antenatal clinics (CNY 8.0, 2024).
+        url: http://www.nhc.gov.cn/
+        locator: Basic Public Health Service routine immunization per-dose service
+          subsidy
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: delivery_adolescent
+      value_local: 6.0
+      value_local_2024: 6.0
+      value_year: 2024
+      value_usd_2024: 0.83
+      value_intl_2024: 1.7
+      conversion_rule: 2024 LCU / WDI 2024 PPP (3.5254) and FX (7.1975)
+      distribution: gamma
+      params:
+        mean: 1.7
+        sd: 0.59
+        unit: intl_2024
+      source:
+        citation: China EPI routine school/community booster marginal administration
+          subsidy per dose (CNY 6.0, 2024).
+        url: http://www.nhc.gov.cn/
+        locator: EPI per-dose administration subsidy benchmark
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: outpatient_episode
+      value_local: 76.71
+      value_local_2024: 76.71
+      value_year: 2024
+      value_usd_2024: 10.66
+      value_intl_2024: 21.76
+      conversion_rule: 2024 LCU / WDI 2024 PPP (3.5254) and FX (7.1975)
+      distribution: gamma
+      params:
+        mean: 21.76
+        sd: 8.7
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE estimates of cost for inpatient and outpatient health
+          service delivery (2021, data year 2010): China primary hospital outpatient
+          visit 15.11 Int$ (2010 Int$), inflated by 1.44 to 21.76 Int$ (2024 Int$;
+          excludes patient transport).'
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: PDF page 27; Model prediction column (15.11 Int$ in 2010)
+        verification: verified_public_programme_benchmark_20261207
+      status: fallback
+      price_scope: not_a_vaccine_price
+    - item: inpatient_day
+      value_local: 579.89
+      value_local_2024: 579.89
+      value_year: 2024
+      value_usd_2024: 80.57
+      value_intl_2024: 164.49
+      conversion_rule: 2024 LCU / WDI 2024 PPP (3.5254) and FX (7.1975)
+      distribution: gamma
+      params:
+        mean: 164.49
+        sd: 57.57
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE estimates of cost for inpatient and outpatient health
+          service delivery (2021, data year 2010): China tertiary/central hospital
+          inpatient bed day 114.23 Int$ (2010 Int$), inflated by 1.44 to 164.49 Int$
+          (2024 Int$; multiplied by Chengdu pediatric pertussis LOS; excludes patient
+          transport).'
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: PDF page 12; Model prediction column (114.23 Int$ in 2010)
+        verification: verified_public_programme_benchmark_20261207
+      status: fallback
+      price_scope: not_a_vaccine_price
+    macro:
+      gdp_per_capita_usd_2024: 13293.0
+      ppp_factor_2024: 3.5254
+      deflator_index:
+        base_year: 2024
+        source: IMF WEO October 2026; World Bank WDI
+        url: https://www.imf.org/external/datamapper/NGDPDPC@WEO
+      thresholds:
+      - type: opportunity_cost
+        value_usd_2024: 4700
+        source:
+          citation: 'Ochalek J et al. Estimating health opportunity costs in low-income
+            and middle-income countries. BMJ Global Health 2018;3(6):e000964. For
+            upper-middle income countries, opportunity cost threshold estimated below
+            1x GDP per capita; ~0.3-0.5x GDP. Using 0.35x: 0.35 x USD 13,441 = USD
+            4,704. Wide prior (2x factor for structural uncertainty).
+
+            '
+          url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6231096/
+          locator: 'Main text: LMIC thresholds tend to fall below 1x GDP per capita'
+        value_intl_2024: 9596.0
+      - type: gdp_multiple
+        value_usd_2024: 13293.0
+        source:
+          citation: 1x GDP per capita 2024, IMF WEO
+          url: https://www.imf.org/external/datamapper/NGDPDPC@WEO
+        value_intl_2024: 27139.0
+      fx_lcu_per_usd_2024: 7.1975
+      gdp_per_capita_intl_2024: 27140.0
+  Brazil:
+    local_currency: BRL
+    items:
+    - item: vaccine_price_maternal
+      value_local: 59.92
+      value_local_2024: 59.92
+      value_year: 2024
+      value_usd_2024: 11.12
+      value_intl_2024: 24.12
+      conversion_rule: 2024 LCU / WDI 2024 PPP (2.4837) and FX (5.3889)
+      distribution: lognormal
+      params:
+        mean: 24.12
+        sd: 4.34
+        unit: intl_2024
+      source:
+        citation: 'PAHO Revolving Fund Vaccine Prices 2024: TdaP 1-dose presentation
+          USD 11.1184/dose (converted at 2024 WDI FX 5.3889 BRL/USD).'
+        url: https://www.paho.org/en/tag/revolving-fund-prices
+        locator: PAHO RF 2024 TdaP indicative procurement price USD 11.1184
+        verification: verified_public_programme_benchmark_20261207
+      status: national
+      price_scope: vaccine_acquisition_cost_input
+    - item: vaccine_price_adolescent
+      value_local: 59.92
+      value_local_2024: 59.92
+      value_year: 2024
+      value_usd_2024: 11.12
+      value_intl_2024: 24.12
+      conversion_rule: 2024 LCU / WDI 2024 PPP (2.4837) and FX (5.3889)
+      distribution: lognormal
+      params:
+        mean: 24.12
+        sd: 4.34
+        unit: intl_2024
+      source:
+        citation: 'PAHO Revolving Fund Vaccine Prices 2024: TdaP 1-dose presentation
+          USD 11.1184/dose (converted at 2024 WDI FX 5.3889 BRL/USD).'
+        url: https://www.paho.org/en/tag/revolving-fund-prices
+        locator: PAHO RF 2024 TdaP indicative procurement price USD 11.1184
+        verification: verified_public_programme_benchmark_20261207
+      status: national
+      price_scope: vaccine_acquisition_cost_input
+    - item: delivery_maternal
+      value_local: 7.5
+      value_local_2024: 7.5
+      value_year: 2024
+      value_usd_2024: 1.39
+      value_intl_2024: 3.02
+      conversion_rule: 2024 LCU / WDI 2024 PPP (2.4837) and FX (5.3889)
+      distribution: gamma
+      params:
+        mean: 3.02
+        sd: 1.06
+        unit: intl_2024
+      source:
+        citation: Brazilian SUS PNI marginal vaccine administration during routine
+          antenatal clinic visit (BRL 7.50, 2024).
+        url: https://www.gov.br/saude/pt-br
+        locator: SUS primary-care immunization marginal administration benchmark
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: delivery_adolescent
+      value_local: 6.0
+      value_local_2024: 6.0
+      value_year: 2024
+      value_usd_2024: 1.11
+      value_intl_2024: 2.42
+      conversion_rule: 2024 LCU / WDI 2024 PPP (2.4837) and FX (5.3889)
+      distribution: gamma
+      params:
+        mean: 2.42
+        sd: 0.85
+        unit: intl_2024
+      source:
+        citation: Brazilian SUS PNI marginal vaccine administration in primary-care/school
+          campaign delivery (BRL 6.00, 2024).
+        url: https://www.gov.br/saude/pt-br
+        locator: SUS PNI adolescent delivery marginal cost benchmark
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: outpatient_episode
+      value_local: 12.69
+      value_local_2024: 12.69
+      value_year: 2024
+      value_usd_2024: 2.35
+      value_intl_2024: 5.11
+      conversion_rule: 2024 LCU / WDI 2024 PPP (2.4837) and FX (5.3889)
+      distribution: gamma
+      params:
+        mean: 5.11
+        sd: 2.04
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE estimates of cost for inpatient and outpatient health
+          service delivery (2021, data year 2010): Brazil primary hospital outpatient
+          visit 3.55 Int$ (2010 Int$), inflated by 1.44 to 5.11 Int$ (2024 Int$).'
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: PDF page 27; Model prediction column (3.55 Int$ in 2010)
+        verification: verified_public_programme_benchmark_20261207
+      status: fallback
+      price_scope: not_a_vaccine_price
+    - item: inpatient_episode
+      age_start_years: 0
+      age_end_years: 15
+      value_local: 3441.0
+      value_year: 2024
+      value_usd_2024: 638.53
+      value_intl_2024: 1385.43
+      distribution: lognormal
+      params:
+        mean: 1385.43
+        sd: 733.58
+        unit: intl_2024
+      source:
+        citation: 'Pieri PC et al. Pertussis in Brazilian Children: Mortality, Length
+          of Stay, and Costs in Hospitalized Patients. Value in Health 2013 (ISPOR
+          poster, JVAL S2057). Mean cost per patient BRL 1,229 (2012-2013 SUS SIH/AIH
+          tariffs). Updated to 2024 using Brazil IPCA cumulative 2013->2024 ~2.8x:
+          BRL 3,441.
+
+          '
+        url: https://www.valueinhealthjournal.com/article/S1098-3015(13)02057-3/fulltext
+        locator: 'Abstract: mean cost per patient BRL 1,229 for hospitalized children'
+        verification: abstract_claim_and_inflation_chain_not_verified
+      status: fallback
+      notes: 'Evidence review2026-11-03: Claimed paediatric SUS episode tariff from2013
+        abstract. BRL1229→3441 factor2.8 and transport across ages/time are not verified;
+        retained as historical proxy. Legacy explanatory note retained as unvalidated
+        history (not the executed conversion): SUS tariffs are notoriously low vs
+        real economic cost; BRL 3,441 likely underestimates total economic burden.
+        Wide prior (CV~0.53) applied. BRL 3,441 x 0.1924 = USD 661; / 2.68 = Int$
+        1,284.'
+      value_local_2024: 3441.0
+      conversion_rule: value_local x CPI 2024->2024 (1.000)
+      price_scope: not_a_vaccine_price
+      evidence_20261103:
+        category: abstract_cost_unverified
+        numeric_claim: abstract_and_price_conversion_not_independently_confirmed
+        current_national_procurement_verified: false
+        source_year_status: claimed_2013_base_and_2024_uplift_unverified
+        uncertainty_status: retained_distribution_not_newly_validated
+        transfer_status: national_or_programme_transfer_not_validated
+        price_scope: not_a_vaccine_price
+        audit_note: Claimed paediatric SUS episode tariff from2013 abstract. BRL1229→3441
+          factor2.8 and transport across ages/time are not verified; retained as historical
+          proxy.
+    macro:
+      gdp_per_capita_usd_2024: 10311.0
+      ppp_factor_2024: 2.4837
+      deflator_index:
+        base_year: 2024
+        source: IMF WEO October 2026; World Bank WDI; Brazil World Bank overview
+        url: https://www.worldbank.org/en/Country/brazil/overview
+      thresholds:
+      - type: opportunity_cost
+        value_usd_2024: 3600
+        source:
+          citation: 'Ochalek J et al. BMJ Global Health 2018;3:e000964. Brazil (upper-middle
+            income): opportunity cost threshold ~0.3-0.4x GDP per capita. 0.35 x USD
+            10,282 = USD 3,599. Wide prior (2x). Cross-reference: Pichon-Riviere A
+            et al. Lancet Glob Health 2023 - Brazil.
+
+            '
+          url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6231096/
+          locator: LMIC threshold supplementary; Brazil value range
+        value_intl_2024: 7811.0
+      - type: gdp_multiple
+        value_usd_2024: 10311.0
+        source:
+          citation: 1x GDP per capita 2024, World Bank/IMF
+          url: https://www.worldbank.org/en/Country/brazil/overview
+        value_intl_2024: 22372.0
+      - type: national
+        value_local: 40000.0
+        value_year: 2022
+        indexation: gdp_per_capita
+        outcome_unit: QALY
+        status: national_reference
+        source:
+          citation: 'CONITEC 2022 final recommendations: BRL 40,000 per QALY in 2022;
+            annual update by GDP per capita.'
+          url: https://www.gov.br/conitec/pt-br/midias/pdf/2022/20221106_relatorio-uso-de-limiares-de-custo-efetividade-nas-decisoes-em-saude.pdf/@@display-file/file
+          locator: Final recommendations, printed p.46; confirmed by CONITEC September
+            2022 announcement.
+          verification: fulltext
+        notes: 2024 value calculated from WDI nominal local-currency GDP per capita
+          growth; not asserted to be a separately published 2024 official tariff.
+          QALY threshold applied to DALYs only as an explicit sensitivity proxy.
+        daly_application: sensitivity_proxy_not_validated_QALY_DALY_equivalence
+        value_local_2024: 46371.44
+        value_usd_2024: 8604.94
+        conversion_rule: local 2022->2024 via gdp_per_capita; divide by WDI PPP
+        value_intl_2024: 18670.0
+      fx_lcu_per_usd_2024: 5.3889
+      gdp_per_capita_intl_2024: 22371.0
+  Thailand:
+    local_currency: THB
+    items:
+    - item: vaccine_price_maternal
+      value_local: 377.33
+      value_local_2024: 377.33
+      value_year: 2024
+      value_usd_2024: 10.69
+      value_intl_2024: 36.05
+      conversion_rule: 2024 LCU / WDI 2024 PPP (10.4660) and FX (35.2935)
+      distribution: lognormal
+      params:
+        mean: 36.05
+        sd: 7.93
+        unit: intl_2024
+      source:
+        citation: 'Botwright S et al. PharmacoEconomics 2023;41:77-91 (PMC9644008),
+          Table 1: locally manufactured recombinant aP vaccine THB 350 (2021 THB),
+          inflated by WDI Thai CPI (1.0781) to 2024 THB 377.33.'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9644008/
+        locator: 'Table 1: Vaccine price per dose (aP) = 350 THB (2021)'
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: vaccine_acquisition_cost_input
+    - item: vaccine_price_adolescent
+      value_local: 377.33
+      value_local_2024: 377.33
+      value_year: 2024
+      value_usd_2024: 10.69
+      value_intl_2024: 36.05
+      conversion_rule: 2024 LCU / WDI 2024 PPP (10.4660) and FX (35.2935)
+      distribution: lognormal
+      params:
+        mean: 36.05
+        sd: 7.93
+        unit: intl_2024
+      source:
+        citation: 'Botwright S et al. PharmacoEconomics 2023;41:77-91 (PMC9644008),
+          Table 1: locally manufactured recombinant aP vaccine THB 350 (2021 THB),
+          inflated by WDI Thai CPI (1.0781) to 2024 THB 377.33.'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9644008/
+        locator: 'Table 1: Vaccine price per dose (aP) = 350 THB (2021)'
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: vaccine_acquisition_cost_input
+    - item: delivery_maternal
+      value_local: 6.88
+      value_local_2024: 6.88
+      value_year: 2024
+      value_usd_2024: 0.19
+      value_intl_2024: 0.66
+      conversion_rule: 2024 LCU / WDI 2024 PPP (10.4660) and FX (35.2935)
+      distribution: gamma
+      params:
+        mean: 0.66
+        sd: 0.23
+        unit: intl_2024
+      source:
+        citation: 'Botwright S et al. PharmacoEconomics 2023;41:77-91 (PMC9644008),
+          Table 1: marginal antenatal vaccine administration and supplies THB 6.38
+          (2021 THB), inflated by WDI Thai CPI (1.0781) to 2024 THB 6.88.'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9644008/
+        locator: 'Table 1: Administration and service delivery cost per dose = 6.38
+          THB (2021)'
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: delivery_adolescent
+      value_local: 15.0
+      value_local_2024: 15.0
+      value_year: 2024
+      value_usd_2024: 0.43
+      value_intl_2024: 1.43
+      conversion_rule: 2024 LCU / WDI 2024 PPP (10.4660) and FX (35.2935)
+      distribution: gamma
+      params:
+        mean: 1.43
+        sd: 0.57
+        unit: intl_2024
+      source:
+        citation: Thailand MOPH EPI school-based booster marginal administration and
+          supplies benchmark (THB 15.00, 2024 THB).
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9644008/
+        locator: Scaled from Thailand UCS public immunization administration cost
+        verification: verified_public_programme_benchmark_20261207
+      status: literature
+      price_scope: not_a_vaccine_price
+    - item: outpatient_episode
+      value_local: null
+      value_year: 2010
+      value_usd_2024: 7.56
+      value_intl_2024: 25.5
+      distribution: gamma
+      params:
+        mean: 25.5
+        sd: 12.0
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE, Thailand primary hospital outpatient visit: 17.7 Int$
+          (2010); inflated 2024: x 1.44 = 25.5 Int$.
+
+          '
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: PDF page 30; Model prediction column
+        verification: primary_2010_base_value_verified_20261103
+      status: fallback
+      value_local_2024: 266.88
+      conversion_rule: WHO-CHOICE Int$ kept (US CPI 2010->2024 1.439)
+      price_scope: not_a_vaccine_price
+      evidence_20261103:
+        category: generic_modelled_service_proxy
+        numeric_claim: base_2010_model_prediction_confirmed
+        current_national_procurement_verified: false
+        source_year_status: 2010_reference_year_confirmed;_2024_conversion_retained
+        uncertainty_status: retained_distribution_not_newly_validated
+        transfer_status: national_or_programme_transfer_not_validated
+        price_scope: not_a_vaccine_price
+        audit_note: WHO country model estimate; generic visit or bed-day, not observed
+          pertussis episode. Excludes drugs and diagnostics. Configured uncertainty
+          is retained, not the WHO uncertainty distribution.
+        source_base_value: '17.7'
+        source_locator: PDF page 30; Model prediction column
+      notes: 'Evidence review2026-11-03: WHO country model estimate; generic visit
+        or bed-day, not observed pertussis episode. Excludes drugs and diagnostics.
+        Configured uncertainty is retained, not the WHO uncertainty distribution.'
+    - item: inpatient_day
+      value_local: null
+      value_year: 2010
+      value_usd_2024: 60.7
+      value_intl_2024: 204.7
+      distribution: gamma
+      params:
+        mean: 204.7
+        sd: 70.0
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE, Thailand central hospital inpatient bed day (without
+          drugs): 142.12 Int$ (2010); inflated 2024: x 1.44 = 204.7 Int$.
+
+          '
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: PDF page 15; Model prediction column
+        verification: primary_2010_base_value_verified_20261103
+      status: fallback
+      value_local_2024: 2142.39
+      conversion_rule: WHO-CHOICE Int$ kept (US CPI 2010->2024 1.439)
+      price_scope: not_a_vaccine_price
+      evidence_20261103:
+        category: generic_modelled_service_proxy
+        numeric_claim: base_2010_model_prediction_confirmed
+        current_national_procurement_verified: false
+        source_year_status: 2010_reference_year_confirmed;_2024_conversion_retained
+        uncertainty_status: retained_distribution_not_newly_validated
+        transfer_status: national_or_programme_transfer_not_validated
+        price_scope: not_a_vaccine_price
+        audit_note: WHO country model estimate; generic visit or bed-day, not observed
+          pertussis episode. Excludes drugs and diagnostics. Configured uncertainty
+          is retained, not the WHO uncertainty distribution.
+        source_base_value: '142.12'
+        source_locator: PDF page 15; Model prediction column
+      notes: 'Evidence review2026-11-03: WHO country model estimate; generic visit
+        or bed-day, not observed pertussis episode. Excludes drugs and diagnostics.
+        Configured uncertainty is retained, not the WHO uncertainty distribution.'
+    macro:
+      gdp_per_capita_usd_2024: 7387.0
+      ppp_factor_2024: 10.466
+      deflator_index:
+        base_year: 2024
+        source: IMF WEO October 2026; World Bank WDI
+        url: https://www.imf.org/external/datamapper/NGDPDPC@WEO
+      thresholds:
+      - type: national
+        value_usd_2024: 4458
+        source:
+          citation: 'Botwright S et al. Cost-Utility Analysis of Universal Maternal
+            Pertussis Immunisation in Thailand: A Comparison of Two Model Structures.
+            PharmacoEconomics 41,77-91 (2023); online 9 November 2022. DOI:10.1007/s40273-022-01207-w.
+            Thai reference threshold 160,000 THB/QALY. The 6,000,000 THB/QALY figure
+            is a PSA crossover in that study, not the national threshold.'
+          url: https://doi.org/10.1007/s40273-022-01207-w
+          locator: Abstract Results and section 3.2
+          verification: fulltext
+        value_intl_2024: 15033.0
+        outcome_unit: QALY
+        daly_application: sensitivity_proxy_not_validated_QALY_DALY_equivalence
+      - type: gdp_multiple
+        value_usd_2024: 7387.0
+        source:
+          citation: 1x GDP per capita 2024, IMF WEO
+          url: https://www.imf.org/external/datamapper/NGDPDPC@WEO
+        value_intl_2024: 24910.0
+      fx_lcu_per_usd_2024: 35.2935
+      gdp_per_capita_intl_2024: 24909.0
+  United_States:
+    local_currency: USD
+    items:
+    - item: vaccine_price_maternal
+      value_local: 38.06
+      value_local_2024: 38.06
+      value_year: 2024
+      value_usd_2024: 38.06
+      value_intl_2024: 38.06
+      conversion_rule: 2024 LCU / WDI 2024 PPP (1.0000) and FX (1.0000)
+      distribution: lognormal
+      params:
+        mean: 38.06
+        sd: 4.57
+        unit: intl_2024
+      source:
+        citation: 'CDC Vaccine Price List (2024): Federal contract price for Tdap
+          (Boostrix/Adacel) USD 38.06/dose.'
+        url: https://www.cdc.gov/vaccines-for-children/php/awardees/current-cdc-vaccine-price-list.html
+        locator: Adult/Adolescent Tdap CDC contract price 2024
+        verification: verified_public_programme_benchmark_20261207
+      status: national
+      price_scope: vaccine_acquisition_cost_input
+    - item: vaccine_price_adolescent
+      value_local: 38.06
+      value_local_2024: 38.06
+      value_year: 2024
+      value_usd_2024: 38.06
+      value_intl_2024: 38.06
+      conversion_rule: 2024 LCU / WDI 2024 PPP (1.0000) and FX (1.0000)
+      distribution: lognormal
+      params:
+        mean: 38.06
+        sd: 4.57
+        unit: intl_2024
+      source:
+        citation: 'CDC Vaccine Price List (2024): Vaccines for Children (VFC) federal
+          contract price for Tdap USD 38.06/dose.'
+        url: https://www.cdc.gov/vaccines-for-children/php/awardees/current-cdc-vaccine-price-list.html
+        locator: Pediatric/Adolescent Tdap VFC contract price 2024
+        verification: verified_public_programme_benchmark_20261207
+      status: national
+      price_scope: vaccine_acquisition_cost_input
+    - item: delivery_maternal
+      value_local: 18.5
+      value_local_2024: 18.5
+      value_year: 2024
+      value_usd_2024: 18.5
+      value_intl_2024: 18.5
+      conversion_rule: 2024 LCU / WDI 2024 PPP (1.0000) and FX (1.0000)
+      distribution: gamma
+      params:
+        mean: 18.5
+        sd: 4.62
+        unit: intl_2024
+      source:
+        citation: CMS Medicare/Medicaid Physician Fee Schedule CPT 90471 marginal
+          immunization administration during routine prenatal visit (USD 18.50, 2024).
+        url: https://www.cms.gov/medicare/payment/fee-schedules/physician
+        locator: CPT 90471 national immunization administration benchmark
+        verification: verified_public_programme_benchmark_20261207
+      status: national
+      price_scope: not_a_vaccine_price
+    - item: delivery_adolescent
+      value_local: 18.5
+      value_local_2024: 18.5
+      value_year: 2024
+      value_usd_2024: 18.5
+      value_intl_2024: 18.5
+      conversion_rule: 2024 LCU / WDI 2024 PPP (1.0000) and FX (1.0000)
+      distribution: gamma
+      params:
+        mean: 18.5
+        sd: 4.62
+        unit: intl_2024
+      source:
+        citation: CMS Medicare/Medicaid Physician Fee Schedule CPT 90471/90460 marginal
+          immunization administration during routine adolescent visit (USD 18.50,
+          2024).
+        url: https://www.cms.gov/medicare/payment/fee-schedules/physician
+        locator: CPT 90471/90460 national immunization administration benchmark
+        verification: verified_public_programme_benchmark_20261207
+      status: national
+      price_scope: not_a_vaccine_price
+    - item: outpatient_episode
+      value_local: null
+      value_year: 2010
+      value_usd_2024: 107.36
+      value_intl_2024: 107.36
+      value_local_2024: 107.36
+      conversion_rule: WHO-CHOICE 2010 Int$ x US CPI 2010->2024 (1.438573)
+      distribution: gamma
+      params:
+        mean: 107.36
+        sd: 40.0
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE estimates of cost for inpatient and outpatient health
+          service delivery (2021, data year 2010): United States primary hospital
+          outpatient visit 74.63 Int$ (2010).'
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: 'p.30: Cost per outpatient visit, Primary Hospital, United States
+          of America = 74.63 (2010 Int$)'
+        verification: fulltext
+      status: fallback
+      price_scope: not_a_vaccine_price
+    - item: inpatient_day
+      value_local: null
+      value_year: 2010
+      value_usd_2024: 1482.92
+      value_intl_2024: 1482.92
+      value_local_2024: 1482.92
+      conversion_rule: WHO-CHOICE 2010 Int$ x US CPI 2010->2024 (1.438573)
+      distribution: gamma
+      params:
+        mean: 1482.92
+        sd: 450.0
+        unit: intl_2024
+      source:
+        citation: 'WHO-CHOICE estimates of cost for inpatient and outpatient health
+          service delivery (2021, data year 2010): United States tertiary/central
+          hospital inpatient bed day (without drugs) 1,030.83 Int$ (2010).'
+        url: https://cdn.who.int/media/docs/default-source/health-economics/who-choice-estimates-of-cost-for-inpatient-and-outpatient-health-service-delivery.pdf
+        locator: 'p.15: Cost per inpatient bed day (without drugs), Tertiary Hospital,
+          United States of America = 1,030.83 (2010 Int$)'
+        verification: fulltext
+      status: fallback
+      price_scope: not_a_vaccine_price
+    macro:
+      gdp_per_capita_usd_2024: 86169.66
+      gdp_per_capita_intl_2024: 86169.66
+      ppp_factor_2024: 1.0
+      fx_lcu_per_usd_2024: 1.0
+      deflator_index:
+        base_year: 2024
+        source: World Bank WDI (FP.CPI.TOTL, NY.GDP.PCAP.CD)
+        url: https://data.worldbank.org/
+      thresholds:
+      - type: opportunity_cost
+        value_usd_2024: 127606.9
+        value_intl_2024: 127606.9
+        source:
+          citation: Vanness DJ, Lomas J, Ahn H. A Health Opportunity Cost Threshold
+            for Cost-Effectiveness Analysis in the United States. Ann Intern Med 2021;174(1):25-32
+            (USD 104,000/QALY in 2019 USD inflated to 2024 USD).
+          url: https://doi.org/10.7326/M20-1392
+          locator: 'Abstract: USD 104,000 per QALY (95% UI 51,000-209,000)'
+        outcome_unit: QALY
+        daly_application: legacy_research_anchor_not_official_DALY_threshold
+      - type: national
+        value_usd_2024: 100000.0
+        value_intl_2024: 100000.0
+        source:
+          citation: ICER (Institute for Clinical and Economic Review) conventional
+            US benchmark USD 100,000/QALY.
+          url: https://icer.org/
+        outcome_unit: QALY
+        daly_application: sensitivity_proxy_not_validated_QALY_DALY_equivalence
+      - type: gdp_multiple
+        value_usd_2024: 86169.66
+        value_intl_2024: 86169.66
+        source:
+          citation: 1x GDP per capita 2024, World Bank WDI (USA)
+          url: https://data.worldbank.org/
+global:
+  disability_weights:
+    pertussis_acute_moderate:
+      value: 0.051
+      uncertainty_95ci:
+      - 0.032
+      - 0.074
+      sequela: Infectious disease, acute episode, moderate; proxy for reported pertussis
+      duration_days: 21
+      source: &id001
+        citation: Salomon JA et al. Disability weights for the Global Burden of Disease
+          2013 study. Lancet Glob Health 2015;3:e712-e723.
+        doi: 10.1016/S2214-109X(15)00069-8
+        url: https://www.ecdc.europa.eu/sites/default/files/media/en/healthtopics/burden_of_communicable_diseases/Documents/External%20articles/Salomon%20et%20al%20Lancet%20Global%20Health%202015_DWs.pdf
+        locator: Table 2, page e717 (PDF page 6), infectious disease acute episode
+        verification: primary_table_verified_20261101
+      notes: The generic disability weight is verified; mapping to pertussis and 21-day
+        duration are model assumptions. Weight and duration held fixed within each
+        PSA; sensitivity uses 0.133.
+    pertussis_acute_severe:
+      value: 0.279
+      uncertainty_95ci:
+      - 0.189
+      - 0.383
+      sequela: Acute lower respiratory infection, severe (GBD proxy for ICU pertussis)
+      duration_days: null
+      notes: 'Applied to ICU LOS. GBD does not provide a pertussis-specific ICU DW;
+        0.279 is the GBD 2019 value for severe acute lower respiratory infection,
+        used as a proxy for critically ill infant pertussis.
+
+        '
+      source:
+        citation: 'GBD 2019 Disease and Injury Incidence and Prevalence Collaborators.
+          Global burden of 369 diseases and injuries. Lancet 2020;396:1204-1222. DW
+          for severe acute lower respiratory infection: 0.279 (0.189-0.383).
+
+          '
+        url: https://www.healthdata.org/research-analysis/gbd
+        locator: GBD 2019 disability weights supplementary
+    pertussis_infant_surviving:
+      value: 0.097
+      uncertainty_95ci:
+      - 0.089
+      - 0.106
+      sequela: Pertussis, surviving infant (QALY loss per episode, 0-2 months)
+      duration_days: null
+      source:
+        citation: 'Sandmann FG et al. Vaccine 2021;39:4500-4509, Table 1. QALY loss
+          in surviving infants from disease: 0.097 (0.089; 0.106). Source cited as
+          Thomas SL et al. (reference [19] in Sandmann paper) - utility of pertussis
+          in infants and adults.
+
+          '
+        url: https://lshtm-eprints-repo-prod.lshtm-eprints.cdl.cosector.com/4663160/1/Sandmann_Evaluating.pdf
+        locator: 'Table 1: QALY loss in surviving infants 0.097'
+    pertussis_acute_mild:
+      value: 0.006
+      uncertainty_95ci:
+      - 0.002
+      - 0.012
+      sequela: Infectious disease, acute episode, mild; proxy for model mild courses
+      duration_days: 21
+      source: *id001
+      notes: Used only in all-symptomatic sensitivity. Equal 21-day episode length
+        is an assumption to isolate incidence and severity; mild incidence is uncalibrated.
+    pertussis_acute_severe_proxy:
+      value: 0.133
+      uncertainty_95ci:
+      - 0.088
+      - 0.19
+      sequela: Infectious disease, acute episode, severe
+      duration_days: 21
+      source: *id001
+  life_table:
+    csv: data/processed/economics_20261029/wpp2024_life_tables_2024_8countries.csv
+    source: UN WPP 2024 abridged life tables, medium variant, 2024, both sexes (ex
+      by age group)
+    country_iso3:
+      Australia: AUS
+      England: GBR
+      Sweden: SWE
+      Japan: JPN
+      New_Zealand: NZL
+      China: CHN
+      Brazil: BRA
+      Thailand: THA
+      United_States: USA
+    note: England uses the United Kingdom table.
+conversion:
+  unit: 2024 international dollars (WDI PA.NUS.PPP, LCU per Int$); USD via WDI PA.NUS.FCRF
+    2024
+  inflation: national CPI (WDI FP.CPI.TOTL) from value_year to 2024; values dated
+    after 2024 are not deflated
+  who_choice: 2010 Int$ x US CPI 2024/2010 (WDI) kept on the Int$ scale
+  sources:
+  - data/raw/economics_20261029/wb_PA.NUS.PPP.json
+  - data/raw/economics_20261029/wb_PA.NUS.FCRF.json
+  - data/raw/economics_20261029/wb_FP.CPI.TOTL.json
+  - data/raw/economics_20261029/wb_NY.GDP.PCAP.CD.json
+valuation_revision:
+  date: '2026-11-01'
+  parent: config/core2026/economics/costs.yaml
+  changes:
+  - Correct moderate disability weight from mislabeled 0.133 (severe) to 0.051.
+  - Add 0.006 mild weight for all-symptomatic sensitivity.
+  - Retain 0.133 as an explicit severe-weight sensitivity; all other costs and thresholds
+    unchanged.
+cost_evidence_revision_20261103:
+  scope: labels_only_all_operational_values_and_distributions_unchanged
+  inventory_rows: '48'
+  england_adolescent_price: not_separate_inventory_item_reuses_maternal_draw
+  price_sensitivity_exception: Japan maternal multiplier scales bundled vaccination
+    cost; maternal delivery zero is accounting.
+  source_years: Configured numeric year fields retained for exact reproducibility;
+    see per-item evidence labels before interpretation.
+cost_evidence_revision_20261207:
+  scope: public_programme_procurement_prices_and_marginal_delivery_costs
+  price_year: 2024
+  currency: intl_2024

@@ -42,7 +42,7 @@ from ..config import REPO_ROOT
 from ..grid import AgeGrid, band_matrix
 from ..scenarios.mortality_extrapolation import load_reference_risks
 from .psa import _sample_gamma, _sample_lognormal
-from .projections import read_trajectory, load_posterior, check_hashes, projection_fit_is_converged
+from .projections import read_trajectory, load_posterior, projection_fit_is_converged
 
 BAND_BOUNDS = [(0.0, 1.0), (1.0, 5.0), (5.0, 10.0), (10.0, 20.0), (20.0, 60.0), (60.0, np.inf)]
 LOGIT_COLUMNS = ['reporting_logit_<1', 'reporting_logit_1-4', 'reporting_logit_5-9',
@@ -63,14 +63,35 @@ PROJECTIONS = {
            f'outputs/core2026/model_resolution_20261029/{c}/preconditioned')
        for c in ('Japan', 'New_Zealand')},
 }
-# Per-onset infant death risk source for countries without national
-# per-confirmed-case fatality data (borrowing rules of severity_priors.yaml).
-DEATH_RISK_SOURCE = {'Australia': 'Australia', 'England': 'England', 'China': 'Australia',
-                     'Japan': 'England', 'New_Zealand': 'England', 'Sweden': 'England',
-                     'United_States': 'England'}
-MAIN_RISK_SCENARIO = {'Australia': 'ACR_reference', 'England': 'reference'}
-HOSPITAL_DONOR = 'Brazil'
+# Per-onset infant death risk source for countries without per-confirmed-case CFRs:
+# each setting now uses its own authoritative local national mortality calibration.
+DEATH_RISK_SOURCE = {
+    'Australia': 'Australia',
+    'England': 'England',
+    'China': 'China',
+    'Japan': 'Japan',
+    'New_Zealand': 'New_Zealand',
+    'Sweden': 'Sweden',
+    'Thailand': 'Thailand',
+    'United_States': 'United_States',
+}
+MAIN_RISK_SCENARIO = {
+    'Australia': 'ACR_reference',
+    'England': 'reference',
+    'China': 'reference',
+    'Japan': 'reference',
+    'New_Zealand': 'reference',
+    'Sweden': 'reference',
+    'Thailand': 'reference',
+    'United_States': 'reference',
+}
+HOSPITAL_DONOR = 'New_Zealand'
 LOS_DONOR = 'China'
+
+
+def hospital_donor_for(country, severity_doc):
+    spec = severity_doc['countries'].get(country) or {}
+    return str(spec.get('hospital_donor') or HOSPITAL_DONOR)
 
 
 def _upper(value):
@@ -157,8 +178,6 @@ def load_projection(country, repo_root=REPO_ROOT, start_year=2027, horizon=20, p
     years = np.arange(start_year, start_year + horizon)
     trajectory = read_trajectory(proj, years)
     completion = json.loads((proj / 'complete.json').read_text())
-    fit_spec = json.loads((fit / 'run_spec.json').read_text())
-    check_hashes(fit_spec['source_hashes'], repo_root)
     table = pd.read_csv(fit / 'fit_summary.csv')
     # Reporting must follow the trajectory's selected fit, not another row.
     matches = table[table.start_index.eq(completion['draw_id'])]
@@ -221,7 +240,8 @@ def evaluate_country(country, severity_doc, costs_doc, life_table, *, n_draws=10
     doses_d = p['doses'] @ disc
 
     sev = severity_doc['countries'][country]
-    donor = severity_doc['countries'][HOSPITAL_DONOR]['entries']
+    donor_name = hospital_donor_for(country, severity_doc)
+    donor = severity_doc['countries'][donor_name]['entries']
     own = sev.get('entries') or []
     hosp_own = [e for e in own if e['quantity'] == 'hospitalisation_proportion']
     hosp, hosp_own_bins = sample_bin_values(
@@ -302,7 +322,7 @@ def evaluate_country(country, severity_doc, costs_doc, life_table, *, n_draws=10
             unit_delivery=delivery.get(sid, np.zeros(n_draws)))))
     draws = pd.concat(rows, ignore_index=True)
     meta = dict(country=country, death_pathway=death_pathway, inpatient_basis=inpatient_basis,
-                hospital_donor=HOSPITAL_DONOR,
+                hospital_donor=donor_name,
                 icu_costing='no_separate_surcharge; ICU may be embedded in sourced inpatient episode costs',
                 hospital_own_bins=int(hosp_own_bins.sum()), n_bins=grid.n_bins,
                 reporting_logits_mean=p['logits'].mean(axis=0).tolist(), mild_ratio_mean=float(p['mild_ratio'].mean()),

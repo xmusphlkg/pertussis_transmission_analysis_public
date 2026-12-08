@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
-import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -35,11 +33,6 @@ class PriorSpec:
     value: Any
     bounds: tuple[float, float] | None
     sources: tuple[str, ...]
-
-
-def config_hash(payload: Any) -> str:
-    text = json.dumps(payload, sort_keys=True, default=str)
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def load_priors(path: Path = PRIORS_PATH) -> tuple[dict[str, PriorSpec], dict[str, dict]]:

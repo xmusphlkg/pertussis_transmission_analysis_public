@@ -1,84 +1,81 @@
 Setting,Horizon (years),Morbidity,Nasal cost interval (Int$/dose),Selected route,Maternal (%),Nasal (%),Tdap (%)
-Australia,20,Reported,0.0000 to 2.170,With Tdap,60,75,75
-Australia,20,Reported,2.170 to ∞,Standard,60,0,75
-Australia,20,"Symptomatic, differentiated",0.0000 to 8.708,With Tdap,60,75,75
-Australia,20,"Symptomatic, differentiated",8.708 to ∞,Standard,60,0,75
-Australia,30,Reported,0.0000 to 4.325,Standalone,60,90,75
-Australia,30,Reported,4.325 to 7.365,Standalone,60,75,75
-Australia,30,Reported,7.365 to ∞,Standard,60,0,75
-Australia,30,"Symptomatic, differentiated",0.0000 to 16.872,Standalone,60,90,75
-Australia,30,"Symptomatic, differentiated",16.872 to 27.237,Standalone,60,75,75
-Australia,30,"Symptomatic, differentiated",27.237 to ∞,Standard,60,0,90
-England,20,Reported,0.0000 to 1.994,Standalone,73,90,0
-England,20,Reported,1.994 to 2.158,Standalone,73,50,0
-England,20,Reported,2.158 to ∞,Standard,73,0,0
-England,20,"Symptomatic, differentiated",0.0000 to 21.776,Standalone,73,90,0
-England,20,"Symptomatic, differentiated",21.776 to 22.513,Standalone,73,50,0
-England,20,"Symptomatic, differentiated",22.513 to ∞,Standard,73,0,0
-England,30,Reported,0.0000 to 1.035,Standalone,73,90,0
-England,30,Reported,1.035 to ∞,Standard,73,0,0
-England,30,"Symptomatic, differentiated",0.0000 to 10.542,Standalone,73,90,0
-England,30,"Symptomatic, differentiated",10.542 to ∞,Standard,73,0,0
-Sweden,20,Reported,0.0000 to 2.464,Standalone,50,90,90
-Sweden,20,Reported,2.464 to ∞,Standard,50,0,90
-Sweden,20,"Symptomatic, differentiated",0.0000 to 19.166,Standalone,90,90,90
-Sweden,20,"Symptomatic, differentiated",19.166 to ∞,Standard,90,0,90
-Sweden,30,Reported,0.0000 to 1.147,Standalone,50,90,90
-Sweden,30,Reported,1.147 to ∞,Standard,50,0,90
-Sweden,30,"Symptomatic, differentiated",0.0000 to 10.377,Standalone,70,90,90
-Sweden,30,"Symptomatic, differentiated",10.377 to ∞,Standard,90,0,90
-Japan,20,Reported,0.0000 to 3.957,Standalone,0,90,0
-Japan,20,Reported,3.957 to ∞,Standard,0,0,0
-Japan,20,"Symptomatic, differentiated",0.0000 to 17.658,Standalone,0,90,0
-Japan,20,"Symptomatic, differentiated",17.658 to ∞,Standard,0,0,0
-Japan,30,Reported,0.0000 to 1.250,Standalone,0,50,0
-Japan,30,Reported,1.250 to ∞,Standard,0,0,0
-Japan,30,"Symptomatic, differentiated",0.0000 to 3.332,Standalone,0,50,0
-Japan,30,"Symptomatic, differentiated",3.332 to ∞,Standard,0,0,0
-New Zealand,20,Reported,0.0000 to 0.653,Standalone,75,90,80
-New Zealand,20,Reported,0.653 to 0.991,Standalone,75,80,80
-New Zealand,20,Reported,0.991 to ∞,Standard,75,0,80
-New Zealand,20,"Symptomatic, differentiated",0.0000 to 5.298,With Tdap,75,90,90
-New Zealand,20,"Symptomatic, differentiated",5.298 to 6.678,Standalone,75,80,80
-New Zealand,20,"Symptomatic, differentiated",6.678 to ∞,Standard,75,0,80
-New Zealand,30,Reported,0.0000 to 1.094,Standalone,75,90,80
-New Zealand,30,Reported,1.094 to 1.298,Standalone,75,80,80
-New Zealand,30,Reported,1.298 to ∞,Standard,75,0,80
-New Zealand,30,"Symptomatic, differentiated",0.0000 to 9.108,With Tdap,75,90,90
-New Zealand,30,"Symptomatic, differentiated",9.108 to ∞,Standard,75,0,90
-United States,20,Reported,0.0000 to 3.741,Standalone,55,90,90
-United States,20,Reported,3.741 to ∞,Standard,55,0,90
-United States,20,"Symptomatic, differentiated",0.0000 to 50.780,Standalone,55,90,90
-United States,20,"Symptomatic, differentiated",50.780 to ∞,Standard,55,0,90
-United States,30,Reported,0.0000 to 2.307,Standalone,55,90,90
-United States,30,Reported,2.307 to ∞,Standard,55,0,90
-United States,30,"Symptomatic, differentiated",0.0000 to 30.557,Standalone,55,90,90
-United States,30,"Symptomatic, differentiated",30.557 to ∞,Standard,55,0,90
-China,20,Reported,0.0000 to 0.340,Standalone,0,90,0
-China,20,Reported,0.340 to 0.340,Standalone,0,70,0
-China,20,Reported,0.340 to 0.341,Standalone,0,50,0
-China,20,Reported,0.341 to ∞,Standard,0,0,0
-China,20,"Symptomatic, differentiated",0.0000 to 0.809,Standalone,0,90,0
-China,20,"Symptomatic, differentiated",0.809 to 0.810,Standalone,0,70,0
-China,20,"Symptomatic, differentiated",0.810 to 0.816,Standalone,0,50,0
-China,20,"Symptomatic, differentiated",0.816 to ∞,Standard,0,0,0
-China,30,Reported,0.0000 to 0.281,Standalone,0,90,0
-China,30,Reported,0.281 to 0.282,Standalone,0,70,0
-China,30,Reported,0.282 to ∞,Standard,0,0,0
-China,30,"Symptomatic, differentiated",0.0000 to 0.586,Standalone,0,90,0
-China,30,"Symptomatic, differentiated",0.586 to 0.590,Standalone,0,70,0
-China,30,"Symptomatic, differentiated",0.590 to 0.592,Standalone,0,50,0
-China,30,"Symptomatic, differentiated",0.592 to ∞,Standard,0,0,0
-Brazil,20,Reported,0.0000 to 0.672,Standalone,75,90,0
-Brazil,20,Reported,0.672 to ∞,Standard,75,0,0
-Brazil,20,"Symptomatic, differentiated",0.0000 to 11.896,Standalone,75,90,0
-Brazil,20,"Symptomatic, differentiated",11.896 to ∞,Standard,75,0,0
-Brazil,30,Reported,0.0000 to 0.0048,Standalone,75,90,0
-Brazil,30,Reported,0.0048 to ∞,Standard,75,0,0
+Australia,20,Reported,0.0000 to 1.400,Standalone,60,90,75
+Australia,20,Reported,1.400 to ∞,Standard,60,0,75
+Australia,20,"Symptomatic, differentiated",0.0000 to 20.979,With Tdap,90,90,90
+Australia,20,"Symptomatic, differentiated",20.979 to ∞,Standard,60,0,75
+Australia,30,Reported,0.0000 to 1.666,Standalone,60,90,75
+Australia,30,Reported,1.666 to ∞,Standard,60,0,75
+Australia,30,"Symptomatic, differentiated",0.0000 to 10.325,With Tdap,90,90,90
+Australia,30,"Symptomatic, differentiated",10.325 to ∞,Standard,90,0,90
+England,20,Reported,0.0000 to 0.982,Standalone,73,90,0
+England,20,Reported,0.982 to 1.738,Standalone,73,50,0
+England,20,Reported,1.738 to ∞,Standard,73,0,0
+England,20,"Symptomatic, differentiated",0.0000 to 12.246,Standalone,73,90,0
+England,20,"Symptomatic, differentiated",12.246 to 23.075,Standalone,73,50,0
+England,20,"Symptomatic, differentiated",23.075 to ∞,Standard,73,0,0
+England,30,Reported,0.0000 to 1.661,Standalone,73,90,0
+England,30,Reported,1.661 to ∞,Standard,73,0,0
+England,30,"Symptomatic, differentiated",0.0000 to 21.251,Standalone,73,90,0
+England,30,"Symptomatic, differentiated",21.251 to ∞,Standard,73,0,0
+Sweden,20,Reported,0.0000 to 1.083,Standalone,50,90,90
+Sweden,20,Reported,1.083 to ∞,Standard,50,0,90
+Sweden,20,"Symptomatic, differentiated",0.0000 to 32.209,Standalone,90,90,90
+Sweden,20,"Symptomatic, differentiated",32.209 to ∞,Standard,90,0,90
+Sweden,30,Reported,0.0000 to 0.920,Standalone,50,90,90
+Sweden,30,Reported,0.920 to ∞,Standard,50,0,90
+Sweden,30,"Symptomatic, differentiated",0.0000 to 29.351,Standalone,90,90,90
+Sweden,30,"Symptomatic, differentiated",29.351 to ∞,Standard,90,0,90
+Japan,20,Reported,0.0000 to 0.360,Standalone,0,50,0
+Japan,20,Reported,0.360 to ∞,Standard,0,0,0
+Japan,20,"Symptomatic, differentiated",0.0000 to 9.340,Standalone,0,50,0
+Japan,20,"Symptomatic, differentiated",9.340 to ∞,Standard,0,0,0
+Japan,30,Reported,0.0000 to 0.119,Standalone,0,90,0
+Japan,30,Reported,0.119 to 1.161,Standalone,0,70,0
+Japan,30,Reported,1.161 to ∞,Standard,0,0,0
+Japan,30,"Symptomatic, differentiated",0.0000 to 45.079,Standalone,0,70,0
+Japan,30,"Symptomatic, differentiated",45.079 to ∞,Standard,0,0,0
+New Zealand,20,Reported,0.0000 to 2.228,Standalone,90,90,80
+New Zealand,20,Reported,2.228 to ∞,Standard,90,0,80
+New Zealand,20,"Symptomatic, differentiated",0.0000 to 16.316,Standalone,90,90,80
+New Zealand,20,"Symptomatic, differentiated",16.316 to ∞,Standard,90,0,90
+New Zealand,30,Reported,0.0000 to 3.152,Standalone,90,90,80
+New Zealand,30,Reported,3.152 to 4.186,Standalone,90,80,80
+New Zealand,30,Reported,4.186 to ∞,Standard,90,0,80
+New Zealand,30,"Symptomatic, differentiated",0.0000 to 24.222,Standalone,90,90,80
+New Zealand,30,"Symptomatic, differentiated",24.222 to 27.743,Standalone,90,80,80
+New Zealand,30,"Symptomatic, differentiated",27.743 to ∞,Standard,90,0,90
+United States,20,Reported,0.0000 to 2.706,Standalone,55,90,90
+United States,20,Reported,2.706 to ∞,Standard,55,0,90
+United States,20,"Symptomatic, differentiated",0.0000 to 47.705,Standalone,55,90,90
+United States,20,"Symptomatic, differentiated",47.705 to ∞,Standard,55,0,90
+United States,30,Reported,0.0000 to 1.696,Standalone,55,90,90
+United States,30,Reported,1.696 to ∞,Standard,55,0,90
+United States,30,"Symptomatic, differentiated",0.0000 to 29.588,Standalone,55,90,90
+United States,30,"Symptomatic, differentiated",29.588 to ∞,Standard,55,0,90
+China,20,Reported,0.0000 to 0.0243,Standalone,0,90,0
+China,20,Reported,0.0243 to ∞,Standard,0,0,0
+China,20,"Symptomatic, differentiated",0.0000 to 0.610,Standalone,0,90,0
+China,20,"Symptomatic, differentiated",0.610 to ∞,Standard,0,0,0
+China,30,Reported,0.0000 to 0.0223,Standalone,0,90,0
+China,30,Reported,0.0223 to ∞,Standard,0,0,0
+China,30,"Symptomatic, differentiated",0.0000 to 0.482,Standalone,0,90,0
+China,30,"Symptomatic, differentiated",0.482 to ∞,Standard,0,0,0
+Brazil,20,Reported,0.0000 to 0.827,Standalone,75,50,0
+Brazil,20,Reported,0.827 to ∞,Standard,75,0,0
+Brazil,20,"Symptomatic, differentiated",0.0000 to 2.893,Standalone,75,50,0
+Brazil,20,"Symptomatic, differentiated",2.893 to ∞,Standard,75,0,0
+Brazil,30,Reported,0.0000 to 0.0109,Standalone,75,90,0
+Brazil,30,Reported,0.0109 to ∞,Standard,75,0,0
 Brazil,30,"Symptomatic, differentiated",0.0000 to ∞,Standard,75,0,0
-Thailand,20,Reported,0.0000 to ∞,Standard,50,0,0
-Thailand,20,"Symptomatic, differentiated",0.0000 to ∞,Standard,50,0,0
-Thailand,30,Reported,0.0000 to 0.0724,Standalone,50,90,0
-Thailand,30,Reported,0.0724 to ∞,Standard,50,0,0
-Thailand,30,"Symptomatic, differentiated",0.0000 to 1.808,Standalone,50,90,0
-Thailand,30,"Symptomatic, differentiated",1.808 to ∞,Standard,50,0,0
+Thailand,20,Reported,0.0000 to 0.299,Standalone,50,90,0
+Thailand,20,Reported,0.299 to 0.505,Standalone,50,70,0
+Thailand,20,Reported,0.505 to ∞,Standard,50,0,0
+Thailand,20,"Symptomatic, differentiated",0.0000 to 4.585,Standalone,50,90,0
+Thailand,20,"Symptomatic, differentiated",4.585 to 7.305,Standalone,50,70,0
+Thailand,20,"Symptomatic, differentiated",7.305 to ∞,Standard,50,0,0
+Thailand,30,Reported,0.0000 to 0.0614,Standalone,50,90,0
+Thailand,30,Reported,0.0614 to 0.0948,Standalone,50,50,0
+Thailand,30,Reported,0.0948 to ∞,Standard,50,0,0
+Thailand,30,"Symptomatic, differentiated",0.0000 to 0.332,Standalone,50,90,0
+Thailand,30,"Symptomatic, differentiated",0.332 to 0.701,Standalone,50,50,0
+Thailand,30,"Symptomatic, differentiated",0.701 to ∞,Standard,50,0,0

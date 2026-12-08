@@ -1,19 +1,19 @@
 Setting,Route,Valued health gains,Treatment savings,Standard vaccine savings,Standard delivery savings,Total cost boundary
-Australia,With Tdap,0.641,1.431,0.0733,0.0247,2.170
-Australia,Standalone,0.505,1.058,0.0897,0.0302,1.684
-England,With Tdap,2.224,0.914,−37.095,−14.224,−48.180
-England,Standalone,1.546,0.611,0.0000,0.0000,2.158
-Sweden,With Tdap,1.620,0.540,0.0204,0.0100,2.190
-Sweden,Standalone,1.823,0.607,0.0226,0.0111,2.464
-Japan,With Tdap,5.230,0.754,−56.419,−15.807,−66.243
-Japan,Standalone,3.500,0.457,0.0000,0.0000,3.957
-New Zealand,With Tdap,0.453,0.424,0.0277,0.0119,0.917
-New Zealand,Standalone,0.491,0.452,0.0343,0.0148,0.991
-United States,With Tdap,2.420,1.029,0.0794,0.0537,3.582
-United States,Standalone,2.526,1.075,0.0833,0.0563,3.741
-China,With Tdap,0.241,0.158,−28.748,−6.169,−34.518
-China,Standalone,0.210,0.131,0.0000,0.0000,0.341
-Brazil,With Tdap,0.732,0.109,−39.914,−5.389,−44.463
-Brazil,Standalone,0.585,0.0875,0.0000,0.0000,0.672
-Thailand,With Tdap,0.0060,0.0029,−61.776,−6.746,−68.514
-Thailand,Standalone,−0.0092,0.0012,0.0000,0.0000,−0.0080
+Australia,With Tdap,−0.0714,−0.640,−0.0033,−0.0013,−0.716
+Australia,Standalone,0.942,0.466,−0.0060,−0.0023,1.400
+England,With Tdap,1.856,0.653,−22.311,−11.400,−31.203
+England,Standalone,1.309,0.429,−0.0000,−0.0000,1.738
+Sweden,With Tdap,0.748,0.312,−0.0078,−0.0038,1.048
+Sweden,Standalone,0.773,0.323,−0.0080,−0.0039,1.083
+Japan,With Tdap,0.196,0.260,−29.703,−11.800,−41.046
+Japan,Standalone,0.153,0.207,−0.0000,−0.0000,0.360
+New Zealand,With Tdap,1.438,0.527,−0.0064,−0.0035,1.955
+New Zealand,Standalone,1.637,0.601,−0.0072,−0.0039,2.228
+United States,With Tdap,1.562,1.159,−0.0238,−0.0115,2.686
+United States,Standalone,1.576,1.166,−0.0242,−0.0118,2.706
+China,With Tdap,0.0074,0.0254,−7.128,−1.694,−8.789
+China,Standalone,0.0052,0.0192,−0.0000,−0.0000,0.0243
+Brazil,With Tdap,0.838,0.118,−24.219,−2.458,−25.721
+Brazil,Standalone,0.720,0.107,−0.0000,−0.0000,0.827
+Thailand,With Tdap,0.533,0.177,−36.126,−1.456,−36.873
+Thailand,Standalone,0.380,0.125,−0.0000,−0.0000,0.505

@@ -1,0 +1,22 @@
+{
+  "best_start": 0,
+  "all_starts_finished": true,
+  "fit_converged": true,
+  "status": "completed_local_fit",
+  "gradient_checks": [
+    {
+      "step": 5e-05,
+      "objective": 1789.8120054688175,
+      "max_active_projected_gradient": 0.0006084610504331067
+    },
+    {
+      "step": 1e-05,
+      "objective": 1789.8120054688175,
+      "max_active_projected_gradient": 0.0006059394763724413
+    }
+  ],
+  "gradient_scope": "full",
+  "seconds": 132.339949041605,
+  "optimizer_success": true,
+  "selection": "training posterior objective; held-out outcomes not used for selection"
+}

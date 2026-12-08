@@ -1,28 +1,28 @@
 Setting,Clinical AUC anchor,AUC ratio,Maternal coverage (%),Nasal coverage (%),Maximum nasal cost (Int$/dose)
-Australia,Lower AUC endpoint,0.00261,60,75,2.380
-Australia,Point estimate,0.05699,60,75,1.684
-Australia,Upper AUC endpoint,0.27746,60,75,1.558
-England,Lower AUC endpoint,0.00261,73,70,2.397
-England,Point estimate,0.05699,73,50,2.158
-England,Upper AUC endpoint,0.27746,73,90,1.531
-Sweden,Lower AUC endpoint,0.00261,50,90,2.812
-Sweden,Point estimate,0.05699,50,90,2.464
-Sweden,Upper AUC endpoint,0.27746,50,90,1.647
-Japan,Lower AUC endpoint,0.00261,0,90,5.090
-Japan,Point estimate,0.05699,0,90,3.957
-Japan,Upper AUC endpoint,0.27746,0,90,−0.318
-New Zealand,Lower AUC endpoint,0.00261,75,80,1.321
-New Zealand,Point estimate,0.05699,75,80,0.991
-New Zealand,Upper AUC endpoint,0.27746,75,90,0.482
-United States,Lower AUC endpoint,0.00261,55,90,4.054
-United States,Point estimate,0.05699,55,90,3.741
-United States,Upper AUC endpoint,0.27746,55,90,2.443
-China,Lower AUC endpoint,0.00261,0,50,0.403
-China,Point estimate,0.05699,0,50,0.341
-China,Upper AUC endpoint,0.27746,0,50,0.215
-Brazil,Lower AUC endpoint,0.00261,75,70,0.737
-Brazil,Point estimate,0.05699,75,90,0.672
-Brazil,Upper AUC endpoint,0.27746,75,90,0.370
-Thailand,Lower AUC endpoint,0.00261,50,90,0.0096
-Thailand,Point estimate,0.05699,50,90,−0.0080
-Thailand,Upper AUC endpoint,0.27746,50,50,−0.0075
+Australia,Lower AUC endpoint,0.00261,60,90,5.740
+Australia,Point estimate,0.05699,60,90,1.400
+Australia,Upper AUC endpoint,0.27746,60,90,−1.284
+England,Lower AUC endpoint,0.00261,73,50,1.770
+England,Point estimate,0.05699,73,50,1.738
+England,Upper AUC endpoint,0.27746,73,50,1.342
+Sweden,Lower AUC endpoint,0.00261,50,90,1.259
+Sweden,Point estimate,0.05699,50,90,1.083
+Sweden,Upper AUC endpoint,0.27746,50,90,0.751
+Japan,Lower AUC endpoint,0.00261,0,50,0.364
+Japan,Point estimate,0.05699,0,50,0.360
+Japan,Upper AUC endpoint,0.27746,0,50,0.535
+New Zealand,Lower AUC endpoint,0.00261,90,90,3.335
+New Zealand,Point estimate,0.05699,90,90,2.228
+New Zealand,Upper AUC endpoint,0.27746,90,90,1.161
+United States,Lower AUC endpoint,0.00261,55,90,2.744
+United States,Point estimate,0.05699,55,90,2.706
+United States,Upper AUC endpoint,0.27746,55,90,2.301
+China,Lower AUC endpoint,0.00261,0,90,0.0296
+China,Point estimate,0.05699,0,90,0.0243
+China,Upper AUC endpoint,0.27746,0,90,0.0148
+Brazil,Lower AUC endpoint,0.00261,75,50,0.785
+Brazil,Point estimate,0.05699,75,50,0.827
+Brazil,Upper AUC endpoint,0.27746,75,50,0.915
+Thailand,Lower AUC endpoint,0.00261,50,70,0.545
+Thailand,Point estimate,0.05699,50,70,0.505
+Thailand,Upper AUC endpoint,0.27746,50,50,0.378

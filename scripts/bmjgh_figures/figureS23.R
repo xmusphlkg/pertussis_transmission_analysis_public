@@ -32,7 +32,7 @@ p4b <- ggplot(prices,aes(y=country_label)) +
   geom_text(data=ineligible,aes(x=.025,label="None at zero"),hjust=0,size=7/.pt,colour="#555555") +
   scale_y_discrete(limits=rev(gsub("_"," ",countries)),drop=FALSE) +
   scale_linetype_manual(values=c("Current price input"="dashed"),name=NULL) +
-  scale_x_continuous(limits=c(-.02,1.08),breaks=c(0,.5,1),labels=c("0","0.5","1.0")) +
+  scale_x_continuous(limits=c(-.02,max(1.08, max(eligible$maximum_expansion_price_multiplier, na.rm=TRUE)*1.06)),breaks=scales::breaks_pretty(3)) +
   labs(x="Maximum price-input multiplier",y=NULL) +
   theme(axis.text.y=element_blank(),axis.ticks.y=element_blank())
 # Check positions after layer-specific training, including both subset layers.

@@ -80,9 +80,9 @@ forest <- function(field, title, xlabel, axis, intervals = TRUE) {
 a <- forest("yll_averted", "A: Discounted infant YLL", "YLL averted",
             signed_axis(c(-10, 0, 10, 100, 1000), 1))
 b <- forest("deaths_averted", "B: Infant deaths averted", "Deaths averted",
-            scale_x_continuous(breaks = c(0, 40, 80, 120), expand = expansion(mult = .06)))
+            scale_x_continuous(breaks = scales::breaks_pretty(4), expand = expansion(mult = .06)))
 cplot <- forest("percent_baseline_deaths", "C: Relative mortality reduction", "Baseline infant deaths averted (%)",
-                scale_x_continuous(breaks = c(-5, 0, 5, 10, 15, 20, 25, 30)), intervals = FALSE)
+                scale_x_continuous(breaks = c(-20, -10, 0, 10, 20, 30), expand = expansion(mult = .06)), intervals = FALSE)
 
 attributes <- unique(profiles[c("profile_number", "duration_years", "translation_exponent",
                                 "acquisition_allocation", "clinical_anchor")])
@@ -151,9 +151,9 @@ f <- ggplot(pair, aes(y = position_3)) + zero_vertical +
                     labels = c("3 years", "10 years"),
                     guide = guide_legend(override.aes = list(shape = 21, colour = "#323D43"))) +
   facet_wrap(~window, nrow = 1) + site_axis +
-  scale_x_continuous(breaks = c(0, 40, 80, 120), expand = expansion(mult = .07)) +
+  scale_x_continuous(breaks = c(-100, 0, 100, 200), expand = expansion(mult = .09)) +
   labs(title = "F: Protection duration and infant deaths", x = "Infant deaths averted", y = NULL) +
-  theme(axis.ticks.y = element_blank())
+  theme(axis.ticks.y = element_blank(), panel.spacing.x = grid::unit(7, "mm"))
 
 annual <- subset(do.call(rbind, lapply(annual_files, read.csv)),
                  scenario == "adopted_unchanged" & age_group == "infant_0" & metric == "deaths")
@@ -168,18 +168,17 @@ points <- merge(annual, totals[c(key, "deaths_averted", "deaths_averted_q025", "
 stopifnot(nrow(points) == 6, max(abs(points$cumulative_deaths - points$deaths_averted)) < 1e-7)
 checks <- merge(points, ref, by = key)
 stopifnot(nrow(checks) == 4, max(abs(checks$deaths_averted.x - checks$deaths_averted.y)) < .001)
-y_breaks <- pretty(c(0, annual$cumulative_deaths, points$deaths_averted_q025,
-                     points$deaths_averted_q975), n = 4)
 g <- ggplot(annual, aes(horizon, cumulative_deaths)) +
   geom_hline(yintercept = 0, colour = "#707A80", linetype = 2, linewidth = .33) +
   geom_step(colour = "#54696C", linewidth = .44) +
   geom_linerange(data = points, aes(ymin = deaths_averted_q025, ymax = deaths_averted_q975,
                                     colour = factor(horizon)), linewidth = .54, show.legend = FALSE) +
   geom_point(data = points, aes(colour = factor(horizon), shape = factor(horizon)), size = 2) +
-  window_scales + facet_wrap(~country, nrow = 1) +
-  scale_x_continuous(breaks = c(1, 20, 30, 50), expand = expansion(mult = .05)) +
-  scale_y_continuous(breaks = y_breaks, limits = range(y_breaks), expand = c(0, 0)) +
-  labs(title = "G: Infant deaths over 50 years", x = "Year of program", y = "Cumulative infant deaths averted")
+  window_scales + facet_wrap(~country, nrow = 1, scales = "free_y") +
+  scale_x_continuous(breaks = c(1, 20, 30, 50), expand = expansion(mult = .06)) +
+  scale_y_continuous(breaks = scales::breaks_pretty(4), expand = expansion(mult = .06)) +
+  labs(title = "G: Infant deaths over 50 years", x = "Year of program", y = "Cumulative infant deaths averted") +
+  theme(panel.spacing.x = grid::unit(4.5, "mm"))
 
 without_sites <- theme(axis.text.y = element_blank())
 top <- wrap_plots(a, b + without_sites,
@@ -207,6 +206,6 @@ caption <- paste(
   "**A–C** show infant outcomes averted by reference profile 05 over 20 and 30 years from 2027. A gives discounted infant years of life lost (YLL), B cumulative infant deaths and C deaths averted as a percentage of mean baseline infant deaths. Death counts are undiscounted. YLL are discounted at 3% annually for time to death and remaining life-years.",
   "**D, E** show mean discounted infant YLL averted over 20 and 30 years on a shared pseudo-log colour scale (sigma 2, natural logarithm). Columns follow table S19: the three-year translation and mechanism-allocation grid at the point adult bacterial-load area-under-the-curve (AUC) estimate, one- to ten-year durations at equal allocation, and the lower and upper AUC ratio bounds (left to right). Rows above the matrices give duration, translation exponent and acquisition share. The outline marks reference profile 05. Profile definitions and counts with fewer deaths or lower YLL appear in tables S19 and S55.",
   "**F** compares cumulative infant deaths averted with three and ten years of protection at the point AUC estimate, translation exponent 0.5 and equal allocation between acquisition and onward transmission. Lines join durations within each setting and horizon. A uses a signed pseudo-log horizontal axis.",
-  "**G** shows cumulative infant deaths averted in Brazil and Japan under profile 05. Circles, triangles and squares mark 20, 30 and 50 years. Intervals in A, B and G span the central 95% of 1,000 paired clinical-risk draws conditional on fitted transmission parameters. Intervals in G use cumulative draws."
+  "**G** shows cumulative infant deaths averted in Brazil and Japan under profile 05 (vertical scales differ by setting). Circles, triangles and squares mark 20, 30 and 50 years. Intervals in A, B and G span the central 95% of 1,000 paired clinical-risk draws conditional on fitted transmission parameters. Intervals in G use cumulative draws."
 )
 save_figure(1, fig, panels, source, caption, width = 190, height = 232)

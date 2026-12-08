@@ -1,5 +1,5 @@
-Horizon (years),History,Preferred maternal coverage,Expected net health benefit,Gap to next strategy
-20,Matched baseline,90%,6.695,2.243
-20,365-day contact recovery,70%,1.971,0.410
-30,Matched baseline,90%,2.949,0.049
-30,365-day contact recovery,70%,1.862,1.118
+Setting and burden definition,Horizon (years),History,Preferred strategy,Expected net health benefit,Gap to next strategy
+"New Zealand, reported uniform (Int$78,523.86/DALY)",20,Matched baseline,Baseline (M 75%; A 80%),0.000,0.549
+"New Zealand, reported uniform (Int$78,523.86/DALY)",20,365-day contact recovery,Maternal 90% (M 90%; A 80%),0.350,0.350
+"England, symptomatic differentiated (Int$110,326.32/DALY)",20,Matched baseline,Baseline (M 73%; A 0%),0.000,139.099
+"England, symptomatic differentiated (Int$110,326.32/DALY)",20,365-day contact recovery,Adolescent 70% (M 73%; A 70%),358.877,46.998

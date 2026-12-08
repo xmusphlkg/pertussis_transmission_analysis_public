@@ -34,7 +34,8 @@ ROOT, BASE = bp.ROOT, bp.BASE
 OUT = bp.OUT / 'transmission_followup'
 LOCAL = BASE / 'current_preserving_local_uncertainty_20261103'
 LOCAL_ECON = BASE / 'current_preserving_local_uncertainty_economics_20261103'
-REFIT = BASE / '04_covid/full_refit_20261105T070745Z'
+_REFIT_META = BASE / '04_covid/refit_review_20261105/metadata.json'
+REFIT = (ROOT / json.loads(_REFIT_META.read_text())['batch']) if _REFIT_META.is_file() else (BASE / '04_covid/full_refit_20261207')
 PROFILE_IDS = ('b050_a000_d03_point', 'b050_a050_d03_point', 'b050_a100_d03_point')
 
 
@@ -69,7 +70,9 @@ def jobs():
 def inputs_for(job):
     country = job['country']
     if job['kind'] == 'local':
-        source = ROOT / job['projection_root'] / country
+        raw_pr = str(job['projection_root']).replace('', '').replace('', '')
+        proj_root = Path(raw_pr) if Path(raw_pr).is_absolute() else (ROOT / raw_pr)
+        source = proj_root / country
         original_cache = LOCAL_ECON / f"draw_{job['draw_id']:03d}" / country / 'components.npz'
     elif job['history'] == 'adopted':
         source = bp.adopted.OUT / country
@@ -145,6 +148,12 @@ def state_records(simulator, params, result, days, dates, arm, profile):
 def run_job(job, output_dir):
     started = time.perf_counter()
     target = Path(output_dir) / 'blocks' / job['label']
+    complete = target / 'metadata.json'
+    if complete.exists():
+        record = json.loads(complete.read_text())
+        if record['job'] != job:
+            raise ValueError('Completed follow-up design changed: ' + job['label'])
+        return record
     source, info, params, inputs, paths, original_cache = inputs_for(job)
     config = bp.load_design(bp.CONFIG)
     profiles = bp.selected_profiles(config, PROFILE_IDS)
@@ -166,12 +175,6 @@ def run_job(job, output_dir):
     for folder in ('model', 'extensions', 'scenarios', 'economics', 'inputs'):
         paths += list((ROOT / 'src_python/pertussis' / folder).glob('*.py'))
     paths += [ROOT / 'src_python/pertussis/grid.py', ROOT / 'src_python/pertussis/states.py']
-    complete = target / 'metadata.json'
-    if complete.exists():
-        record = json.loads(complete.read_text())
-        if record['job'] != job:
-            raise ValueError('Completed follow-up design changed: ' + job['label'])
-        return record
     target.mkdir(parents=True, exist_ok=True)
     original = json.loads((bp.adopted.OUT / job['country'] / 'complete.json').read_text())
     effective, age = original['maternal_effective_share'], original['adolescent_age']

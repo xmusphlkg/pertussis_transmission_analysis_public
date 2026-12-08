@@ -1,0 +1,15 @@
+{
+  "country": "Brazil",
+  "fit_directory": "outputs/core2026/04_covid/full_refit_20261207/Brazil/baseline",
+  "draw_id": 0,
+  "scenario_id": "baseline",
+  "reporting": {
+    "reporting_logit_<1": -1.245989027639311,
+    "reporting_logit_1-4": -3.3248502479898363,
+    "reporting_logit_5-9": -4.970993744727915,
+    "reporting_logit_10-19": -6.2,
+    "reporting_logit_20-59": -6.05978247424517,
+    "reporting_logit_60+": -5.5670303913918895,
+    "breakthrough_reporting_ratio": 0.0217030003250165
+  }
+}

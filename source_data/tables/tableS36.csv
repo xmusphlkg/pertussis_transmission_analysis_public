@@ -1,10 +1,10 @@
 Setting,Fitted years,Observation interval,Training WAPE,Later year,Later WAPE,Later predicted/observed total,Later age TV
-Australia,2016–2025,Monthly,26.3%,NA,NA,NA,NA
-England,2016–2025,Annual/quarterly,34.2%,NA,NA,NA,NA
-Sweden,2016–2024,Monthly,34.8%,2025,317.6%,4.176,0.105
-Japan,2018–2023,Weekly,26.6%,2024,114.2%,2.142,0.211
-New Zealand,2016–2024,Monthly,27.7%,2025,172.3%,2.723,NA
-United States,2016–2024,Annual,11.2%,2025,98.8%,1.988,0.140
-China,2016–2024,Monthly,111.4%,2025,29.8%,0.757,NA
-Brazil,2010–2024,Monthly,86.5%,2025,23.8%,1.019,0.215
-Thailand,2016–2023,Monthly,72.2%,2024,77.6%,0.799,0.216
+Australia,2016–2024,Monthly,20.7%,2025,135.4%,2.354,NA
+England,2016–2024,Annual/quarterly,30.5%,2025,"1,451.5%",15.515,0.052
+Sweden,2016–2024,Monthly,35.9%,2025,185.2%,2.852,0.101
+Japan,2018–2024,Weekly,27.2%,2025,79.3%,0.210,NA
+New Zealand,2016–2024,Monthly,33.6%,2025,150.7%,2.507,NA
+United States,2016–2024,Annual,11.3%,2025,86.0%,1.860,0.131
+China,2016–2024,Monthly,81.9%,2025,44.3%,0.772,NA
+Brazil,2010–2024,Monthly,71.3%,2025,"1,337.8%",14.378,0.181
+Thailand,2016–2023,Monthly,225.8%,2024,416.3%,4.148,0.273

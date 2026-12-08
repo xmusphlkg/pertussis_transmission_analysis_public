@@ -1,7 +1,7 @@
 "country","horizon","route","profile_id","maternal_baseline","maternal_coverage","nasal_coverage","tdap_coverage","strategy_id","comparator","infant_yll_averted","yll_q025","yll_q975"
-"Thailand",20,"standalone","b050_a050_d03_point",0.5,0.5,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_Mkeep_A0.9","current",1.65426898159519,0.249162533785532,4.42886058609011
-"Thailand",30,"standalone","b050_a050_d03_point",0.5,0.5,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_Mkeep_A0.9","current",14.3209356251041,2.04608200363684,39.4090964132777
-"Thailand",20,"standalone","b050_a050_d03_point",0.5,0.7,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.7_A0.9","current_M0.7_Akeep",1.23929355385808,0.192097626525048,3.27707467647278
-"Thailand",30,"standalone","b050_a050_d03_point",0.5,0.7,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.7_A0.9","current_M0.7_Akeep",13.4334136937585,1.98085475786325,35.783572413701
-"Thailand",20,"standalone","b050_a050_d03_point",0.5,0.9,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.9_A0.9","current_M0.9_Akeep",0.954447220573913,0.145413753026077,2.50619348921992
-"Thailand",30,"standalone","b050_a050_d03_point",0.5,0.9,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.9_A0.9","current_M0.9_Akeep",10.8750179957831,1.66395390729114,29.172200442456
+"Thailand",20,"standalone","b050_a050_d03_point",0.5,0.5,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_Mkeep_A0.9","current",114.963877970598,54.9468566900373,192.012737394037
+"Thailand",30,"standalone","b050_a050_d03_point",0.5,0.5,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_Mkeep_A0.9","current",27.6614530246689,13.0702072184814,46.9109633070824
+"Thailand",20,"standalone","b050_a050_d03_point",0.5,0.7,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.7_A0.9","current_M0.7_Akeep",81.5242477046365,38.1950634567606,140.548719256039
+"Thailand",30,"standalone","b050_a050_d03_point",0.5,0.7,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.7_A0.9","current_M0.7_Akeep",24.236229702355,11.2873337754609,41.8542037724995
+"Thailand",20,"standalone","b050_a050_d03_point",0.5,0.9,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.9_A0.9","current_M0.9_Akeep",49.4638360460039,21.1539603095641,92.3687537191648
+"Thailand",30,"standalone","b050_a050_d03_point",0.5,0.9,0.9,0,"bpze1_b050_a050_d03_point_standalone__current_M0.9_A0.9","current_M0.9_Akeep",18.3663305651578,7.85309824645195,34.3030592628885

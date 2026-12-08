@@ -1,0 +1,26 @@
+{
+  "status": "validated_18_full_fits",
+  "batch": "outputs/core2026/04_covid/full_refit_20261207",
+  "fit_commit": "1bc46ad2b4e6e95b9208074bc84ed84c74591cf7",
+  "all_stationary": true,
+  "max_projected_gradient": 0.041524361904521356,
+  "interpretation": "Local warm-start reoptimisation; objective differences are descriptive, not significance tests. Native observation intervals retained. Policy evaluation is separate.",
+  "source_files": [
+    "scripts/review_full_refit_20261105.py",
+    "outputs/core2026/04_covid/full_refit_20261207/manifest.json",
+    "outputs/core2026/04_covid/full_refit_20261207/status.json",
+    "outputs/core2026/04_covid/full_refit_20261207/validated_fit_map.json"
+  ],
+  "output_files": [
+    "policy_vs_adopted.csv",
+    "fit_comparison.csv",
+    "scenario_contrast.csv",
+    "policy_decisions.csv",
+    "policy_threshold_intervals.csv",
+    "policy_summary.csv",
+    "prediction_comparison.csv",
+    "policy_price_intervals.csv",
+    "policy_scenario_comparison.csv",
+    "parameter_comparison.csv"
+  ]
+}

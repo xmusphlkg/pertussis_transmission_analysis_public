@@ -1,0 +1,685 @@
+schema: core2026-severity-priors-v1
+countries:
+  Australia:
+    status: use_calibrated_reference_risk
+    hospital_donor: Brazil
+    notes: Infant mortality calibrated from ACR root-cause deaths (0-<2m, 2-<12m).
+      All-age hospitalisation proportions directly from Australian NHMD/NNDSS (CDI
+      2022;46 Table 3.9.1, 2016-2018).
+    entries: []
+  England:
+    status: use_calibrated_reference_risk
+    hospital_donor: Brazil
+    notes: Infant mortality calibrated from UKHSA linked enhanced surveillance (HES/ONS
+      2016-2023; 2024-2025 holdout). Hospitalisation proportions use the high-income
+      broad-notification surveillance donor (New Zealand PHF all-age PCR/notification
+      profile, avoiding severe-only passive SINAN distortion).
+  Brazil:
+    status: national_data
+    notes: SINAN microdata 2016-2025; case selection A379, CLASSI_FIN=1, NDUPLIC_N≠2,
+      not deleted, 27 UFs. Hospitalisation denominator = confirmed cases with known
+      hospitalisation status (CS_HOSPITA known). CFR denominator = recorded outcomes
+      (EVOLUCAO known). Monthly age bins m00-m11 aggregated into preferred split.
+      Rows 20-59y and 60+y have zero pertussis-attributed deaths; Laplace prior used.
+    entries:
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 0.0
+      age_end_years: 0.1667
+      distribution: beta
+      params:
+        alpha: 1301.5
+        beta: 187.5
+      point: 0.875
+      source:
+        citation: SINAN 2016-2025, scripts/build_brazil_severity_20261028.py
+        url: data/processed/brazil_severity_20261028/brazil_severity_pooled_2016_2025.csv
+        locator: rows m00+m01 aggregated; hosp=1301, n_known=1488 (18 unknown excluded)
+        period: 2016-2025
+        verification: fulltext
+      notes: m00(confirmed=758, hosp=648) + m01(confirmed=748, hosp=653)
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 0.1667
+      age_end_years: 1.0
+      distribution: beta
+      params:
+        alpha: 3479.5
+        beta: 1528.5
+      point: 0.695
+      source:
+        citation: SINAN 2016-2025
+        url: data/processed/brazil_severity_20261028/brazil_severity_pooled_2016_2025.csv
+        locator: rows m02-m11 aggregated; hosp=3479, n_known=5007 (72 unknown excluded)
+        period: 2016-2025
+        verification: fulltext
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 1.0
+      age_end_years: 5.0
+      distribution: beta
+      params:
+        alpha: 881.5
+        beta: 1869.5
+      point: 0.32
+      source:
+        citation: SINAN 2016-2025
+        url: data/processed/brazil_severity_20261028/brazil_severity_pooled_2016_2025.csv
+        locator: row 1-4; hosp=881, n_known=2750 (66 unknown excluded)
+        period: 2016-2025
+        verification: fulltext
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 5.0
+      age_end_years: 10.0
+      distribution: beta
+      params:
+        alpha: 187.5
+        beta: 1214.5
+      point: 0.134
+      source:
+        citation: SINAN 2016-2025
+        url: data/processed/brazil_severity_20261028/brazil_severity_pooled_2016_2025.csv
+        locator: row 5-9; hosp=187, n_known=1401 (41 unknown excluded)
+        period: 2016-2025
+        verification: fulltext
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 10.0
+      age_end_years: 20.0
+      distribution: beta
+      params:
+        alpha: 219.5
+        beta: 3507.5
+      point: 0.059
+      source:
+        citation: SINAN 2016-2025
+        url: data/processed/brazil_severity_20261028/brazil_severity_pooled_2016_2025.csv
+        locator: row 10-19; hosp=219, n_known=3726 (86 unknown excluded)
+        period: 2016-2025
+        verification: fulltext
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 20.0
+      age_end_years: 60.0
+      distribution: beta
+      params:
+        alpha: 218.5
+        beta: 2909.5
+      point: 0.07
+      source:
+        citation: SINAN 2016-2025
+        url: data/processed/brazil_severity_20261028/brazil_severity_pooled_2016_2025.csv
+        locator: row 20-59; hosp=218, n_known=3127 (85 unknown excluded)
+        period: 2016-2025
+        verification: fulltext
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 60.0
+      age_end_years: 120.0
+      distribution: beta
+      params:
+        alpha: 71.5
+        beta: 331.5
+      point: 0.177
+      source:
+        citation: SINAN 2016-2025
+        url: data/processed/brazil_severity_20261028/brazil_severity_pooled_2016_2025.csv
+        locator: row 60+; hosp=71, n_known=402 (6 unknown excluded)
+        period: 2016-2025
+        verification: fulltext
+    - quantity: cfr
+      basis: per_confirmed_case
+      age_start_years: 0.0
+      age_end_years: 0.1667
+      distribution: beta
+      params:
+        alpha: 42.5
+        beta: 1362.5
+      point: 0.0299
+      source:
+        citation: SINAN 2016-2025
+        url: data/processed/brazil_severity_20261028/brazil_severity_pooled_2016_2025.csv
+        locator: rows m00+m01; pertussis_deaths=42, recorded_outcomes=1404
+        period: 2016-2025
+        verification: fulltext
+      notes: Pertussis-attributed deaths only; other-cause deaths excluded from numerator
+    - quantity: cfr
+      basis: per_confirmed_case
+      age_start_years: 0.1667
+      age_end_years: 1.0
+      distribution: beta
+      params:
+        alpha: 44.5
+        beta: 4684.5
+      point: 0.0093
+      source:
+        citation: SINAN 2016-2025
+        url: data/processed/brazil_severity_20261028/brazil_severity_pooled_2016_2025.csv
+        locator: rows m02-m11 aggregated; pertussis_deaths=44, recorded_outcomes=4728
+        period: 2016-2025
+        verification: fulltext
+    - quantity: cfr
+      basis: per_confirmed_case
+      age_start_years: 1.0
+      age_end_years: 5.0
+      distribution: beta
+      params:
+        alpha: 4.5
+        beta: 2633.5
+      point: 0.00152
+      source:
+        citation: SINAN 2016-2025
+        url: data/processed/brazil_severity_20261028/brazil_severity_pooled_2016_2025.csv
+        locator: row 1-4; pertussis_deaths=4, recorded_outcomes=2637
+        period: 2016-2025
+        verification: fulltext
+    - quantity: cfr
+      basis: per_confirmed_case
+      age_start_years: 5.0
+      age_end_years: 10.0
+      distribution: beta
+      params:
+        alpha: 1.5
+        beta: 1371.5
+      point: 0.000729
+      source:
+        citation: SINAN 2016-2025
+        url: data/processed/brazil_severity_20261028/brazil_severity_pooled_2016_2025.csv
+        locator: row 5-9; pertussis_deaths=1, recorded_outcomes=1372
+        period: 2016-2025
+        verification: fulltext
+    - quantity: cfr
+      basis: per_confirmed_case
+      age_start_years: 10.0
+      age_end_years: 20.0
+      distribution: beta
+      params:
+        alpha: 2.5
+        beta: 3671.5
+      point: 0.000545
+      source:
+        citation: SINAN 2016-2025
+        url: data/processed/brazil_severity_20261028/brazil_severity_pooled_2016_2025.csv
+        locator: row 10-19; pertussis_deaths=2, recorded_outcomes=3673
+        period: 2016-2025
+        verification: fulltext
+    - quantity: cfr
+      basis: per_confirmed_case
+      age_start_years: 20.0
+      age_end_years: 120.0
+      distribution: beta
+      params:
+        alpha: 0.5
+        beta: 3480.5
+      point: 0.0
+      source:
+        citation: SINAN 2016-2025
+        url: data/processed/brazil_severity_20261028/brazil_severity_pooled_2016_2025.csv
+        locator: rows 20-59 and 60+ pooled (>=20y); pertussis_deaths=0, recorded_outcomes=3480 (3091 in 20-59y; 389 in 60+y)
+        period: 2016-2025
+        verification: fulltext
+      notes: Zero pertussis-attributed deaths across 3,480 recorded adult (>=20y)
+        outcomes (3,091 in 20-59y; 389 in 60+y); pooled adult Jeffreys Beta(0.5, 3480.5)
+        prior avoids small-bin inflation.
+    hospital_donor: Brazil
+  China:
+    status: literature
+    hospital_donor: Brazil
+    notes: Infant mortality calibrated directly to China NHC/NDCPA annual statutory
+      pertussis deaths (2016-2024; 2025 holdout; 50% ascertainment sensitivity). Paediatric
+      inpatient length of stay from Peng et al. Front Pediatr 2025 (Chengdu cohort);
+      age-specific admission-to-notification proportions use the broad outpatient-PCR
+      notification donor (Australia NHMD/NNDSS 2016-2018, avoiding hospital-restricted
+      denominator inflation).
+    entries:
+    - quantity: los_days
+      basis: per_hospitalised_case
+      age_start_years: 0.0
+      age_end_years: 0.5
+      distribution: lognormal
+      params:
+        meanlog: 2.197
+        sdlog: 0.18
+      point: 9.0
+      source:
+        citation: 'Peng X et al. Epidemiological and clinical characteristics of children
+          with pertussis: a 6-year retrospective cohort study in Chengdu, China. Front
+          Pediatr. 2025. PMID 40933697.'
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12417492/
+        locator: Table 3; <6 months group; median LOS 9 days (IQR 7-10)
+        period: 2018-2023
+        verification: fulltext
+      notes: Hospital cohort only (n=351 under 6m of 643 total); sdlog approximated
+        from IQR 7-10 via log-normal quantile method. Not applicable to community
+        cases.
+    - quantity: los_days
+      basis: per_hospitalised_case
+      age_start_years: 0.5
+      age_end_years: 18.0
+      distribution: lognormal
+      params:
+        meanlog: 2.079
+        sdlog: 0.2
+      point: 8.0
+      source:
+        citation: Peng X et al. Front Pediatr. 2025. PMID 40933697.
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12417492/
+        locator: Table 3; >=6 months group; median LOS 8 days (IQR 6.5-10); overall
+          mean 8.6 (SD 2.8)
+        period: 2018-2023
+        verification: fulltext
+      notes: Paediatric hospital cohort; applies to <18y; no adult LOS data
+  Japan:
+    status: literature
+    gaps:
+    - quantity: hospitalisation_proportion
+      age_groups: all
+      status: no_source
+      reason: JIHS IASR vol 47 no. 551 (2026) PDF (id-info.jihs.go.jp/en/surveillance/iasr/
+        pathogens/vol47/551/551e.pdf) is image-only; text extraction failed. IASR
+        496e.pdf similarly image-only. No alternate accessible text source found for
+        Japan age-specific hospitalization rates.
+      borrowing_rule: use Brazil national per-confirmed-case hospitalisation data
+        for all ages
+    - quantity: cfr
+      age_groups: all
+      status: no_source
+      reason: Same document access issue as hospitalization_proportion.
+      borrowing_rule: use England calibrated reference risk
+    entries: []
+    hospital_donor: Brazil
+    notes: Infant mortality calibrated from Japan WHO Mortality Database / MHLW Vital
+      Statistics ICD-10 A37 (2013-2023). Hospitalisation proportions use the high-income
+      broad-notification surveillance donor (New Zealand PHF).
+  New_Zealand:
+    status: national_data
+    hospital_donor: New_Zealand
+    notes: Infant mortality calibrated from NZ WHO vital registration (2013-2020)
+      and ESR/PHF national surveillance (2021-2025). All-age hospitalisation proportions
+      directly from PHF Science cumulative national epidemic report (Oct 2024-Feb
+      2026, n=4,076).
+    entries:
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 0.0
+      age_end_years: 0.16666666666666666
+      distribution: beta
+      params:
+        alpha: 57.5
+        beta: 11.5
+      point: 0.838235
+      source:
+        citation: PHF Science / Te Whatu Ora. Pertussis Report 10 January-6 February
+          2026 (published 12 February 2026).
+        url: data/raw/nz_clinical_20261102/phf_pertussis_report_20260211.pdf
+        locator: 'Table 4 p.8, <2mths: 57 hospitalised, 11 not hospitalised'
+        period: 2024-10-19 to 2026-02-06
+        verification: fulltext
+      notes: Direct NZ national surveillance proportion.
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 0.16666666666666666
+      age_end_years: 0.3333333333333333
+      distribution: beta
+      params:
+        alpha: 57.5
+        beta: 16.5
+      point: 0.780822
+      source:
+        citation: PHF Science / Te Whatu Ora. Pertussis Report 10 January-6 February
+          2026 (published 12 February 2026).
+        url: data/raw/nz_clinical_20261102/phf_pertussis_report_20260211.pdf
+        locator: 'Table 4 p.8, 2-3mths: 57 hospitalised, 16 not hospitalised'
+        period: 2024-10-19 to 2026-02-06
+        verification: fulltext
+      notes: Direct NZ national surveillance proportion.
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 0.3333333333333333
+      age_end_years: 0.5
+      distribution: beta
+      params:
+        alpha: 27.5
+        beta: 29.5
+      point: 0.482143
+      source:
+        citation: PHF Science / Te Whatu Ora. Pertussis Report 10 January-6 February
+          2026 (published 12 February 2026).
+        url: data/raw/nz_clinical_20261102/phf_pertussis_report_20260211.pdf
+        locator: 'Table 4 p.8, 4-5mths: 27 hospitalised, 29 not hospitalised'
+        period: 2024-10-19 to 2026-02-06
+        verification: fulltext
+      notes: Direct NZ national surveillance proportion.
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 0.5
+      age_end_years: 1.0
+      distribution: beta
+      params:
+        alpha: 34.5
+        beta: 105.5
+      point: 0.244604
+      source:
+        citation: PHF Science / Te Whatu Ora. Pertussis Report 10 January-6 February
+          2026 (published 12 February 2026).
+        url: data/raw/nz_clinical_20261102/phf_pertussis_report_20260211.pdf
+        locator: 'Table 4 p.8, 6-11mths: 34 hospitalised, 105 not hospitalised'
+        period: 2024-10-19 to 2026-02-06
+        verification: fulltext
+      notes: Direct NZ national surveillance proportion.
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 1.0
+      age_end_years: 5.0
+      distribution: beta
+      params:
+        alpha: 64.5
+        beta: 707.5
+      point: 0.083009
+      source:
+        citation: PHF Science / Te Whatu Ora. Pertussis Report 10 January-6 February
+          2026 (published 12 February 2026).
+        url: data/raw/nz_clinical_20261102/phf_pertussis_report_20260211.pdf
+        locator: 'Table 1 p.5, 1-4y: 64 hospitalised (8.3% of known status out of
+          803 cases)'
+        period: 2024-10-19 to 2026-02-06
+        verification: fulltext
+      notes: Direct NZ national surveillance proportion.
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 5.0
+      age_end_years: 10.0
+      distribution: beta
+      params:
+        alpha: 22.5
+        beta: 688.5
+      point: 0.030986
+      source:
+        citation: PHF Science / Te Whatu Ora. Pertussis Report 10 January-6 February
+          2026 (published 12 February 2026).
+        url: data/raw/nz_clinical_20261102/phf_pertussis_report_20260211.pdf
+        locator: 'Table 1 p.5, 5-9y: 22 hospitalised (3.1% of known status out of
+          742 cases)'
+        period: 2024-10-19 to 2026-02-06
+        verification: fulltext
+      notes: Direct NZ national surveillance proportion.
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 10.0
+      age_end_years: 15.0
+      distribution: beta
+      params:
+        alpha: 15.5
+        beta: 521.5
+      point: 0.027985
+      source:
+        citation: PHF Science / Te Whatu Ora. Pertussis Report 10 January-6 February
+          2026 (published 12 February 2026).
+        url: data/raw/nz_clinical_20261102/phf_pertussis_report_20260211.pdf
+        locator: 'Table 1 p.5, 10-14y: 15 hospitalised (2.8% of known status out of
+          560 cases)'
+        period: 2024-10-19 to 2026-02-06
+        verification: fulltext
+      notes: Direct NZ national surveillance proportion.
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 15.0
+      age_end_years: 20.0
+      distribution: beta
+      params:
+        alpha: 12.5
+        beta: 255.5
+      point: 0.044944
+      source:
+        citation: PHF Science / Te Whatu Ora. Pertussis Report 10 January-6 February
+          2026 (published 12 February 2026).
+        url: data/raw/nz_clinical_20261102/phf_pertussis_report_20260211.pdf
+        locator: 'Table 1 p.5, 15-19y: 12 hospitalised (4.5% of known status out of
+          275 cases)'
+        period: 2024-10-19 to 2026-02-06
+        verification: fulltext
+      notes: Direct NZ national surveillance proportion.
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 20.0
+      age_end_years: 65.0
+      distribution: beta
+      params:
+        alpha: 56.5
+        beta: 1087.5
+      point: 0.048994
+      source:
+        citation: PHF Science / Te Whatu Ora. Pertussis Report 10 January-6 February
+          2026 (published 12 February 2026).
+        url: data/raw/nz_clinical_20261102/phf_pertussis_report_20260211.pdf
+        locator: 'Table 1 p.5, 20-64y: 56 hospitalised (4.9% of known status out of
+          1,193 cases)'
+        period: 2024-10-19 to 2026-02-06
+        verification: fulltext
+      notes: Direct NZ national surveillance proportion.
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 65.0
+      age_end_years: 120.0
+      distribution: beta
+      params:
+        alpha: 21.5
+        beta: 126.5
+      point: 0.142857
+      source:
+        citation: PHF Science / Te Whatu Ora. Pertussis Report 10 January-6 February
+          2026 (published 12 February 2026).
+        url: data/raw/nz_clinical_20261102/phf_pertussis_report_20260211.pdf
+        locator: 'Table 1 p.5, 65+y: 21 hospitalised (14.3% of known status out of
+          153 cases)'
+        period: 2024-10-19 to 2026-02-06
+        verification: fulltext
+      notes: Direct NZ national surveillance proportion.
+  Sweden:
+    status: literature
+    gaps:
+    - quantity: cfr
+      age_groups: all
+      status: no_source
+      reason: No accessible Swedish national CFR data by age group found.
+      borrowing_rule: use England calibrated reference risk
+    - quantity: hospitalisation_proportion
+      age_groups: 6 months and older
+      status: no_age_matched_national_source_in_this_revision
+      reason: Aronsson study covers only surviving infants younger than 6 months.
+      borrowing_rule: Retain explicitly labelled Brazil national age-specific hospital
+        donor.
+    entries:
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 0.0
+      age_end_years: 0.5
+      distribution: beta
+      params:
+        alpha: 218.5
+        beta: 127.5
+      point: 0.6318840579710145
+      source:
+        citation: Aronsson B et al. Acta Paediatrica. DOI 10.1111/apa.70300; online
+          2025-09-15; print 2026;115:2566-2571.
+        url: https://onlinelibrary.wiley.com/doi/10.1111/apa.70300
+        locator: Methods 2.1; Results 3.1 and 3.2; Table 1
+        period: 2009-2015
+        verification: fulltext
+        accessed: '2026-11-03'
+      notes: Historical sensitivity among 345 included surviving laboratory-confirmed
+        infants aged <6 months; 218 hospitalised for at least one night. Deaths excluded;
+        two further cases excluded for missing source-of-infection information. Beta(218.5,127.5)
+        uses Jeffreys half-count prior and represents sampling uncertainty within
+        this cohort. Ages 6 months and older use the surveillance-matched high-income
+        notification hospital donor (New Zealand PHF).
+    hospital_donor: Brazil
+    notes: Infant mortality calibrated from Sweden WHO Mortality Database / Socialstyrelsen
+      ICD-10 A37 vital registration (2013-2023; 2024 holdout). Hospitalisation <6m
+      from Swedish national cohort (Aronsson et al. Acta Paediatr 2025, 218/345=63.2%);
+      >=6m uses high-income broad-notification surveillance donor (New Zealand PHF).
+  Thailand:
+    status: use_calibrated_reference_risk
+    hospital_donor: Brazil
+    notes: Infant mortality calibrated from Thailand MOPH DDC Annual Epidemiological
+      Surveillance Reports 2016-2023 (10 infant deaths; 2024 holdout = 1 infant death;
+      0 non-infant pertussis deaths across all 9 years 2016-2024 and all 10 years
+      of WHO Mortality Database 2013-2023). Hospitalisation proportions use the empirical
+      broad-surveillance notification profile (New Zealand PHF) in primary analysis
+      and Brazil SINAN in sensitivity analysis.
+  United_States:
+    status: national_data
+    notes: Direct US CDC NNDSS 2016-2025 age-specific hospitalisation proportions
+      across all 6 native CDC age groups (n=153,655). Infant mortality calibrated
+      directly to US NCHS death certificate microdata (2016-2023 underlying ICD-10
+      A37 in 0-2m and 3-11m; 2024 holdout check; multiple-cause sensitivity).
+    entries:
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 0.0
+      age_end_years: 0.5
+      distribution: beta
+      params:
+        alpha: 4254.5
+        beta: 6495.5
+      point: 0.3958
+      source:
+        citation: CDC National Notifiable Diseases Surveillance System (NNDSS) Annual
+          Pertussis Surveillance Reports 2016-2025 (2016-2023 final, 2024-2025 provisional).
+        url: data/processed/country_health_age_20261027/United_States/cdc_severity_2016_2025.csv
+        locator: 'Pooled 2016-2025 CDC age group <6 mos: est_hosp=4254/10749 (39.6%)'
+        period: 2016-2025
+        verification: fulltext
+      notes: Direct US national CDC surveillance hospitalization proportion for <6
+        mos (2016-2025 pooled n=10,749, estimated hospitalized=4,254; Laplace add-0.5
+        Beta prior). Covers all 54 model age bins directly without cross-country hospital
+        donor borrowing.
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 0.5
+      age_end_years: 1.0
+      distribution: beta
+      params:
+        alpha: 641.5
+        beta: 5587.5
+      point: 0.1029
+      source:
+        citation: CDC National Notifiable Diseases Surveillance System (NNDSS) Annual
+          Pertussis Surveillance Reports 2016-2025 (2016-2023 final, 2024-2025 provisional).
+        url: data/processed/country_health_age_20261027/United_States/cdc_severity_2016_2025.csv
+        locator: 'Pooled 2016-2025 CDC age group 6-11 mos: est_hosp=641/6228 (10.3%)'
+        period: 2016-2025
+        verification: fulltext
+      notes: Direct US national CDC surveillance hospitalization proportion for 6-11
+        mos (2016-2025 pooled n=6,228, estimated hospitalized=641; Laplace add-0.5
+        Beta prior). Covers all 54 model age bins directly without cross-country hospital
+        donor borrowing.
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 1.0
+      age_end_years: 7.0
+      distribution: beta
+      params:
+        alpha: 992.5
+        beta: 31773.5
+      point: 0.0303
+      source:
+        citation: CDC National Notifiable Diseases Surveillance System (NNDSS) Annual
+          Pertussis Surveillance Reports 2016-2025 (2016-2023 final, 2024-2025 provisional).
+        url: data/processed/country_health_age_20261027/United_States/cdc_severity_2016_2025.csv
+        locator: 'Pooled 2016-2025 CDC age group 1-6 yrs: est_hosp=992/32765 (3.0%)'
+        period: 2016-2025
+        verification: fulltext
+      notes: Direct US national CDC surveillance hospitalization proportion for 1-6
+        yrs (2016-2025 pooled n=32,765, estimated hospitalized=992; Laplace add-0.5
+        Beta prior). Covers all 54 model age bins directly without cross-country hospital
+        donor borrowing.
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 7.0
+      age_end_years: 11.0
+      distribution: beta
+      params:
+        alpha: 262.5
+        beta: 20310.5
+      point: 0.0127
+      source:
+        citation: CDC National Notifiable Diseases Surveillance System (NNDSS) Annual
+          Pertussis Surveillance Reports 2016-2025 (2016-2023 final, 2024-2025 provisional).
+        url: data/processed/country_health_age_20261027/United_States/cdc_severity_2016_2025.csv
+        locator: 'Pooled 2016-2025 CDC age group 7-10 yrs: est_hosp=262/20572 (1.3%)'
+        period: 2016-2025
+        verification: fulltext
+      notes: Direct US national CDC surveillance hospitalization proportion for 7-10
+        yrs (2016-2025 pooled n=20,572, estimated hospitalized=262; Laplace add-0.5
+        Beta prior). Covers all 54 model age bins directly without cross-country hospital
+        donor borrowing.
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 11.0
+      age_end_years: 20.0
+      distribution: beta
+      params:
+        alpha: 589.5
+        beta: 49025.5
+      point: 0.0119
+      source:
+        citation: CDC National Notifiable Diseases Surveillance System (NNDSS) Annual
+          Pertussis Surveillance Reports 2016-2025 (2016-2023 final, 2024-2025 provisional).
+        url: data/processed/country_health_age_20261027/United_States/cdc_severity_2016_2025.csv
+        locator: 'Pooled 2016-2025 CDC age group 11-19 yrs: est_hosp=589/49614 (1.2%)'
+        period: 2016-2025
+        verification: fulltext
+      notes: Direct US national CDC surveillance hospitalization proportion for 11-19
+        yrs (2016-2025 pooled n=49,614, estimated hospitalized=589; Laplace add-0.5
+        Beta prior). Covers all 54 model age bins directly without cross-country hospital
+        donor borrowing.
+    - quantity: hospitalisation_proportion
+      basis: per_confirmed_case
+      age_start_years: 20.0
+      age_end_years: 120.0
+      distribution: beta
+      params:
+        alpha: 3353.5
+        beta: 30374.5
+      point: 0.0994
+      source:
+        citation: CDC National Notifiable Diseases Surveillance System (NNDSS) Annual
+          Pertussis Surveillance Reports 2016-2025 (2016-2023 final, 2024-2025 provisional).
+        url: data/processed/country_health_age_20261027/United_States/cdc_severity_2016_2025.csv
+        locator: 'Pooled 2016-2025 CDC age group 20+ yrs: est_hosp=3353/33727 (9.9%)'
+        period: 2016-2025
+        verification: fulltext
+      notes: Direct US national CDC surveillance hospitalization proportion for 20+
+        yrs (2016-2025 pooled n=33,727, estimated hospitalized=3,353; Laplace add-0.5
+        Beta prior). Covers all 54 model age bins directly without cross-country hospital
+        donor borrowing.
+    hospital_donor: United_States
+revision_20261103:
+  purpose: Correct source subgroup and age boundary; historical survivor-cohort sensitivity,
+    not validated current national severity.
+  original_source: config/core2026/economics/severity_priors_provenance_20261102.yaml
+  noninfant_mortality_main: Unestimated in six countries; calibrated infant mortality
+    unchanged.
+  optional_noninfant_overlay:
+    name: Brazil_recorded_outcome_CFR_transfer
+    countries:
+    - Australia
+    - England
+    - Sweden
+    - Japan
+    - New_Zealand
+    - China
+    - United_States
+    age_start_years: 1.0
+    implementation: scripts.revise_clinical_inputs_20261103.sample_noninfant_risk_endpoints
+    status: structural_cross_country_transfer_sensitivity_not_national_estimate
+    multiplier_scenarios:
+    - 0.5
+    - 1.0
+    - 2.0
+    multiplier_interpretation: Analyst-selected stress tests, not confidence limits
+      or probabilities.
+    limitation: Brazil denominator is confirmed cases with recorded outcomes; transport
+      to other surveillance endpoints is an explicit unvalidated assumption.

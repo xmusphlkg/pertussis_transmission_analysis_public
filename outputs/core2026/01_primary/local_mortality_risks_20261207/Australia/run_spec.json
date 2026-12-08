@@ -1,0 +1,30 @@
+{
+  "country": "Australia",
+  "model_version": "overlapping_tdap_v2_39",
+  "fit_directory": "outputs/core2026/01_primary/recalibrated_fits_20261207/Australia",
+  "fit_stationary": true,
+  "scope": "fitted_point",
+  "inference": "mortality risk conditional on one stationary local transmission point",
+  "trajectory": {
+    "draw_id": 0,
+    "structure_id": "erlang2",
+    "maternal_variant": "erlang4_120d_sigma1",
+    "start_year": 2027
+  },
+  "risk_draws": 4096,
+  "sources": [
+    "data/processed/health_outcomes_20261026/australia_infant_deaths.csv",
+    "data/processed/health_outcomes_20261026/australia_infant_death_total_constraints.csv"
+  ],
+  "risk_age_groups_months": [
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      12
+    ]
+  ],
+  "train_period": "2006-2018"
+}

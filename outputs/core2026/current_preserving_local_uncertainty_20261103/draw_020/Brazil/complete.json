@@ -112,37 +112,10 @@
   "objective_replayed": 2558.8776278457904,
   "objective_replay_difference": 4.547473508864641e-13,
   "conditional_risk_path": null,
-  "conditional_risk_sha256": null,
   "risk_scenario": null,
   "matched_mortality_history_replayed": false,
   "risk_pairing": "England 512 conditional risk draws matched to the same source_parameter_row; Brazil national age-specific clinical priors",
   "current_saved_particle_replayed": true,
   "zero_expansion_bitwise_replayed": true,
-  "source_hashes": {
-    "scripts/run_current_preserving_local_uncertainty_20261103.py": "eef8cc462daeee7fdb6e3f693d9e05f3209ec96259b884214a1c8f70e8dcbdcb",
-    "outputs/core2026/v2_local_posterior_20261102/run_spec.json": "ea3ae4f1f3ad0f0aa3368f568345fe1b6c96b826cc8b49a816024fd975c88cbe",
-    "outputs/core2026/v2_local_sample_replay_20261102/summary.json": "0e34743de4c9e667556306f1de9c9f0d728914502b542fb7a6efede5afb68105",
-    "outputs/core2026/v2_local_posterior_20261102/Brazil/draw_043/complete.json": "5d9087a9506e3b8deefa30dae7f5145836fb5f819a02cfabe0214d13da60a1f6",
-    "outputs/core2026/v2_local_posterior_20261102/Brazil/draw_043/annual_age_onsets.csv.gz": "0970eedd8546f82a17cd46b07e6c331c8a27b9c9bbd1ed84f6c977b6e10762ea",
-    "outputs/core2026/v2_local_posterior_20261102/Brazil/draw_043/receipts.csv.gz": "d468d3030355266b4ae561e32680b36619bbb40c188490a0941623965c87bdb1",
-    "outputs/core2026/current_preserving_strategies_20261103/Brazil/complete.json": "9cfb8e9a14002a1f2d53969bfe3f9a768fb54703aeee380ee49f43c5f24af126",
-    "outputs/core2026/current_preserving_strategies_20261103/Brazil/strategy_catalog.csv": "ebd986aa733e0cdda82ba02b9e77381a0fbbfd9873d759447c18ab4f79239d0a",
-    "outputs/core2026/v2_migrated_point_fits_20261102/Brazil/run_spec.json": "ffe2cc145a9fe3c1f1c946e16b58cab808236347f75793a6fcfc217387449fdf",
-    "outputs/core2026/transmission_smc_20261029/Brazil/weighted_parameter_samples.csv.gz": "d14e7a7ae5ea230a3713243b9ba3c18ade82edd056f4adb96ee49fb415610094",
-    "src_python/pertussis/scenarios/current_preserving.py": "5758d8aa12f475305d2949daa2d7b651234c7f064a06b10af0b67046592883f3",
-    "src_python/pertussis/scenarios/fitted.py": "80a40322e4dafe7cb3de9f851ad07bae8c97316eeb6583353662e3c472db5456",
-    "src_python/pertussis/model/kernel.py": "2f42f0213ebe3a05c075c1e9eb0427dea12a2d502194fea140eaa5c2e079b2e2",
-    "src_python/pertussis/model/simulate.py": "94905fc1a279704de560485ff2d01f8a71d4185e6759ba74b73a4afe9adb5e75",
-    "src_python/pertussis/inference/core2026.py": "9fe8bba99d296f66a4c88d261c628c4e862ca61295ea98a19ae5c2a8fbdb30ab",
-    "scripts/run_core2026_common_posterior.py": "b27bfd6d610a48f131ca276712bbbd5d7c20f9230b4fb3ccfdfd6cbd5e1bb30d"
-  },
-  "scope": "30 systematically selected saved local-ensemble particles per country, not a global or eight-setting posterior. Particle weights are not independent-sample ESS; no new SMC. Thailand incompatible detection target excluded.",
-  "output_sha256": {
-    "strategy_catalog.csv": "ebd986aa733e0cdda82ba02b9e77381a0fbbfd9873d759447c18ab4f79239d0a",
-    "projection_arrays.npz": "5f53f02c6b47c9ac6e947ac3fd1b97a66115d2e8c11d0fbcec436c7ee47b13f0",
-    "annual_age_onsets.csv.gz": "1491f7682de0c2c0c7abaa674d980f093ec8006006c14f9a54ce41c10533a9b3",
-    "annual_cases.csv": "9526783195f9c56bdeaec4398173f14e2a06788d18bc945bf72e3b4125a8c24a",
-    "receipts.csv.gz": "c0c9ceb6a8f2c98f67f867e08d28855a1099b7bfd64f33a07a0d7fc2aaaf10a3",
-    "aliases.csv": "1f6dbc036867e76c10cf0379be03eea889103d0651f27dd7639444dc52729108"
-  }
+  "scope": "30 systematically selected saved local-ensemble particles per country, not a global or eight-setting posterior. Particle weights are not independent-sample ESS; no new SMC. Thailand incompatible detection target excluded."
 }

@@ -27,7 +27,7 @@ from ..states import (NC, NA, N_DOSE_KINDS, TDAP_BOOSTER, CHILD_BOOSTER,
                       TW1, M, S0, ET, EM, SUSCEPTIBLE_STATES)
 
 _SUSCEPTIBLE = np.asarray(SUSCEPTIBLE_STATES, dtype=np.int64)
-_TDAP_ELIGIBLE = np.asarray((D1, D2, PW1, PW2, PA1, PA2, T1, T2, SW, SA, R, W)
+_TDAP_ELIGIBLE = np.asarray((S0, D1, D2, PW1, PW2, PA1, PA2, T1, T2, SW, SA, R, W)
                             + tuple(range(TW1, NC)), dtype=np.int64)
 
 
@@ -114,6 +114,14 @@ def _rhs(y, dy, dacc, offset, day, P, P_no_force, sig, pityp, t,
             dy[0, b, c] += second
     dy[0, 0, M] += births[day]*mat_eff[day]
     dy[0, 0, S0] += births[day]*(1.-mat_eff[day])
+    if births[day] > 0. and mat_eff[day] > 0.:
+        mat_rates = K.maternal_adult_rates(total, births[day], mat_eff[day])
+        prod = primary_product[month_idx[day]]
+        for k in range(4):
+            b = K._MAT_ADULT_BINS[k]
+            if b < nb and mat_rates[k] > 0.:
+                for layer in range(3):
+                    K._apply_tdap_rate_to_bin(y[layer], dy[layer], b, mat_rates[k], prod)
 
 
 @njit(cache=True)
